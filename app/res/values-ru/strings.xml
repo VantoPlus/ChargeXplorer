@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 VantoPlus -->
+<resources>
+    <string name="s_current_calculation" formatted="false">"Расчёт тока"</string>
+    <string name="s_charge" formatted="false">"Зарядка"</string>
+    <string name="s_history" formatted="false">"История"</string>
+    <string name="s_insights" formatted="false">"Анализ"</string>
+    <string name="s_settings" formatted="false">"Настройки"</string>
+    <string name="s_quit" formatted="false">"Выход"</string>
+    <string name="s_open_sessions" formatted="false">"Активные сеансы"</string>
+    <string name="s_language" formatted="false">"Язык"</string>
+    <string name="s_manual" formatted="false">"Ручной ввод"</string>
+    <string name="s_my_ev" formatted="false">"Мой автомобиль"</string>
+    <string name="s_add_vehicle" formatted="false">"+ Добавить автомобиль"</string>
+    <string name="s_vehicle_profiles" formatted="false">"Автомобили"</string>
+    <string name="s_vehicle_name" formatted="false">"Название автомобиля"</string>
+    <string name="s_new_local_profile" formatted="false">"Новый профиль"</string>
+    <string name="s_cancel" formatted="false">"Отмена"</string>
+    <string name="s_add" formatted="false">"Добавить"</string>
+    <string name="s_use_1_to_40_characters" formatted="false">"Введите от 1 до 40 знаков."</string>
+    <string name="s_name_already_in_use" formatted="false">"Это имя уже используется."</string>
+    <string name="s_could_not_read_this_journal_your" formatted="false">"Не удалось прочитать журнал. Файлы сохранены."</string>
+    <string name="s_ac_phases" formatted="false">"Количество фаз AC"</string>
+    <string name="s_new_charge" formatted="false">"Новая зарядка"</string>
+    <string name="s_session_in_progress" formatted="false">"Зарядка начата"</string>
+    <string name="s_dc_charging" formatted="false">"Быстрая зарядка DC"</string>
+    <string name="s_capture_charge_start" formatted="false">"Зафиксировать старт зарядки"</string>
+    <string name="s_initial_meter_kwh" formatted="false">"Счётчик до, кВт·ч   "</string>
+    <string name="s_finish_charge" formatted="false">"Завершить зарядку"</string>
+    <string name="s_add_reading" formatted="false">"Добавить замер"</string>
+    <string name="s_while_parked_tap_at_the_time" formatted="false">"На стоянке нажмите кнопку в момент замера, проверьте данные и сохраните."</string>
+    <string name="s_journal_error" formatted="false">"Ошибка журнала"</string>
+    <string name="s_start" formatted="false">"Старт"</string>
+    <string name="s_finish" formatted="false">"Завершение"</string>
+    <string name="s_reading" formatted="false">"Замер"</string>
+    <string name="s_no_fresh_adb_data_enter_readings" formatted="false">"Нет свежих данных ADB. Введите показания вручную."</string>
+    <string name="s_adb_readings_captured_check_values" formatted="false">"Показания ADB зафиксированы. Проверьте значения."</string>
+    <string name="s_energy_in_battery_kwh" formatted="false">"Энергия в батарее, кВт·ч"</string>
+    <string name="s_external_meter_reading_kwh" formatted="false">"Показания внешнего счётчика, кВт·ч"</string>
+    <string name="s_actual_charging_current_a" formatted="false">"Фактический ток зарядки, А"</string>
+    <string name="s_actual_voltage_v" formatted="false">"Фактическое напряжение, В"</string>
+    <string name="s_nominal_capacity_kwh" formatted="false">"Номинальная ёмкость, кВт·ч"</string>
+    <string name="s_actual_capacity_kwh" formatted="false">"Фактическая ёмкость, кВт·ч"</string>
+    <string name="s_final_meter_kwh" formatted="false">"Внешний счётчик после, кВт·ч"</string>
+    <string name="s_starting_reading" formatted="false">"До зарядки   "</string>
+    <string name="s_meter_difference_for_session_kwh" formatted="false">"Расход по счётчику за сеанс, кВт·ч"</string>
+    <string name="s_odometer_km" formatted="false">"Пробег, км"</string>
+    <string name="s_battery_min_c" formatted="false">"Батарея мин., °C"</string>
+    <string name="s_battery_max_c" formatted="false">"Батарея макс., °C"</string>
+    <string name="s_outside_c" formatted="false">"Снаружи, °C"</string>
+    <string name="s_total_consumption_kwh" formatted="false">"Общий расход авто, кВт·ч"</string>
+    <string name="s_save_start" formatted="false">"Зафиксировать старт"</string>
+    <string name="s_save_and_finish" formatted="false">"Сохранить и завершить"</string>
+    <string name="s_save_reading" formatted="false">"Сохранить замер"</string>
+    <string name="s_check_capacity" formatted="false">"Проверьте ёмкость"</string>
+    <string name="s_enter_soc" formatted="false">"Укажите SOC"</string>
+    <string name="s_use_1_or_3_phases" formatted="false">"Укажите 1 или 3 фазы"</string>
+    <string name="s_meter_cannot_be_negative" formatted="false">"Показание не может быть отрицательным"</string>
+    <string name="s_final_reading_must_exceed_initial_reading" formatted="false">"Итоговое показание должно быть больше начального"</string>
+    <string name="s_journal_write_failed" formatted="false">"Ошибка записи журнала"</string>
+    <string name="s_charging_history" formatted="false">"История зарядок"</string>
+    <string name="s_log_a_session_to_see_its" formatted="false">"Здесь появятся сохранённые зарядки и расчёт потерь."</string>
+    <string name="s_log_charge" formatted="false">"Зарядка"</string>
+    <string name="s_all" formatted="false">"Все"</string>
+    <string name="s_all_sessions" formatted="false">"Все зарядки"</string>
+    <string name="s_loss" formatted="false">"% потерь"</string>
+    <string name="s_no_estimate" formatted="false">"Без расчёта"</string>
+    <string name="s_open" formatted="false">"В процессе"</string>
+    <string name="s_no_matching_sessions" formatted="false">"Нет подходящих зарядок."</string>
+    <string name="s_history_alt" formatted="false">"‹ История"</string>
+    <string name="s_min" formatted="false">" мин"</string>
+    <string name="s_capacity" formatted="false">"Ёмкость   "</string>
+    <string name="s_kwh" formatted="false">" кВт·ч"</string>
+    <string name="s_v" formatted="false">" В"</string>
+    <string name="s_a" formatted="false">" А"</string>
+    <string name="s_continue" formatted="false">"Продолжить"</string>
+    <string name="s_meter" formatted="false">"Внешний счётчик   "</string>
+    <string name="s_from_grid" formatted="false">"Из сети   "</string>
+    <string name="s_battery_gain_from_readings" formatted="false">"В батарею по показаниям   "</string>
+    <string name="s_battery_gain_from_soc_and_soh" formatted="false">"В батарею по SOC и SOH (оценка)   "</string>
+    <string name="s_loss_alt" formatted="false">"Потери   "</string>
+    <string name="s_inconsistent_readings_check_interval_and_meters" formatted="false">"Показания не согласуются. Проверьте интервал и счётчики."</string>
+    <string name="s_loss_requires_grid_energy_and_either" formatted="false">"Для потерь нужен расход из сети и прирост энергии батареи либо ёмкость, SOH и рост SOC."</string>
+    <string name="s_final_meter_kwh_alt" formatted="false">"Итоговое показание, кВт·ч"</string>
+    <string name="s_session_meter_difference_kwh" formatted="false">"Расход за сеанс, кВт·ч"</string>
+    <string name="s_update_meter_energy" formatted="false">"Сохранить показания счётчика"</string>
+    <string name="s_could_not_update_this_record" formatted="false">"Не удалось обновить запись."</string>
+    <string name="s_export_readings_as_csv" formatted="false">"Экспорт в CSV"</string>
+    <string name="s_recorded_conditions" formatted="false">"Дополнительная информация"</string>
+    <string name="s_battery" formatted="false">"Батарея   "</string>
+    <string name="s_c_min_mean_max_noutside" formatted="false">" °C (мин / сред / макс)\nСнаружи   "</string>
+    <string name="s_no_document_picker_available" formatted="false">"Недоступен выбор файла."</string>
+    <string name="s_export_unavailable_reopen_the_session_and" formatted="false">"Откройте сеанс повторно для экспорта."</string>
+    <string name="s_csv_saved" formatted="false">"CSV сохранён."</string>
+    <string name="s_unable_to_save_csv" formatted="false">"Не удалось сохранить CSV."</string>
+    <string name="s_chargexplorer_session_open" formatted="false">"ChargeXplorer · Зарядка начата"</string>
+    <string name="s_tap_to_add_a_reading_or" formatted="false">"Нажмите для замера или завершения зарядки."</string>
+    <string name="s_session_saved_notification_unavailable" formatted="false">"Сеанс сохранён. Уведомления недоступны."</string>
+    <string name="s_cannot_reopen_the_journal" formatted="false">"Не удалось открыть журнал."</string>
+    <string name="s_testing_both_connections" formatted="false">"Проверка двух подключений…"</string>
+    <string name="s_parked_adb_test" formatted="false">"Тест ADB на стоянке"</string>
+    <string name="s_collecting_diagnostics" formatted="false">"Сбор диагностики…"</string>
+    <string name="s_export_diagnostics_for_all_tabs" formatted="false">"Экспорт диагностики всех вкладок"</string>
+    <string name="s_journal_unreadable_other_data_collected" formatted="false">"Ошибка чтения журнала. Остальные данные собраны."</string>
+    <string name="s_no_report_this_session" formatted="false">"В этом сеансе нет отчёта."</string>
+    <string name="s_saved_to_downloads" formatted="false">"Сохранено в Загрузки"</string>
+    <string name="s_temporary_report_ready" formatted="false">"Создана временная копия"</string>
+    <string name="s_bytes" formatted="false">" байт"</string>
+    <string name="s_close" formatted="false">"Закрыть"</string>
+    <string name="s_save_as" formatted="false">"Сохранить как…"</string>
+    <string name="s_share" formatted="false">"Поделиться…"</string>
+    <string name="s_share_diagnostics" formatted="false">"Поделиться диагностикой"</string>
+    <string name="s_could_not_open_share_menu" formatted="false">"Не удалось открыть меню отправки."</string>
+    <string name="s_could_not_save_diagnostics" formatted="false">"Не удалось сохранить диагностику."</string>
+    <string name="s_diagnostics_saved" formatted="false">"Диагностика сохранена."</string>
+    <string name="s_my_vehicle" formatted="false">"Мой автомобиль · "</string>
+    <string name="s_configure_adb" formatted="false">"Настроить ADB · "</string>
+    <string name="s_diagnostics" formatted="false">"Диагностика"</string>
+    <string name="s_connection" formatted="false">"Подключение · "</string>
+    <string name="s_alternative" formatted="false">"Альтернативное"</string>
+    <string name="s_standard" formatted="false">"Стандартное"</string>
+    <string name="s_adb_connection" formatted="false">"Способ подключения ADB"</string>
+    <string name="s_standard_5037_or_5555" formatted="false">"Стандартный · 5037 или 5555"</string>
+    <string name="s_alternative_5555_256_kib" formatted="false">"Альтернативный · 5555, 256 КБ"</string>
+    <string name="s_test_both_adb_modes_and_create" formatted="false">"Проверить оба ADB и создать TXT"</string>
+    <string name="s_only_while_parked_uses_existing_access" formatted="false">"Только на стоянке. Проверка использует уже выданный доступ и не меняет выбранный режим."</string>
+    <string name="s_last_report_this_session" formatted="false">"Последний отчёт сеанса"</string>
+    <string name="s_one_txt_for_this_profile_including" formatted="false">"Один TXT для выбранного профиля. Включает историю зарядок, время, пробег и показания счётчиков. Сбор до 35 с. На Android 10+ файл появится в Загрузках."</string>
+    <string name="s_nominal_battery_capacity_kwh" formatted="false">"Номинальная ёмкость батареи, кВт·ч"</string>
+    <string name="s_plan_your_charge_track_your_energy" formatted="false">"Планирование и учёт зарядок."</string>
+    <string name="s_version" formatted="false">"Версия "</string>
+    <string name="s_mit_license" formatted="false">"Лицензия MIT"</string>
+    <string name="s_optional_adb_uses_loopback_ports_5555" formatted="false">"Необязательное подключение ADB использует локальные порты 5555 или 5037. Профили и журналы хранятся на устройстве. В Android 10 и новее при создании отчёта в «Загрузках» может сохраниться копия с историей зарядок и платежами. Проверьте её перед отправкой."</string>
+    <string name="s_publisher" formatted="false">"Издатель"</string>
+    <string name="s_brand_assets" formatted="false">"Фирменная графика"</string>
+    <string name="s_could_not_read_the_notice" formatted="false">"Не удалось прочитать документ."</string>
+    <string name="s_adb_profile" formatted="false">"Профиль ADB · "</string>
+    <string name="s_finish_the_session_first" formatted="false">"Сначала завершите сеанс."</string>
+    <string name="s_kwh_start_end" formatted="false">"кВт·ч · начало → конец"</string>
+    <string name="s_total_consumption" formatted="false">"Общий расход авто   "</string>
+    <string name="s_battery_energy" formatted="false">"Энергия в батарее   "</string>
+    <string name="s_reset" formatted="false">"   (сброс?)"</string>
+    <string name="s_adb_connecting" formatted="false">"ADB · подключение"</string>
+    <string name="s_adb_readings_received_check_values" formatted="false">"Данные ADB получены. Проверьте показания."</string>
+    <string name="s_port_5555" formatted="false">"порт 5555"</string>
+    <string name="s_authorization" formatted="false">"авторизация"</string>
+    <string name="s_handshake" formatted="false">"согласование ADB"</string>
+    <string name="s_reading_autoservice" formatted="false">"чтение autoservice"</string>
+    <string name="s_autoservice_access_denied" formatted="false">"нет доступа к autoservice"</string>
+    <string name="s_autoservice_not_found" formatted="false">"autoservice не найден"</string>
+    <string name="s_empty_autoservice_response" formatted="false">"пустой ответ autoservice"</string>
+    <string name="s_unknown_autoservice_response" formatted="false">"не распознан ответ autoservice"</string>
+    <string name="s_adb_connected" formatted="false">"ADB подключён · "</string>
+    <string name="s_timeout" formatted="false">"тайм-аут"</string>
+    <string name="s_retry_in_3_s" formatted="false">" · повтор через 3 с"</string>
+    <string name="s_charging_time" formatted="false">"Укажите продолжительность зарядки"</string>
+    <string name="s_hours_until_departure" formatted="false">"До отъезда"</string>
+    <string name="s_departure" formatted="false">"Выезд"</string>
+    <string name="s_maximum_current_with_late_start" formatted="false">"Подобрать отсрочку для зарядки максимально возможным током"</string>
+    <string name="s_use_maximum_current_with_the_latest" formatted="false">"Заряжать максимальным током с максимально поздним стартом"</string>
+    <string name="s_battery_alt" formatted="false">"Аккумулятор"</string>
+    <string name="s_current_soc" formatted="false">"Текущий заряд"</string>
+    <string name="s_target_soc" formatted="false">"Целевой заряд"</string>
+    <string name="s_state_of_health" formatted="false">"Состояние аккумулятора (SOH)"</string>
+    <string name="s_current_capacity" formatted="false">"Актуальная ёмкость"</string>
+    <string name="s_charge_needed_estimate" formatted="false">"Требуется зарядить"</string>
+    <string name="s_grid" formatted="false">"Электросеть"</string>
+    <string name="s_voltage_during_charging_v" formatted="false">"Напряжение во время зарядки"</string>
+    <string name="s_power_factor_pf" formatted="false">"Коэффициент мощности (PF)"</string>
+    <string name="s_continuous_line_limit_a_per_phase" formatted="false">"Максимально допустимый ток на фазу"</string>
+    <string name="s_check_continuous_wiring_and_outlet_ratings" formatted="false">"Какой автомат установлен на этой линии? Учитывайте допустимый длительный ток проводки и розетки. Напряжение указывайте между фазой и нейтралью."</string>
+    <string name="s_charger" formatted="false">"Зарядное устройство"</string>
+    <string name="s_charger_currents_for_this_line_a" formatted="false">"Ток на выходе, А"</string>
+    <string name="s_separate_supported_currents_with_spaces_respect" formatted="false">"Перечислите поддерживаемые токи через запятую или пробел. Для дробей используйте точку. Учитывайте лимит автомобиля. Токи выше лимита линии исключаются из расчёта."</string>
+    <string name="s_average_slow_ac_charging_losses" formatted="false">"Усредненные потери при медленной АС-зарядке, %"</string>
+    <string name="s_delay_options_h" formatted="false">"Варианты отсрочки, ч"</string>
+    <string name="s_enter_the_charging_start_delays_supported" formatted="false">"Введите доступные отсрочки через запятую или пробел. Для дробей используйте точку."</string>
+    <string name="s_calculated_values" formatted="false">"Расчётные значения"</string>
+    <string name="s_parameter" formatted="false">"Параметр"</string>
+    <string name="s_lower" formatted="false">"Меньше"</string>
+    <string name="s_suggested" formatted="false">"Рекоменд."</string>
+    <string name="s_higher" formatted="false">"Больше"</string>
+    <string name="s_current" formatted="false">"Ток"</string>
+    <string name="s_start_delay" formatted="false">"Пауза перед зарядкой"</string>
+    <string name="s_start_alt" formatted="false">"Начало зарядки"</string>
+    <string name="s_duration" formatted="false">"Длительность"</string>
+    <string name="s_soc_at_departure_without_cutoff" formatted="false">"SOC к отъезду без отсечки"</string>
+    <string name="s_finish_alt" formatted="false">"Окончание зарядки"</string>
+    <string name="s_grid_energy_estimate" formatted="false">"Из сети (оценка)"</string>
+    <string name="s_battery_energy_estimate" formatted="false">"В батарею (оценка)"</string>
+    <string name="s_set_the_charger_manually" formatted="false">"Установите ток и таймер на ЗУ вручную."</string>
+    <string name="s_hh_hh_or_hh_mm" formatted="false">"чч.чч или чч:мм"</string>
+    <string name="s_clock_change_choose_another_time" formatted="false">"Из-за перевода часов выберите другое время."</string>
+    <string name="s_choose_a_future_time" formatted="false">"Выберите будущее время."</string>
+    <string name="s_1_min" formatted="false">"&lt; 1 мин"</string>
+    <string name="s_h" formatted="false">" ч "</string>
+    <string name="s_time" formatted="false">"Время"</string>
+    <string name="s_enter_charger_currents_within_the_line" formatted="false">"Укажите токи ЗУ в пределах лимита линии."</string>
+    <string name="s_check_the_fields_outlined_in_red" formatted="false">"Проверьте поля с красной рамкой."</string>
+    <string name="s_target_already_reached" formatted="false">"Целевой заряд уже достигнут."</string>
+    <string name="s_not_enough_time_adjust_the_departure" formatted="false">"До отъезда зарядить не получится. Измените время или цель."</string>
+    <string name="s_ntoo_late" formatted="false">"\nНе успеет"</string>
+    <string name="s_no_samples_yet" formatted="false">"Нет замеров."</string>
+    <string name="s_plot_against_soc_instead_of_time" formatted="false">"По оси X использовать SOC вместо времени"</string>
+    <string name="s_points_follow_recording_order_missing_readings" formatted="false">"При пропуске показаний или интервале более 15 минут линия прерывается."</string>
+    <string name="s_elapsed_minutes" formatted="false">"Время, мин"</string>
+    <string name="s_battery_temperature_c" formatted="false">"Температура батареи, °C"</string>
+    <string name="s_no_readings_for_the_selected_curves" formatted="false">"Нет данных для выбранных кривых."</string>
+    <string name="s_select_a_curve_to_display" formatted="false">"Выберите кривую."</string>
+    <string name="s_estimated_losses_by_session_ac_and" formatted="false">"Потери за сеанс, %. Зарядки AC и DC сравниваются отдельно. Зависимость не означает причинную связь."</string>
+    <string name="s_compare_by" formatted="false">"Сравнить по параметру · "</string>
+    <string name="s_of" formatted="false">" из "</string>
+    <string name="s_sessions" formatted="false">" сеансов"</string>
+    <string name="s_mean_loss" formatted="false">"  ·  Средние потери "</string>
+    <string name="s_factor_value" formatted="false">"Значение параметра"</string>
+    <string name="s_too_few_observations_or_too_little" formatted="false">"Недостаточно наблюдений или различий между ними для оценки тенденции."</string>
+    <string name="s_excludes_unfinished_sessions_missing_values_and" formatted="false">"Исключены незаконченные сеансы, неполные и противоречивые данные."</string>
+    <string name="s_comparison_factor" formatted="false">"Параметр сравнения"</string>
+    <string name="s_soc" formatted="false">"SOC"</string>
+    <string name="s_min_alt" formatted="false">"Мин"</string>
+    <string name="s_mean" formatted="false">"Сред"</string>
+    <string name="s_max" formatted="false">"Макс"</string>
+    <string name="s_starting_soc" formatted="false">"Начальный SOC, %"</string>
+    <string name="s_final_soc_alt" formatted="false">"Итоговый SOC, %"</string>
+    <string name="s_soc_gain_percentage_points" formatted="false">"Прирост SOC, п. п."</string>
+    <string name="s_starting_soh" formatted="false">"Начальный SOH, %"</string>
+    <string name="s_minimum_battery_temperature_at_start_c" formatted="false">"Мин. температура батареи в начале, °C"</string>
+    <string name="s_mean_battery_temperature_at_start_c" formatted="false">"Средняя температура батареи в начале, °C"</string>
+    <string name="s_maximum_battery_temperature_at_start_c" formatted="false">"Макс. температура батареи в начале, °C"</string>
+    <string name="s_mean_battery_temperature_change_c" formatted="false">"Изменение средней температуры, °C"</string>
+    <string name="s_outside_temperature_at_start_c" formatted="false">"Температура снаружи в начале, °C"</string>
+    <string name="s_starting_odometer_km" formatted="false">"Начальный пробег, км"</string>
+    <string name="s_duration_minutes" formatted="false">"Длительность, мин"</string>
+    <string name="s_meter_energy_kwh" formatted="false">"Энергия по счётчику, кВт·ч"</string>
+    <string name="s_configured_ac_current_per_phase_a" formatted="false">"Ток на фазу, А"</string>
+    <string name="s_configured_apparent_power_kva" formatted="false">"Полная мощность, кВА"</string>
+    <string name="s_date" formatted="false">"Дата"</string>
+    <string name="s_start_stamp" formatted="false">"Начало зарядки"</string>
+    <string name="s_end_stamp" formatted="false">"Завершение зарядки"</string>
+    <string name="s_manual_time" formatted="false">"Дата или время изменены. Автозаполнение отключено."</string>
+    <string name="s_future" formatted="false">"Дата и время не могут быть в будущем."</string>
+    <string name="s_overlap" formatted="false">"Время пересекается с другой зарядкой. Проверьте обе даты."</string>
+    <string name="s_order" formatted="false">"Укажите время позже последнего замера."</string>
+    <string name="s_enter_manually" formatted="false">"Введите показания вручную."</string>
+    <string name="s_invalid_values" formatted="false">"Проверьте значения и единицы измерения."</string>
+    <string name="s_soc_range" formatted="false">"SOC должен быть от 0 до 100%."</string>
+    <string name="s_soh_range" formatted="false">"SOH должен быть больше 0 и не выше 100%."</string>
+    <string name="s_meter_positive" formatted="false">"Введите положительную разницу показаний счётчика."</string>
+    <string name="s_temp_check" formatted="false">"Проверьте температуру батареи и порядок значений."</string>
+    <string name="s_power_positive" formatted="false">"Напряжение и ток зарядки должны быть положительными."</string>
+    <string name="s_check_odo" formatted="false">"Проверьте пробег."</string>
+    <string name="s_energy_check" formatted="false">"Проверьте счётчики энергии."</string>
+    <string name="s_check_number" formatted="false">"Введите корректное число."</string>
+    <string name="s_bad_stamp" formatted="false">"Проверьте местную дату и время (дд.мм.гггг, чч:мм)."</string>
+    <string name="s_tariff" formatted="false">"Тариф"</string>
+    <string name="s_no_tariff" formatted="false">"Без тарифа"</string>
+    <string name="s_own" formatted="false">"Свой"</string>
+    <string name="s_fast" formatted="false">"Типовой для быстрой"</string>
+    <string name="s_slow" formatted="false">"Типовой для медленной"</string>
+    <string name="s_rate" formatted="false">"Цена за кВт·ч"</string>
+    <string name="s_paid" formatted="false">"Оплачено за энергию"</string>
+    <string name="s_cost" formatted="false">"Стоимость зарядки"</string>
+    <string name="s_estimated_meter" formatted="false">"Счётчик по оплате (оценка)"</string>
+    <string name="s_currency" formatted="false">"Валюта"</string>
+    <string name="s_three_letters" formatted="false">"Введите три буквы"</string>
+    <string name="s_save" formatted="false">"Сохранить"</string>
+    <string name="s_bad_rate" formatted="false">"Проверьте тариф и сумму оплаты."</string>
+    <string name="s_energy_note" formatted="false">"Для расчёта по оплате оставьте показание счётчика пустым. Укажите сумму без дополнительных сборов."</string>
+    <string name="s_calculated" formatted="false">"По тарифу"</string>
+    <string name="s_plan_title" formatted="false">"Расчет тока медленной (АС) зарядки"</string>
+    <string name="s_plan_nominal" formatted="false">"Номинальная ёмкость"</string>
+    <string name="s_average_losses" formatted="false">"Средние потери"</string>
+    <string name="s_rates" formatted="false">"Тарифы"</string>
+    <string name="s_rate_override" formatted="false">"Изменение цены действует только для этой зарядки."</string>
+</resources>

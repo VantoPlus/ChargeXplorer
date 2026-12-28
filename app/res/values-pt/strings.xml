@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 VantoPlus -->
+<resources>
+    <string name="s_current_calculation" formatted="false">"Calcular corrente"</string>
+    <string name="s_charge" formatted="false">"Carregamento"</string>
+    <string name="s_history" formatted="false">"Histórico"</string>
+    <string name="s_insights" formatted="false">"Análise"</string>
+    <string name="s_settings" formatted="false">"Configurações"</string>
+    <string name="s_quit" formatted="false">"Sair"</string>
+    <string name="s_open_sessions" formatted="false">"Sessões em curso"</string>
+    <string name="s_language" formatted="false">"Idioma"</string>
+    <string name="s_manual" formatted="false">"Manual"</string>
+    <string name="s_my_ev" formatted="false">"Meu veículo"</string>
+    <string name="s_add_vehicle" formatted="false">"+ Adicionar veículo"</string>
+    <string name="s_vehicle_profiles" formatted="false">"Perfis de veículos"</string>
+    <string name="s_vehicle_name" formatted="false">"Nome do veículo"</string>
+    <string name="s_new_local_profile" formatted="false">"Novo perfil local"</string>
+    <string name="s_cancel" formatted="false">"Cancelar"</string>
+    <string name="s_add" formatted="false">"Adicionar"</string>
+    <string name="s_use_1_to_40_characters" formatted="false">"Use de 1 a 40 caracteres."</string>
+    <string name="s_name_already_in_use" formatted="false">"Este nome já está em uso."</string>
+    <string name="s_could_not_read_this_journal_your" formatted="false">"Falha ao ler o registro. Os arquivos foram preservados."</string>
+    <string name="s_ac_phases" formatted="false">"Fases de CA"</string>
+    <string name="s_new_charge" formatted="false">"Nova carga"</string>
+    <string name="s_session_in_progress" formatted="false">"Carregamento em curso"</string>
+    <string name="s_dc_charging" formatted="false">"Carga em CC"</string>
+    <string name="s_capture_charge_start" formatted="false">"Registrar início da carga"</string>
+    <string name="s_initial_meter_kwh" formatted="false">"Leitura inicial, kWh   "</string>
+    <string name="s_finish_charge" formatted="false">"Finalizar carga"</string>
+    <string name="s_add_reading" formatted="false">"Adicionar leitura"</string>
+    <string name="s_while_parked_tap_at_the_time" formatted="false">"Com o veículo estacionado, toque ao medir, confira e salve."</string>
+    <string name="s_journal_error" formatted="false">"Erro no registro"</string>
+    <string name="s_start" formatted="false">"Início"</string>
+    <string name="s_finish" formatted="false">"Fim"</string>
+    <string name="s_reading" formatted="false">"Leitura"</string>
+    <string name="s_no_fresh_adb_data_enter_readings" formatted="false">"Sem dados ADB recentes. Insira os valores manualmente."</string>
+    <string name="s_adb_readings_captured_check_values" formatted="false">"Leituras ADB coletadas. Confira os valores."</string>
+    <string name="s_energy_in_battery_kwh" formatted="false">"Energia na bateria (kWh)"</string>
+    <string name="s_external_meter_reading_kwh" formatted="false">"Leitura do medidor externo (kWh)"</string>
+    <string name="s_actual_charging_current_a" formatted="false">"Corrente de carga real (A)"</string>
+    <string name="s_actual_voltage_v" formatted="false">"Tensão real (V)"</string>
+    <string name="s_nominal_capacity_kwh" formatted="false">"Capacidade nominal (kWh)"</string>
+    <string name="s_actual_capacity_kwh" formatted="false">"Capacidade real (kWh)"</string>
+    <string name="s_final_meter_kwh" formatted="false">"Leitura final (kWh)"</string>
+    <string name="s_starting_reading" formatted="false">"Leitura inicial   "</string>
+    <string name="s_meter_difference_for_session_kwh" formatted="false">"Diferença do medidor na sessão (kWh)"</string>
+    <string name="s_odometer_km" formatted="false">"Quilometragem (km)"</string>
+    <string name="s_battery_min_c" formatted="false">"Bateria mín. (°C)"</string>
+    <string name="s_battery_max_c" formatted="false">"Bateria máx. (°C)"</string>
+    <string name="s_outside_c" formatted="false">"Exterior (°C)"</string>
+    <string name="s_total_consumption_kwh" formatted="false">"Consumo total (kWh)"</string>
+    <string name="s_save_start" formatted="false">"Registrar início"</string>
+    <string name="s_save_and_finish" formatted="false">"Salvar e concluir"</string>
+    <string name="s_save_reading" formatted="false">"Salvar leitura"</string>
+    <string name="s_check_capacity" formatted="false">"Verifique a capacidade"</string>
+    <string name="s_enter_soc" formatted="false">"Insira o SOC"</string>
+    <string name="s_use_1_or_3_phases" formatted="false">"Use 1 ou 3 fases"</string>
+    <string name="s_meter_cannot_be_negative" formatted="false">"A leitura não pode ser negativa"</string>
+    <string name="s_final_reading_must_exceed_initial_reading" formatted="false">"A leitura final deve superar a inicial"</string>
+    <string name="s_journal_write_failed" formatted="false">"Falha ao gravar o registro"</string>
+    <string name="s_charging_history" formatted="false">"Histórico de cargas"</string>
+    <string name="s_log_a_session_to_see_its" formatted="false">"Registre uma carga para ver as leituras e as perdas estimadas."</string>
+    <string name="s_log_charge" formatted="false">"Registrar carga"</string>
+    <string name="s_all" formatted="false">"Tudo"</string>
+    <string name="s_all_sessions" formatted="false">"Todas as cargas"</string>
+    <string name="s_loss" formatted="false">"% de perdas"</string>
+    <string name="s_no_estimate" formatted="false">"Sem estimativa"</string>
+    <string name="s_open" formatted="false">"Em curso"</string>
+    <string name="s_no_matching_sessions" formatted="false">"Nenhuma carga encontrada."</string>
+    <string name="s_history_alt" formatted="false">"‹ Histórico"</string>
+    <string name="s_min" formatted="false">" min"</string>
+    <string name="s_capacity" formatted="false">"Capacidade   "</string>
+    <string name="s_kwh" formatted="false">" kWh"</string>
+    <string name="s_v" formatted="false">" V"</string>
+    <string name="s_a" formatted="false">" A"</string>
+    <string name="s_continue" formatted="false">"Continuar"</string>
+    <string name="s_meter" formatted="false">"Medidor   "</string>
+    <string name="s_from_grid" formatted="false">"Da rede   "</string>
+    <string name="s_battery_gain_from_readings" formatted="false">"Ganho da bateria pelas leituras   "</string>
+    <string name="s_battery_gain_from_soc_and_soh" formatted="false">"Ganho estimado por SOC e SOH   "</string>
+    <string name="s_loss_alt" formatted="false">"Perdas   "</string>
+    <string name="s_inconsistent_readings_check_interval_and_meters" formatted="false">"Leituras inconsistentes. Verifique o intervalo e os medidores."</string>
+    <string name="s_loss_requires_grid_energy_and_either" formatted="false">"É preciso informar a energia da rede e o ganho da bateria ou a energia da rede, a capacidade, o SOH e o aumento do SOC."</string>
+    <string name="s_final_meter_kwh_alt" formatted="false">"Leitura final (kWh)"</string>
+    <string name="s_session_meter_difference_kwh" formatted="false">"Diferença do medidor na sessão (kWh)"</string>
+    <string name="s_update_meter_energy" formatted="false">"Atualizar leitura"</string>
+    <string name="s_could_not_update_this_record" formatted="false">"Não foi possível atualizar o registro."</string>
+    <string name="s_export_readings_as_csv" formatted="false">"Exportar leituras em CSV"</string>
+    <string name="s_recorded_conditions" formatted="false">"Informações adicionais"</string>
+    <string name="s_battery" formatted="false">"Bateria   "</string>
+    <string name="s_c_min_mean_max_noutside" formatted="false">" °C (mín / média / máx)\nExterior   "</string>
+    <string name="s_no_document_picker_available" formatted="false">"Seletor de arquivos indisponível."</string>
+    <string name="s_export_unavailable_reopen_the_session_and" formatted="false">"Reabra a sessão para tentar exportar novamente."</string>
+    <string name="s_csv_saved" formatted="false">"CSV salvo."</string>
+    <string name="s_unable_to_save_csv" formatted="false">"Não foi possível salvar o CSV."</string>
+    <string name="s_chargexplorer_session_open" formatted="false">"ChargeXplorer · Carga em andamento"</string>
+    <string name="s_tap_to_add_a_reading_or" formatted="false">"Toque para adicionar uma leitura ou concluir."</string>
+    <string name="s_session_saved_notification_unavailable" formatted="false">"Carga salva. Notificação indisponível."</string>
+    <string name="s_cannot_reopen_the_journal" formatted="false">"Não foi possível reabrir o registro."</string>
+    <string name="s_testing_both_connections" formatted="false">"Testando as duas conexões…"</string>
+    <string name="s_parked_adb_test" formatted="false">"Teste ADB com o veículo estacionado"</string>
+    <string name="s_collecting_diagnostics" formatted="false">"Coletando diagnóstico…"</string>
+    <string name="s_export_diagnostics_for_all_tabs" formatted="false">"Exportar diagnóstico de todas as abas"</string>
+    <string name="s_journal_unreadable_other_data_collected" formatted="false">"Registro ilegível. Outros dados coletados."</string>
+    <string name="s_no_report_this_session" formatted="false">"Nenhum relatório nesta sessão."</string>
+    <string name="s_saved_to_downloads" formatted="false">"Salvo em Downloads"</string>
+    <string name="s_temporary_report_ready" formatted="false">"Relatório temporário pronto"</string>
+    <string name="s_bytes" formatted="false">" bytes"</string>
+    <string name="s_close" formatted="false">"Fechar"</string>
+    <string name="s_save_as" formatted="false">"Salvar como…"</string>
+    <string name="s_share" formatted="false">"Compartilhar…"</string>
+    <string name="s_share_diagnostics" formatted="false">"Compartilhar diagnóstico"</string>
+    <string name="s_could_not_open_share_menu" formatted="false">"Falha ao abrir o menu de compartilhamento."</string>
+    <string name="s_could_not_save_diagnostics" formatted="false">"Não foi possível salvar o diagnóstico."</string>
+    <string name="s_diagnostics_saved" formatted="false">"Diagnóstico salvo."</string>
+    <string name="s_my_vehicle" formatted="false">"Meu veículo · "</string>
+    <string name="s_configure_adb" formatted="false">"Configurar ADB · "</string>
+    <string name="s_diagnostics" formatted="false">"Diagnóstico"</string>
+    <string name="s_connection" formatted="false">"Conexão · "</string>
+    <string name="s_alternative" formatted="false">"Alternativa"</string>
+    <string name="s_standard" formatted="false">"Padrão"</string>
+    <string name="s_adb_connection" formatted="false">"Conexão ADB"</string>
+    <string name="s_standard_5037_or_5555" formatted="false">"Padrão · 5037 ou 5555"</string>
+    <string name="s_alternative_5555_256_kib" formatted="false">"Alternativa · 5555, 256 KiB"</string>
+    <string name="s_test_both_adb_modes_and_create" formatted="false">"Testar os dois modos ADB e criar TXT"</string>
+    <string name="s_only_while_parked_uses_existing_access" formatted="false">"Somente com o veículo estacionado. Usa as permissões existentes e mantém o modo escolhido."</string>
+    <string name="s_last_report_this_session" formatted="false">"Último relatório desta sessão"</string>
+    <string name="s_one_txt_for_this_profile_including" formatted="false">"Um TXT deste perfil com histórico, horários, quilometragem e leituras. Até 35 s. No Android 10 ou superior, veja Downloads."</string>
+    <string name="s_nominal_battery_capacity_kwh" formatted="false">"Capacidade nominal da bateria (kWh)"</string>
+    <string name="s_plan_your_charge_track_your_energy" formatted="false">"Planeje a carga. Acompanhe a energia."</string>
+    <string name="s_version" formatted="false">"Versão "</string>
+    <string name="s_mit_license" formatted="false">"Licença MIT"</string>
+    <string name="s_optional_adb_uses_loopback_ports_5555" formatted="false">"O ADB opcional usa as portas locais 5555 ou 5037. Os perfis e registros ficam no dispositivo. No Android 10 ou posterior, a criação do relatório pode salvar uma cópia com histórico e pagamentos em Downloads. Confira antes de compartilhar."</string>
+    <string name="s_publisher" formatted="false">"Publicador"</string>
+    <string name="s_brand_assets" formatted="false">"Recursos da marca"</string>
+    <string name="s_could_not_read_the_notice" formatted="false">"Falha ao ler o documento."</string>
+    <string name="s_adb_profile" formatted="false">"Perfil ADB · "</string>
+    <string name="s_finish_the_session_first" formatted="false">"Conclua a carga primeiro."</string>
+    <string name="s_kwh_start_end" formatted="false">"kWh · início → fim"</string>
+    <string name="s_total_consumption" formatted="false">"Consumo total   "</string>
+    <string name="s_battery_energy" formatted="false">"Energia da bateria   "</string>
+    <string name="s_reset" formatted="false">"   (reinício?)"</string>
+    <string name="s_adb_connecting" formatted="false">"ADB · conectando"</string>
+    <string name="s_adb_readings_received_check_values" formatted="false">"Leituras ADB coletadas. Confira os valores."</string>
+    <string name="s_port_5555" formatted="false">"porta 5555"</string>
+    <string name="s_authorization" formatted="false">"autorização"</string>
+    <string name="s_handshake" formatted="false">"negociação"</string>
+    <string name="s_reading_autoservice" formatted="false">"lendo autoservice"</string>
+    <string name="s_autoservice_access_denied" formatted="false">"acesso ao autoservice negado"</string>
+    <string name="s_autoservice_not_found" formatted="false">"autoservice não encontrado"</string>
+    <string name="s_empty_autoservice_response" formatted="false">"resposta vazia do autoservice"</string>
+    <string name="s_unknown_autoservice_response" formatted="false">"resposta desconhecida do autoservice"</string>
+    <string name="s_adb_connected" formatted="false">"ADB conectado · "</string>
+    <string name="s_timeout" formatted="false">"tempo esgotado"</string>
+    <string name="s_retry_in_3_s" formatted="false">" · nova tentativa em 3 s"</string>
+    <string name="s_charging_time" formatted="false">"Informe a duração da carga"</string>
+    <string name="s_hours_until_departure" formatted="false">"Até a saída"</string>
+    <string name="s_departure" formatted="false">"Saída"</string>
+    <string name="s_maximum_current_with_late_start" formatted="false">"Corrente máxima com início tardio"</string>
+    <string name="s_use_maximum_current_with_the_latest" formatted="false">"Usar a corrente máxima e começar o mais tarde possível"</string>
+    <string name="s_battery_alt" formatted="false">"Bateria"</string>
+    <string name="s_current_soc" formatted="false">"SOC atual"</string>
+    <string name="s_target_soc" formatted="false">"SOC desejado"</string>
+    <string name="s_state_of_health" formatted="false">"Estado de saúde SOH"</string>
+    <string name="s_current_capacity" formatted="false">"Capacidade atual"</string>
+    <string name="s_charge_needed_estimate" formatted="false">"Carga necessária (estimativa)"</string>
+    <string name="s_grid" formatted="false">"Rede elétrica"</string>
+    <string name="s_voltage_during_charging_v" formatted="false">"Tensão durante a carga"</string>
+    <string name="s_power_factor_pf" formatted="false">"Fator de potência (PF)"</string>
+    <string name="s_continuous_line_limit_a_per_phase" formatted="false">"Corrente máxima contínua por fase"</string>
+    <string name="s_check_continuous_wiring_and_outlet_ratings" formatted="false">"Verifique o disjuntor e os limites de uso contínuo dos cabos e da tomada. Use a tensão entre fase e neutro."</string>
+    <string name="s_charger" formatted="false">"Carregador"</string>
+    <string name="s_charger_currents_for_this_line_a" formatted="false">"Correntes do carregador para esta linha (A)"</string>
+    <string name="s_separate_supported_currents_with_spaces_respect" formatted="false">"Separe as correntes com espaços. Respeite o limite do veículo."</string>
+    <string name="s_average_slow_ac_charging_losses" formatted="false">"Perdas médias na carga lenta em CA (%)"</string>
+    <string name="s_delay_options_h" formatted="false">"Atrasos de início (h)"</string>
+    <string name="s_enter_the_charging_start_delays_supported" formatted="false">"Insira os atrasos de início aceitos pelo carregador."</string>
+    <string name="s_calculated_values" formatted="false">"Resultados"</string>
+    <string name="s_parameter" formatted="false">"Parâmetro"</string>
+    <string name="s_lower" formatted="false">"Menor"</string>
+    <string name="s_suggested" formatted="false">"Sugerido"</string>
+    <string name="s_higher" formatted="false">"Maior"</string>
+    <string name="s_current" formatted="false">"Corrente"</string>
+    <string name="s_start_delay" formatted="false">"Atraso de início"</string>
+    <string name="s_start_alt" formatted="false">"Início"</string>
+    <string name="s_duration" formatted="false">"Duração"</string>
+    <string name="s_soc_at_departure_without_cutoff" formatted="false">"SOC na saída sem corte"</string>
+    <string name="s_finish_alt" formatted="false">"Fim"</string>
+    <string name="s_grid_energy_estimate" formatted="false">"Energia da rede estimada"</string>
+    <string name="s_battery_energy_estimate" formatted="false">"Energia estimada para a bateria"</string>
+    <string name="s_set_the_charger_manually" formatted="false">"Ajuste a corrente e o temporizador no carregador manualmente."</string>
+    <string name="s_hh_hh_or_hh_mm" formatted="false">"hh,hh ou hh:mm"</string>
+    <string name="s_clock_change_choose_another_time" formatted="false">"Mudança de horário. Escolha outro horário."</string>
+    <string name="s_choose_a_future_time" formatted="false">"Escolha um horário futuro."</string>
+    <string name="s_1_min" formatted="false">"&lt; 1 min"</string>
+    <string name="s_h" formatted="false">" h "</string>
+    <string name="s_time" formatted="false">"Hora"</string>
+    <string name="s_enter_charger_currents_within_the_line" formatted="false">"Insira correntes dentro do limite da linha."</string>
+    <string name="s_check_the_fields_outlined_in_red" formatted="false">"Verifique os campos em vermelho."</string>
+    <string name="s_target_already_reached" formatted="false">"Meta já atingida."</string>
+    <string name="s_not_enough_time_adjust_the_departure" formatted="false">"Tempo insuficiente. Ajuste a saída ou a meta."</string>
+    <string name="s_ntoo_late" formatted="false">"\nMuito tarde"</string>
+    <string name="s_no_samples_yet" formatted="false">"Ainda não há leituras."</string>
+    <string name="s_plot_against_soc_instead_of_time" formatted="false">"Usar SOC em vez de tempo no eixo X"</string>
+    <string name="s_points_follow_recording_order_missing_readings" formatted="false">"Os pontos seguem a ordem de registro. Valores ausentes ou intervalos acima de 15 min interrompem as linhas."</string>
+    <string name="s_elapsed_minutes" formatted="false">"Minutos decorridos"</string>
+    <string name="s_battery_temperature_c" formatted="false">"Temperatura da bateria (°C)"</string>
+    <string name="s_no_readings_for_the_selected_curves" formatted="false">"Sem leituras para estas curvas."</string>
+    <string name="s_select_a_curve_to_display" formatted="false">"Selecione uma curva."</string>
+    <string name="s_estimated_losses_by_session_ac_and" formatted="false">"Perdas estimadas por carga (%). CA e CC são comparadas separadamente. Correlação não implica causalidade."</string>
+    <string name="s_compare_by" formatted="false">"Comparar por · "</string>
+    <string name="s_of" formatted="false">" de "</string>
+    <string name="s_sessions" formatted="false">" cargas"</string>
+    <string name="s_mean_loss" formatted="false">"  ·  Perda média "</string>
+    <string name="s_factor_value" formatted="false">"Valor do fator"</string>
+    <string name="s_too_few_observations_or_too_little" formatted="false">"Poucos dados ou pouca variação para identificar uma tendência."</string>
+    <string name="s_excludes_unfinished_sessions_missing_values_and" formatted="false">"Exclui cargas não concluídas, dados ausentes e estimativas inconsistentes."</string>
+    <string name="s_comparison_factor" formatted="false">"Fator de comparação"</string>
+    <string name="s_soc" formatted="false">"SOC"</string>
+    <string name="s_min_alt" formatted="false">"Mín."</string>
+    <string name="s_mean" formatted="false">"Média"</string>
+    <string name="s_max" formatted="false">"Máx."</string>
+    <string name="s_starting_soc" formatted="false">"SOC inicial (%)"</string>
+    <string name="s_final_soc_alt" formatted="false">"SOC final (%)"</string>
+    <string name="s_soc_gain_percentage_points" formatted="false">"Aumento do SOC (pontos percentuais)"</string>
+    <string name="s_starting_soh" formatted="false">"SOH inicial (%)"</string>
+    <string name="s_minimum_battery_temperature_at_start_c" formatted="false">"Temperatura mínima inicial da bateria (°C)"</string>
+    <string name="s_mean_battery_temperature_at_start_c" formatted="false">"Temperatura média inicial da bateria (°C)"</string>
+    <string name="s_maximum_battery_temperature_at_start_c" formatted="false">"Temperatura máxima inicial da bateria (°C)"</string>
+    <string name="s_mean_battery_temperature_change_c" formatted="false">"Variação da temperatura média da bateria (°C)"</string>
+    <string name="s_outside_temperature_at_start_c" formatted="false">"Temperatura externa inicial (°C)"</string>
+    <string name="s_starting_odometer_km" formatted="false">"Quilometragem inicial (km)"</string>
+    <string name="s_duration_minutes" formatted="false">"Duração (min)"</string>
+    <string name="s_meter_energy_kwh" formatted="false">"Energia do medidor (kWh)"</string>
+    <string name="s_configured_ac_current_per_phase_a" formatted="false">"Corrente CA por fase (A)"</string>
+    <string name="s_configured_apparent_power_kva" formatted="false">"Potência aparente configurada (kVA)"</string>
+    <string name="s_date" formatted="false">"Data"</string>
+    <string name="s_start_stamp" formatted="false">"Início da carga"</string>
+    <string name="s_end_stamp" formatted="false">"Fim da carga"</string>
+    <string name="s_manual_time" formatted="false">"Horário alterado. Insira as leituras desse momento."</string>
+    <string name="s_future" formatted="false">"A data e a hora não podem estar no futuro."</string>
+    <string name="s_overlap" formatted="false">"Há sobreposição com outra carga. Confira as datas."</string>
+    <string name="s_order" formatted="false">"Escolha um horário posterior à última leitura."</string>
+    <string name="s_enter_manually" formatted="false">"Insira as leituras manualmente."</string>
+    <string name="s_invalid_values" formatted="false">"Confira as leituras e unidades."</string>
+    <string name="s_soc_range" formatted="false">"SOC entre 0 e 100%."</string>
+    <string name="s_soh_range" formatted="false">"SOH acima de 0 e até 100%."</string>
+    <string name="s_meter_positive" formatted="false">"Insira uma diferença positiva."</string>
+    <string name="s_temp_check" formatted="false">"Confira as temperaturas e a ordem."</string>
+    <string name="s_power_positive" formatted="false">"A tensão e a corrente de carga devem ser positivas."</string>
+    <string name="s_check_odo" formatted="false">"Confira a quilometragem."</string>
+    <string name="s_energy_check" formatted="false">"Confira os medidores de energia."</string>
+    <string name="s_check_number" formatted="false">"Insira um número válido."</string>
+    <string name="s_bad_stamp" formatted="false">"Confira a data e a hora locais (dd.mm.aaaa, hh:mm)."</string>
+    <string name="s_tariff" formatted="false">"Tarifa"</string>
+    <string name="s_no_tariff" formatted="false">"Sem tarifa"</string>
+    <string name="s_own" formatted="false">"Minha tarifa"</string>
+    <string name="s_fast" formatted="false">"Padrão rápida"</string>
+    <string name="s_slow" formatted="false">"Padrão lenta"</string>
+    <string name="s_rate" formatted="false">"Preço por kWh"</string>
+    <string name="s_paid" formatted="false">"Valor pago pela energia"</string>
+    <string name="s_cost" formatted="false">"Custo da carga"</string>
+    <string name="s_estimated_meter" formatted="false">"Medidor estimado pelo pagamento"</string>
+    <string name="s_currency" formatted="false">"Moeda"</string>
+    <string name="s_three_letters" formatted="false">"Insira três letras"</string>
+    <string name="s_save" formatted="false">"Salvar"</string>
+    <string name="s_bad_rate" formatted="false">"Confira a tarifa e o valor."</string>
+    <string name="s_energy_note" formatted="false">"Deixe o medidor em branco para calcular kWh pelo pagamento sem taxas extras."</string>
+    <string name="s_calculated" formatted="false">"Calculado"</string>
+    <string name="s_plan_title" formatted="false">"Cálculo de corrente de carga lenta (CA)"</string>
+    <string name="s_plan_nominal" formatted="false">"Capacidade nominal"</string>
+    <string name="s_average_losses" formatted="false">"Perdas médias"</string>
+    <string name="s_rates" formatted="false">"Tarifas"</string>
+    <string name="s_rate_override" formatted="false">"A mudança de preço vale somente para esta carga."</string>
+</resources>

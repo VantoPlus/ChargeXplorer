@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 VantoPlus -->
+<resources>
+    <string name="s_current_calculation" formatted="false">"电流计算"</string>
+    <string name="s_charge" formatted="false">"充电"</string>
+    <string name="s_history" formatted="false">"历史记录"</string>
+    <string name="s_insights" formatted="false">"分析"</string>
+    <string name="s_settings" formatted="false">"设置"</string>
+    <string name="s_quit" formatted="false">"退出"</string>
+    <string name="s_open_sessions" formatted="false">"进行中的充电"</string>
+    <string name="s_language" formatted="false">"语言"</string>
+    <string name="s_manual" formatted="false">"手动输入"</string>
+    <string name="s_my_ev" formatted="false">"我的车辆"</string>
+    <string name="s_add_vehicle" formatted="false">"+ 添加车辆"</string>
+    <string name="s_vehicle_profiles" formatted="false">"车辆档案"</string>
+    <string name="s_vehicle_name" formatted="false">"车辆名称"</string>
+    <string name="s_new_local_profile" formatted="false">"新建本地档案"</string>
+    <string name="s_cancel" formatted="false">"取消"</string>
+    <string name="s_add" formatted="false">"添加"</string>
+    <string name="s_use_1_to_40_characters" formatted="false">"请输入 1 到 40 个字符。"</string>
+    <string name="s_name_already_in_use" formatted="false">"该名称已被使用。"</string>
+    <string name="s_could_not_read_this_journal_your" formatted="false">"无法读取日志。文件已保留。"</string>
+    <string name="s_ac_phases" formatted="false">"交流相数"</string>
+    <string name="s_new_charge" formatted="false">"新建充电记录"</string>
+    <string name="s_session_in_progress" formatted="false">"正在充电"</string>
+    <string name="s_dc_charging" formatted="false">"直流充电"</string>
+    <string name="s_capture_charge_start" formatted="false">"记录充电开始"</string>
+    <string name="s_initial_meter_kwh" formatted="false">"初始电表读数，kWh   "</string>
+    <string name="s_finish_charge" formatted="false">"结束充电记录"</string>
+    <string name="s_add_reading" formatted="false">"添加读数"</string>
+    <string name="s_while_parked_tap_at_the_time" formatted="false">"请在停车时点击记录，核对读数后保存。"</string>
+    <string name="s_journal_error" formatted="false">"日志错误"</string>
+    <string name="s_start" formatted="false">"开始"</string>
+    <string name="s_finish" formatted="false">"结束"</string>
+    <string name="s_reading" formatted="false">"读数"</string>
+    <string name="s_no_fresh_adb_data_enter_readings" formatted="false">"无最新 ADB 数据，请手动输入。"</string>
+    <string name="s_adb_readings_captured_check_values" formatted="false">"已采集 ADB 读数，请核对。"</string>
+    <string name="s_energy_in_battery_kwh" formatted="false">"电池剩余电量 (kWh)"</string>
+    <string name="s_external_meter_reading_kwh" formatted="false">"外部电表读数 (kWh)"</string>
+    <string name="s_actual_charging_current_a" formatted="false">"实际充电电流 (A)"</string>
+    <string name="s_actual_voltage_v" formatted="false">"实际电压 (V)"</string>
+    <string name="s_nominal_capacity_kwh" formatted="false">"标称容量 (kWh)"</string>
+    <string name="s_actual_capacity_kwh" formatted="false">"实际容量 (kWh)"</string>
+    <string name="s_final_meter_kwh" formatted="false">"结束电表读数 (kWh)"</string>
+    <string name="s_starting_reading" formatted="false">"初始读数   "</string>
+    <string name="s_meter_difference_for_session_kwh" formatted="false">"本次电表差值 (kWh)"</string>
+    <string name="s_odometer_km" formatted="false">"总里程 (km)"</string>
+    <string name="s_battery_min_c" formatted="false">"电池最低温度 (°C)"</string>
+    <string name="s_battery_max_c" formatted="false">"电池最高温度 (°C)"</string>
+    <string name="s_outside_c" formatted="false">"车外温度 (°C)"</string>
+    <string name="s_total_consumption_kwh" formatted="false">"总能耗 (kWh)"</string>
+    <string name="s_save_start" formatted="false">"记录开始"</string>
+    <string name="s_save_and_finish" formatted="false">"保存并结束"</string>
+    <string name="s_save_reading" formatted="false">"保存读数"</string>
+    <string name="s_check_capacity" formatted="false">"请检查容量"</string>
+    <string name="s_enter_soc" formatted="false">"请输入 SOC"</string>
+    <string name="s_use_1_or_3_phases" formatted="false">"请选择单相或三相"</string>
+    <string name="s_meter_cannot_be_negative" formatted="false">"电表读数不能为负"</string>
+    <string name="s_final_reading_must_exceed_initial_reading" formatted="false">"结束读数必须大于初始读数"</string>
+    <string name="s_journal_write_failed" formatted="false">"写入日志失败"</string>
+    <string name="s_charging_history" formatted="false">"充电历史"</string>
+    <string name="s_log_a_session_to_see_its" formatted="false">"记录一次充电后，即可查看读数和估算损耗。"</string>
+    <string name="s_log_charge" formatted="false">"记录充电"</string>
+    <string name="s_all" formatted="false">"全部"</string>
+    <string name="s_all_sessions" formatted="false">"所有充电记录"</string>
+    <string name="s_loss" formatted="false">"% 损耗"</string>
+    <string name="s_no_estimate" formatted="false">"暂无估算"</string>
+    <string name="s_open" formatted="false">"进行中"</string>
+    <string name="s_no_matching_sessions" formatted="false">"无匹配记录。"</string>
+    <string name="s_history_alt" formatted="false">"‹ 历史记录"</string>
+    <string name="s_min" formatted="false">" 分钟"</string>
+    <string name="s_capacity" formatted="false">"容量   "</string>
+    <string name="s_kwh" formatted="false">" kWh"</string>
+    <string name="s_v" formatted="false">" V"</string>
+    <string name="s_a" formatted="false">" A"</string>
+    <string name="s_continue" formatted="false">"继续"</string>
+    <string name="s_meter" formatted="false">"电表   "</string>
+    <string name="s_from_grid" formatted="false">"电网供电量   "</string>
+    <string name="s_battery_gain_from_readings" formatted="false">"按读数计算的电池增量   "</string>
+    <string name="s_battery_gain_from_soc_and_soh" formatted="false">"按 SOC 和 SOH 估算的电池增量   "</string>
+    <string name="s_loss_alt" formatted="false">"损耗   "</string>
+    <string name="s_inconsistent_readings_check_interval_and_meters" formatted="false">"读数不一致，请检查时间范围和电表。"</string>
+    <string name="s_loss_requires_grid_energy_and_either" formatted="false">"计算损耗需要电网用电量，以及电池电量增量或容量、SOH 和 SOC 增幅。"</string>
+    <string name="s_final_meter_kwh_alt" formatted="false">"结束电表读数 (kWh)"</string>
+    <string name="s_session_meter_difference_kwh" formatted="false">"本次电表差值 (kWh)"</string>
+    <string name="s_update_meter_energy" formatted="false">"更新电表数据"</string>
+    <string name="s_could_not_update_this_record" formatted="false">"无法更新记录。"</string>
+    <string name="s_export_readings_as_csv" formatted="false">"导出读数为 CSV"</string>
+    <string name="s_recorded_conditions" formatted="false">"附加信息"</string>
+    <string name="s_battery" formatted="false">"电池   "</string>
+    <string name="s_c_min_mean_max_noutside" formatted="false">" °C（最低 / 平均 / 最高）\n车外   "</string>
+    <string name="s_no_document_picker_available" formatted="false">"没有可用的文件选择器。"</string>
+    <string name="s_export_unavailable_reopen_the_session_and" formatted="false">"请重新打开充电记录后再导出。"</string>
+    <string name="s_csv_saved" formatted="false">"CSV 已保存。"</string>
+    <string name="s_unable_to_save_csv" formatted="false">"无法保存 CSV。"</string>
+    <string name="s_chargexplorer_session_open" formatted="false">"ChargeXplorer · 充电记录进行中"</string>
+    <string name="s_tap_to_add_a_reading_or" formatted="false">"点按以添加读数或结束记录。"</string>
+    <string name="s_session_saved_notification_unavailable" formatted="false">"记录已保存，通知不可用。"</string>
+    <string name="s_cannot_reopen_the_journal" formatted="false">"无法重新打开日志。"</string>
+    <string name="s_testing_both_connections" formatted="false">"正在测试两种连接…"</string>
+    <string name="s_parked_adb_test" formatted="false">"停车时测试 ADB"</string>
+    <string name="s_collecting_diagnostics" formatted="false">"正在收集诊断数据…"</string>
+    <string name="s_export_diagnostics_for_all_tabs" formatted="false">"导出所有选项卡的诊断信息"</string>
+    <string name="s_journal_unreadable_other_data_collected" formatted="false">"日志无法读取，已收集其他数据。"</string>
+    <string name="s_no_report_this_session" formatted="false">"本次使用尚无报告。"</string>
+    <string name="s_saved_to_downloads" formatted="false">"已保存到下载目录"</string>
+    <string name="s_temporary_report_ready" formatted="false">"临时报告已就绪"</string>
+    <string name="s_bytes" formatted="false">" 字节"</string>
+    <string name="s_close" formatted="false">"关闭"</string>
+    <string name="s_save_as" formatted="false">"另存为…"</string>
+    <string name="s_share" formatted="false">"分享…"</string>
+    <string name="s_share_diagnostics" formatted="false">"分享诊断信息"</string>
+    <string name="s_could_not_open_share_menu" formatted="false">"无法打开分享菜单。"</string>
+    <string name="s_could_not_save_diagnostics" formatted="false">"无法保存诊断信息。"</string>
+    <string name="s_diagnostics_saved" formatted="false">"诊断信息已保存。"</string>
+    <string name="s_my_vehicle" formatted="false">"我的车辆 · "</string>
+    <string name="s_configure_adb" formatted="false">"设置 ADB · "</string>
+    <string name="s_diagnostics" formatted="false">"诊断"</string>
+    <string name="s_connection" formatted="false">"连接 · "</string>
+    <string name="s_alternative" formatted="false">"备用"</string>
+    <string name="s_standard" formatted="false">"标准"</string>
+    <string name="s_adb_connection" formatted="false">"ADB 连接"</string>
+    <string name="s_standard_5037_or_5555" formatted="false">"标准 · 5037 或 5555"</string>
+    <string name="s_alternative_5555_256_kib" formatted="false">"备用 · 5555，256 KiB"</string>
+    <string name="s_test_both_adb_modes_and_create" formatted="false">"测试两种 ADB 模式并生成 TXT"</string>
+    <string name="s_only_while_parked_uses_existing_access" formatted="false">"仅限停车时操作。使用现有授权，不改变所选模式。"</string>
+    <string name="s_last_report_this_session" formatted="false">"本次使用的最新报告"</string>
+    <string name="s_one_txt_for_this_profile_including" formatted="false">"本档案的 TXT 含充电历史、时间、里程及电表读数。最多需 35 秒。Android 10 及以上请查看下载目录。"</string>
+    <string name="s_nominal_battery_capacity_kwh" formatted="false">"电池标称容量 (kWh)"</string>
+    <string name="s_plan_your_charge_track_your_energy" formatted="false">"规划充电，跟踪能耗。"</string>
+    <string name="s_version" formatted="false">"版本 "</string>
+    <string name="s_mit_license" formatted="false">"MIT 许可证"</string>
+    <string name="s_optional_adb_uses_loopback_ports_5555" formatted="false">"可选的 ADB 使用本地端口 5555 或 5037。车辆配置和记录保存在本机。Android 10 及以上版本生成诊断报告时，可能会将含充电历史和付款信息的副本保存到下载文件夹。分享前请检查。"</string>
+    <string name="s_publisher" formatted="false">"发布者"</string>
+    <string name="s_brand_assets" formatted="false">"品牌素材"</string>
+    <string name="s_could_not_read_the_notice" formatted="false">"无法读取文档。"</string>
+    <string name="s_adb_profile" formatted="false">"ADB 档案 · "</string>
+    <string name="s_finish_the_session_first" formatted="false">"请先结束充电记录。"</string>
+    <string name="s_kwh_start_end" formatted="false">"kWh · 开始 → 结束"</string>
+    <string name="s_total_consumption" formatted="false">"总能耗   "</string>
+    <string name="s_battery_energy" formatted="false">"电池电量   "</string>
+    <string name="s_reset" formatted="false">"   （已重置？）"</string>
+    <string name="s_adb_connecting" formatted="false">"ADB · 正在连接"</string>
+    <string name="s_adb_readings_received_check_values" formatted="false">"已采集 ADB 读数，请核对。"</string>
+    <string name="s_port_5555" formatted="false">"端口 5555"</string>
+    <string name="s_authorization" formatted="false">"授权"</string>
+    <string name="s_handshake" formatted="false">"握手"</string>
+    <string name="s_reading_autoservice" formatted="false">"正在读取 autoservice"</string>
+    <string name="s_autoservice_access_denied" formatted="false">"无权访问 autoservice"</string>
+    <string name="s_autoservice_not_found" formatted="false">"未找到 autoservice"</string>
+    <string name="s_empty_autoservice_response" formatted="false">"autoservice 响应为空"</string>
+    <string name="s_unknown_autoservice_response" formatted="false">"无法识别 autoservice 响应"</string>
+    <string name="s_adb_connected" formatted="false">"ADB 已连接 · "</string>
+    <string name="s_timeout" formatted="false">"超时"</string>
+    <string name="s_retry_in_3_s" formatted="false">" · 3 秒后重试"</string>
+    <string name="s_charging_time" formatted="false">"设置充电时长"</string>
+    <string name="s_hours_until_departure" formatted="false">"距出发"</string>
+    <string name="s_departure" formatted="false">"出发"</string>
+    <string name="s_maximum_current_with_late_start" formatted="false">"最大电流延迟启动"</string>
+    <string name="s_use_maximum_current_with_the_latest" formatted="false">"使用最大电流并尽可能晚开始"</string>
+    <string name="s_battery_alt" formatted="false">"电池"</string>
+    <string name="s_current_soc" formatted="false">"当前 SOC"</string>
+    <string name="s_target_soc" formatted="false">"目标 SOC"</string>
+    <string name="s_state_of_health" formatted="false">"电池健康度 SOH"</string>
+    <string name="s_current_capacity" formatted="false">"当前容量"</string>
+    <string name="s_charge_needed_estimate" formatted="false">"所需电量（估算）"</string>
+    <string name="s_grid" formatted="false">"电网"</string>
+    <string name="s_voltage_during_charging_v" formatted="false">"充电电压"</string>
+    <string name="s_power_factor_pf" formatted="false">"功率因数 (PF)"</string>
+    <string name="s_continuous_line_limit_a_per_phase" formatted="false">"每相持续电流上限"</string>
+    <string name="s_check_continuous_wiring_and_outlet_ratings" formatted="false">"请核实断路器及线路和插座的持续电流限值。请使用相线与零线之间的电压。"</string>
+    <string name="s_charger" formatted="false">"充电器"</string>
+    <string name="s_charger_currents_for_this_line_a" formatted="false">"该线路可用的充电电流 (A)"</string>
+    <string name="s_separate_supported_currents_with_spaces_respect" formatted="false">"请用空格分隔支持的电流档位，并遵守车辆限值。"</string>
+    <string name="s_average_slow_ac_charging_losses" formatted="false">"交流慢充平均损耗 (%)"</string>
+    <string name="s_delay_options_h" formatted="false">"延迟启动选项 (h)"</string>
+    <string name="s_enter_the_charging_start_delays_supported" formatted="false">"请输入充电器支持的启动延迟时长。"</string>
+    <string name="s_calculated_values" formatted="false">"计算结果"</string>
+    <string name="s_parameter" formatted="false">"参数"</string>
+    <string name="s_lower" formatted="false">"较低"</string>
+    <string name="s_suggested" formatted="false">"推荐"</string>
+    <string name="s_higher" formatted="false">"较高"</string>
+    <string name="s_current" formatted="false">"电流"</string>
+    <string name="s_start_delay" formatted="false">"启动延迟"</string>
+    <string name="s_start_alt" formatted="false">"开始"</string>
+    <string name="s_duration" formatted="false">"时长"</string>
+    <string name="s_soc_at_departure_without_cutoff" formatted="false">"未提前停止时的出发 SOC"</string>
+    <string name="s_finish_alt" formatted="false">"结束"</string>
+    <string name="s_grid_energy_estimate" formatted="false">"电网用电量（估算）"</string>
+    <string name="s_battery_energy_estimate" formatted="false">"充入电池的电量（估算）"</string>
+    <string name="s_set_the_charger_manually" formatted="false">"请手动设置充电器的电流和定时器。"</string>
+    <string name="s_hh_hh_or_hh_mm" formatted="false">"小时小数或时:分"</string>
+    <string name="s_clock_change_choose_another_time" formatted="false">"时钟调整，请另选时间。"</string>
+    <string name="s_choose_a_future_time" formatted="false">"请选择未来的时间。"</string>
+    <string name="s_1_min" formatted="false">"&lt; 1 分钟"</string>
+    <string name="s_h" formatted="false">" 小时 "</string>
+    <string name="s_time" formatted="false">"时间"</string>
+    <string name="s_enter_charger_currents_within_the_line" formatted="false">"请输入线路限值以内的充电电流。"</string>
+    <string name="s_check_the_fields_outlined_in_red" formatted="false">"请检查红框中的字段。"</string>
+    <string name="s_target_already_reached" formatted="false">"已达到目标。"</string>
+    <string name="s_not_enough_time_adjust_the_departure" formatted="false">"时间不足，请调整出发时间或目标。"</string>
+    <string name="s_ntoo_late" formatted="false">"\n来不及"</string>
+    <string name="s_no_samples_yet" formatted="false">"暂无读数。"</string>
+    <string name="s_plot_against_soc_instead_of_time" formatted="false">"横轴使用 SOC 代替时间"</string>
+    <string name="s_points_follow_recording_order_missing_readings" formatted="false">"按记录顺序绘制。读数缺失或间隔超过 15 分钟时折线断开。"</string>
+    <string name="s_elapsed_minutes" formatted="false">"已用分钟数"</string>
+    <string name="s_battery_temperature_c" formatted="false">"电池温度 (°C)"</string>
+    <string name="s_no_readings_for_the_selected_curves" formatted="false">"所选曲线暂无读数。"</string>
+    <string name="s_select_a_curve_to_display" formatted="false">"请选择曲线。"</string>
+    <string name="s_estimated_losses_by_session_ac_and" formatted="false">"每次充电的估算损耗 (%)。交流和直流分开比较。相关不代表因果。"</string>
+    <string name="s_compare_by" formatted="false">"比较参数 · "</string>
+    <string name="s_of" formatted="false">" / "</string>
+    <string name="s_sessions" formatted="false">" 次充电"</string>
+    <string name="s_mean_loss" formatted="false">"  ·  平均损耗 "</string>
+    <string name="s_factor_value" formatted="false">"参数值"</string>
+    <string name="s_too_few_observations_or_too_little" formatted="false">"样本或变化不足，无法判断趋势。"</string>
+    <string name="s_excludes_unfinished_sessions_missing_values_and" formatted="false">"已排除未结束、数据不全或损耗估值矛盾的记录。"</string>
+    <string name="s_comparison_factor" formatted="false">"比较参数"</string>
+    <string name="s_soc" formatted="false">"SOC"</string>
+    <string name="s_min_alt" formatted="false">"最低"</string>
+    <string name="s_mean" formatted="false">"平均"</string>
+    <string name="s_max" formatted="false">"最高"</string>
+    <string name="s_starting_soc" formatted="false">"起始 SOC (%)"</string>
+    <string name="s_final_soc_alt" formatted="false">"结束 SOC (%)"</string>
+    <string name="s_soc_gain_percentage_points" formatted="false">"SOC 增幅（百分点）"</string>
+    <string name="s_starting_soh" formatted="false">"起始 SOH (%)"</string>
+    <string name="s_minimum_battery_temperature_at_start_c" formatted="false">"起始电池最低温度 (°C)"</string>
+    <string name="s_mean_battery_temperature_at_start_c" formatted="false">"起始电池平均温度 (°C)"</string>
+    <string name="s_maximum_battery_temperature_at_start_c" formatted="false">"起始电池最高温度 (°C)"</string>
+    <string name="s_mean_battery_temperature_change_c" formatted="false">"电池平均温度变化 (°C)"</string>
+    <string name="s_outside_temperature_at_start_c" formatted="false">"起始车外温度 (°C)"</string>
+    <string name="s_starting_odometer_km" formatted="false">"起始里程 (km)"</string>
+    <string name="s_duration_minutes" formatted="false">"时长（分钟）"</string>
+    <string name="s_meter_energy_kwh" formatted="false">"电表计量电量 (kWh)"</string>
+    <string name="s_configured_ac_current_per_phase_a" formatted="false">"交流每相电流 (A)"</string>
+    <string name="s_configured_apparent_power_kva" formatted="false">"设定视在功率 (kVA)"</string>
+    <string name="s_date" formatted="false">"日期"</string>
+    <string name="s_start_stamp" formatted="false">"充电开始"</string>
+    <string name="s_end_stamp" formatted="false">"充电结束"</string>
+    <string name="s_manual_time" formatted="false">"时间已修改，请手动输入当时的读数。"</string>
+    <string name="s_future" formatted="false">"日期和时间不能晚于现在。"</string>
+    <string name="s_overlap" formatted="false">"与其他充电记录重叠，请检查日期。"</string>
+    <string name="s_order" formatted="false">"请选择晚于上次读数的时间。"</string>
+    <string name="s_enter_manually" formatted="false">"请手动输入读数。"</string>
+    <string name="s_invalid_values" formatted="false">"请检查读数和单位。"</string>
+    <string name="s_soc_range" formatted="false">"SOC 应为 0 到 100%。"</string>
+    <string name="s_soh_range" formatted="false">"SOH 必须大于 0 且不超过 100%。"</string>
+    <string name="s_meter_positive" formatted="false">"请输入正的电表差值。"</string>
+    <string name="s_temp_check" formatted="false">"请检查电池温度及其顺序。"</string>
+    <string name="s_power_positive" formatted="false">"电压和充电电流必须为正。"</string>
+    <string name="s_check_odo" formatted="false">"请检查里程。"</string>
+    <string name="s_energy_check" formatted="false">"请检查电量计数器。"</string>
+    <string name="s_check_number" formatted="false">"请输入有效数字。"</string>
+    <string name="s_bad_stamp" formatted="false">"请检查当地日期和时间（日.月.年，时:分）。"</string>
+    <string name="s_tariff" formatted="false">"电价"</string>
+    <string name="s_no_tariff" formatted="false">"无电价"</string>
+    <string name="s_own" formatted="false">"自用电价"</string>
+    <string name="s_fast" formatted="false">"常用快充"</string>
+    <string name="s_slow" formatted="false">"常用慢充"</string>
+    <string name="s_rate" formatted="false">"每千瓦时价格"</string>
+    <string name="s_paid" formatted="false">"已付电费"</string>
+    <string name="s_cost" formatted="false">"充电费用"</string>
+    <string name="s_estimated_meter" formatted="false">"按付款估算读数"</string>
+    <string name="s_currency" formatted="false">"货币"</string>
+    <string name="s_three_letters" formatted="false">"请输入三个字母"</string>
+    <string name="s_save" formatted="false">"保存"</string>
+    <string name="s_bad_rate" formatted="false">"请检查电价和付款。"</string>
+    <string name="s_energy_note" formatted="false">"留空电表可按付款计算电量。请扣除额外费用。"</string>
+    <string name="s_calculated" formatted="false">"计算值"</string>
+    <string name="s_plan_title" formatted="false">"慢充（交流）电流计算"</string>
+    <string name="s_plan_nominal" formatted="false">"标称容量"</string>
+    <string name="s_average_losses" formatted="false">"平均损耗"</string>
+    <string name="s_rates" formatted="false">"电价"</string>
+    <string name="s_rate_override" formatted="false">"修改的价格仅用于本次充电。"</string>
+</resources>

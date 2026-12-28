@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (c) 2026 VantoPlus -->
+<resources>
+    <string name="s_current_calculation" formatted="false">"전류 계산"</string>
+    <string name="s_charge" formatted="false">"충전"</string>
+    <string name="s_history" formatted="false">"기록"</string>
+    <string name="s_insights" formatted="false">"분석"</string>
+    <string name="s_settings" formatted="false">"설정"</string>
+    <string name="s_quit" formatted="false">"종료"</string>
+    <string name="s_open_sessions" formatted="false">"진행 중인 충전"</string>
+    <string name="s_language" formatted="false">"언어"</string>
+    <string name="s_manual" formatted="false">"수동 입력"</string>
+    <string name="s_my_ev" formatted="false">"내 차량"</string>
+    <string name="s_add_vehicle" formatted="false">"+ 차량 추가"</string>
+    <string name="s_vehicle_profiles" formatted="false">"차량 프로필"</string>
+    <string name="s_vehicle_name" formatted="false">"차량 이름"</string>
+    <string name="s_new_local_profile" formatted="false">"새 로컬 프로필"</string>
+    <string name="s_cancel" formatted="false">"취소"</string>
+    <string name="s_add" formatted="false">"추가"</string>
+    <string name="s_use_1_to_40_characters" formatted="false">"1~40자로 입력하세요."</string>
+    <string name="s_name_already_in_use" formatted="false">"이미 사용 중인 이름입니다."</string>
+    <string name="s_could_not_read_this_journal_your" formatted="false">"기록을 읽을 수 없습니다. 파일은 보존되었습니다."</string>
+    <string name="s_ac_phases" formatted="false">"AC 위상 수"</string>
+    <string name="s_new_charge" formatted="false">"새 충전"</string>
+    <string name="s_session_in_progress" formatted="false">"충전 중"</string>
+    <string name="s_dc_charging" formatted="false">"DC 충전"</string>
+    <string name="s_capture_charge_start" formatted="false">"충전 시작 기록"</string>
+    <string name="s_initial_meter_kwh" formatted="false">"시작 계량기 값, kWh   "</string>
+    <string name="s_finish_charge" formatted="false">"충전 기록 종료"</string>
+    <string name="s_add_reading" formatted="false">"측정값 추가"</string>
+    <string name="s_while_parked_tap_at_the_time" formatted="false">"주차 중 측정 시점에 누르고 값을 확인한 후 저장하세요."</string>
+    <string name="s_journal_error" formatted="false">"기록 오류"</string>
+    <string name="s_start" formatted="false">"시작"</string>
+    <string name="s_finish" formatted="false">"종료"</string>
+    <string name="s_reading" formatted="false">"측정값"</string>
+    <string name="s_no_fresh_adb_data_enter_readings" formatted="false">"최신 ADB 데이터가 없습니다. 직접 입력하세요."</string>
+    <string name="s_adb_readings_captured_check_values" formatted="false">"ADB 측정값을 가져왔습니다. 확인하세요."</string>
+    <string name="s_energy_in_battery_kwh" formatted="false">"배터리 잔여 에너지 (kWh)"</string>
+    <string name="s_external_meter_reading_kwh" formatted="false">"외부 계량기 값 (kWh)"</string>
+    <string name="s_actual_charging_current_a" formatted="false">"실제 충전 전류 (A)"</string>
+    <string name="s_actual_voltage_v" formatted="false">"실제 전압 (V)"</string>
+    <string name="s_nominal_capacity_kwh" formatted="false">"정격 용량 (kWh)"</string>
+    <string name="s_actual_capacity_kwh" formatted="false">"실제 용량 (kWh)"</string>
+    <string name="s_final_meter_kwh" formatted="false">"최종 계량기 값 (kWh)"</string>
+    <string name="s_starting_reading" formatted="false">"시작 측정값   "</string>
+    <string name="s_meter_difference_for_session_kwh" formatted="false">"이번 충전의 계량기 차이 (kWh)"</string>
+    <string name="s_odometer_km" formatted="false">"누적 주행거리 (km)"</string>
+    <string name="s_battery_min_c" formatted="false">"배터리 최저 온도 (°C)"</string>
+    <string name="s_battery_max_c" formatted="false">"배터리 최고 온도 (°C)"</string>
+    <string name="s_outside_c" formatted="false">"외부 온도 (°C)"</string>
+    <string name="s_total_consumption_kwh" formatted="false">"총 소비 전력량 (kWh)"</string>
+    <string name="s_save_start" formatted="false">"시작 기록"</string>
+    <string name="s_save_and_finish" formatted="false">"저장 후 종료"</string>
+    <string name="s_save_reading" formatted="false">"측정값 저장"</string>
+    <string name="s_check_capacity" formatted="false">"용량을 확인하세요"</string>
+    <string name="s_enter_soc" formatted="false">"SOC를 입력하세요"</string>
+    <string name="s_use_1_or_3_phases" formatted="false">"단상 또는 3상을 선택하세요"</string>
+    <string name="s_meter_cannot_be_negative" formatted="false">"계량기 값은 음수일 수 없습니다"</string>
+    <string name="s_final_reading_must_exceed_initial_reading" formatted="false">"최종 값은 시작 값보다 커야 합니다"</string>
+    <string name="s_journal_write_failed" formatted="false">"기록 저장 실패"</string>
+    <string name="s_charging_history" formatted="false">"충전 기록"</string>
+    <string name="s_log_a_session_to_see_its" formatted="false">"충전을 기록하면 측정값과 예상 손실을 볼 수 있습니다."</string>
+    <string name="s_log_charge" formatted="false">"충전 기록하기"</string>
+    <string name="s_all" formatted="false">"전체"</string>
+    <string name="s_all_sessions" formatted="false">"전체 충전 기록"</string>
+    <string name="s_loss" formatted="false">"% 손실"</string>
+    <string name="s_no_estimate" formatted="false">"추정값 없음"</string>
+    <string name="s_open" formatted="false">"진행 중"</string>
+    <string name="s_no_matching_sessions" formatted="false">"일치하는 기록이 없습니다."</string>
+    <string name="s_history_alt" formatted="false">"‹ 기록"</string>
+    <string name="s_min" formatted="false">" 분"</string>
+    <string name="s_capacity" formatted="false">"용량   "</string>
+    <string name="s_kwh" formatted="false">" kWh"</string>
+    <string name="s_v" formatted="false">" V"</string>
+    <string name="s_a" formatted="false">" A"</string>
+    <string name="s_continue" formatted="false">"계속"</string>
+    <string name="s_meter" formatted="false">"계량기   "</string>
+    <string name="s_from_grid" formatted="false">"전력망 공급량   "</string>
+    <string name="s_battery_gain_from_readings" formatted="false">"측정값 기준 배터리 증가량   "</string>
+    <string name="s_battery_gain_from_soc_and_soh" formatted="false">"SOC와 SOH 기준 예상 증가량   "</string>
+    <string name="s_loss_alt" formatted="false">"손실   "</string>
+    <string name="s_inconsistent_readings_check_interval_and_meters" formatted="false">"측정값이 일치하지 않습니다. 기간과 계량기를 확인하세요."</string>
+    <string name="s_loss_requires_grid_energy_and_either" formatted="false">"손실 계산에는 전력망 공급량과 배터리 증가량이 필요합니다. 증가량 대신 용량, SOH 및 SOC 증가폭을 쓸 수 있습니다."</string>
+    <string name="s_final_meter_kwh_alt" formatted="false">"최종 계량기 값 (kWh)"</string>
+    <string name="s_session_meter_difference_kwh" formatted="false">"이번 충전의 계량기 차이 (kWh)"</string>
+    <string name="s_update_meter_energy" formatted="false">"계량기 값 갱신"</string>
+    <string name="s_could_not_update_this_record" formatted="false">"기록을 갱신할 수 없습니다."</string>
+    <string name="s_export_readings_as_csv" formatted="false">"측정값을 CSV로 내보내기"</string>
+    <string name="s_recorded_conditions" formatted="false">"추가 정보"</string>
+    <string name="s_battery" formatted="false">"배터리   "</string>
+    <string name="s_c_min_mean_max_noutside" formatted="false">" °C (최저 / 평균 / 최고)\n외부   "</string>
+    <string name="s_no_document_picker_available" formatted="false">"파일 선택기를 사용할 수 없습니다."</string>
+    <string name="s_export_unavailable_reopen_the_session_and" formatted="false">"충전 기록을 다시 열고 내보내세요."</string>
+    <string name="s_csv_saved" formatted="false">"CSV를 저장했습니다."</string>
+    <string name="s_unable_to_save_csv" formatted="false">"CSV 저장 실패"</string>
+    <string name="s_chargexplorer_session_open" formatted="false">"ChargeXplorer · 충전 기록 중"</string>
+    <string name="s_tap_to_add_a_reading_or" formatted="false">"눌러서 측정값을 추가하거나 종료하세요."</string>
+    <string name="s_session_saved_notification_unavailable" formatted="false">"저장했습니다. 알림을 사용할 수 없습니다."</string>
+    <string name="s_cannot_reopen_the_journal" formatted="false">"기록을 다시 열 수 없습니다."</string>
+    <string name="s_testing_both_connections" formatted="false">"두 연결 테스트 중…"</string>
+    <string name="s_parked_adb_test" formatted="false">"주차 중 ADB 테스트"</string>
+    <string name="s_collecting_diagnostics" formatted="false">"진단 정보 수집 중…"</string>
+    <string name="s_export_diagnostics_for_all_tabs" formatted="false">"모든 탭의 진단 정보 내보내기"</string>
+    <string name="s_journal_unreadable_other_data_collected" formatted="false">"기록을 읽지 못해 다른 데이터만 수집했습니다."</string>
+    <string name="s_no_report_this_session" formatted="false">"이번 실행에서 보고서가 없습니다."</string>
+    <string name="s_saved_to_downloads" formatted="false">"다운로드에 저장됨"</string>
+    <string name="s_temporary_report_ready" formatted="false">"임시 보고서 준비 완료"</string>
+    <string name="s_bytes" formatted="false">" 바이트"</string>
+    <string name="s_close" formatted="false">"닫기"</string>
+    <string name="s_save_as" formatted="false">"다른 이름으로 저장…"</string>
+    <string name="s_share" formatted="false">"공유…"</string>
+    <string name="s_share_diagnostics" formatted="false">"진단 정보 공유"</string>
+    <string name="s_could_not_open_share_menu" formatted="false">"공유 메뉴를 열 수 없습니다."</string>
+    <string name="s_could_not_save_diagnostics" formatted="false">"진단 정보를 저장할 수 없습니다."</string>
+    <string name="s_diagnostics_saved" formatted="false">"진단 정보 저장 완료"</string>
+    <string name="s_my_vehicle" formatted="false">"내 차량 · "</string>
+    <string name="s_configure_adb" formatted="false">"ADB 설정 · "</string>
+    <string name="s_diagnostics" formatted="false">"진단"</string>
+    <string name="s_connection" formatted="false">"연결 · "</string>
+    <string name="s_alternative" formatted="false">"대체"</string>
+    <string name="s_standard" formatted="false">"표준"</string>
+    <string name="s_adb_connection" formatted="false">"ADB 연결"</string>
+    <string name="s_standard_5037_or_5555" formatted="false">"표준 · 5037 또는 5555"</string>
+    <string name="s_alternative_5555_256_kib" formatted="false">"대체 · 5555, 256 KiB"</string>
+    <string name="s_test_both_adb_modes_and_create" formatted="false">"두 ADB 모드 테스트 및 TXT 생성"</string>
+    <string name="s_only_while_parked_uses_existing_access" formatted="false">"주차 중에만 사용하세요. 기존 권한을 사용하고 선택한 모드를 유지합니다."</string>
+    <string name="s_last_report_this_session" formatted="false">"이번 실행의 마지막 보고서"</string>
+    <string name="s_one_txt_for_this_profile_including" formatted="false">"이 프로필의 충전 기록, 시간, 주행거리와 계량기 값을 TXT에 담습니다. 최대 35초가 걸립니다. Android 10 이상에서는 다운로드를 확인하세요."</string>
+    <string name="s_nominal_battery_capacity_kwh" formatted="false">"배터리 정격 용량 (kWh)"</string>
+    <string name="s_plan_your_charge_track_your_energy" formatted="false">"충전을 계획하고 에너지 사용량을 확인하세요."</string>
+    <string name="s_version" formatted="false">"버전 "</string>
+    <string name="s_mit_license" formatted="false">"MIT 라이선스"</string>
+    <string name="s_optional_adb_uses_loopback_ports_5555" formatted="false">"선택 기능인 ADB는 로컬 포트 5555 또는 5037을 사용합니다. 프로필과 기록은 기기에 저장됩니다. Android 10 이상에서는 진단 보고서를 만들 때 충전 내역과 결제 정보가 포함된 사본이 다운로드 폴더에 저장될 수 있습니다. 공유 전에 확인하세요."</string>
+    <string name="s_publisher" formatted="false">"게시자"</string>
+    <string name="s_brand_assets" formatted="false">"브랜드 자료"</string>
+    <string name="s_could_not_read_the_notice" formatted="false">"문서를 읽을 수 없습니다."</string>
+    <string name="s_adb_profile" formatted="false">"ADB 프로필 · "</string>
+    <string name="s_finish_the_session_first" formatted="false">"먼저 충전 기록을 종료하세요."</string>
+    <string name="s_kwh_start_end" formatted="false">"kWh · 시작 → 종료"</string>
+    <string name="s_total_consumption" formatted="false">"총 소비 전력량   "</string>
+    <string name="s_battery_energy" formatted="false">"배터리 에너지   "</string>
+    <string name="s_reset" formatted="false">"   (초기화됨?)"</string>
+    <string name="s_adb_connecting" formatted="false">"ADB · 연결 중"</string>
+    <string name="s_adb_readings_received_check_values" formatted="false">"ADB 측정값을 가져왔습니다. 확인하세요."</string>
+    <string name="s_port_5555" formatted="false">"포트 5555"</string>
+    <string name="s_authorization" formatted="false">"승인"</string>
+    <string name="s_handshake" formatted="false">"연결 협상"</string>
+    <string name="s_reading_autoservice" formatted="false">"autoservice 읽는 중"</string>
+    <string name="s_autoservice_access_denied" formatted="false">"autoservice 접근 거부됨"</string>
+    <string name="s_autoservice_not_found" formatted="false">"autoservice를 찾을 수 없음"</string>
+    <string name="s_empty_autoservice_response" formatted="false">"autoservice 응답 없음"</string>
+    <string name="s_unknown_autoservice_response" formatted="false">"알 수 없는 autoservice 응답"</string>
+    <string name="s_adb_connected" formatted="false">"ADB 연결됨 · "</string>
+    <string name="s_timeout" formatted="false">"시간 초과"</string>
+    <string name="s_retry_in_3_s" formatted="false">" · 3초 후 재시도"</string>
+    <string name="s_charging_time" formatted="false">"충전 시간 설정"</string>
+    <string name="s_hours_until_departure" formatted="false">"출발까지"</string>
+    <string name="s_departure" formatted="false">"출발"</string>
+    <string name="s_maximum_current_with_late_start" formatted="false">"최대 전류로 늦게 시작"</string>
+    <string name="s_use_maximum_current_with_the_latest" formatted="false">"최대 전류로 최대한 늦게 시작"</string>
+    <string name="s_battery_alt" formatted="false">"배터리"</string>
+    <string name="s_current_soc" formatted="false">"현재 SOC"</string>
+    <string name="s_target_soc" formatted="false">"목표 SOC"</string>
+    <string name="s_state_of_health" formatted="false">"배터리 건강도 SOH"</string>
+    <string name="s_current_capacity" formatted="false">"현재 용량"</string>
+    <string name="s_charge_needed_estimate" formatted="false">"필요 충전량(예상)"</string>
+    <string name="s_grid" formatted="false">"전력망"</string>
+    <string name="s_voltage_during_charging_v" formatted="false">"충전 중 전압"</string>
+    <string name="s_power_factor_pf" formatted="false">"역률 (PF)"</string>
+    <string name="s_continuous_line_limit_a_per_phase" formatted="false">"상별 연속 허용 전류"</string>
+    <string name="s_check_continuous_wiring_and_outlet_ratings" formatted="false">"차단기와 배선 및 콘센트의 연속 허용 전류를 확인하세요. 상선과 중성선 사이의 전압을 사용하세요."</string>
+    <string name="s_charger" formatted="false">"충전기"</string>
+    <string name="s_charger_currents_for_this_line_a" formatted="false">"이 회선의 충전기 전류 (A)"</string>
+    <string name="s_separate_supported_currents_with_spaces_respect" formatted="false">"지원 전류를 공백으로 구분하세요. 차량 한도를 지키세요."</string>
+    <string name="s_average_slow_ac_charging_losses" formatted="false">"완속 AC 충전 평균 손실 (%)"</string>
+    <string name="s_delay_options_h" formatted="false">"시작 지연 옵션 (h)"</string>
+    <string name="s_enter_the_charging_start_delays_supported" formatted="false">"충전기가 지원하는 시작 지연 시간을 입력하세요."</string>
+    <string name="s_calculated_values" formatted="false">"계산 결과"</string>
+    <string name="s_parameter" formatted="false">"항목"</string>
+    <string name="s_lower" formatted="false">"낮음"</string>
+    <string name="s_suggested" formatted="false">"권장"</string>
+    <string name="s_higher" formatted="false">"높음"</string>
+    <string name="s_current" formatted="false">"전류"</string>
+    <string name="s_start_delay" formatted="false">"시작 지연"</string>
+    <string name="s_start_alt" formatted="false">"시작"</string>
+    <string name="s_duration" formatted="false">"소요 시간"</string>
+    <string name="s_soc_at_departure_without_cutoff" formatted="false">"중단 없이 충전 시 출발 SOC"</string>
+    <string name="s_finish_alt" formatted="false">"종료"</string>
+    <string name="s_grid_energy_estimate" formatted="false">"전력망 공급량(예상)"</string>
+    <string name="s_battery_energy_estimate" formatted="false">"배터리 충전량(예상)"</string>
+    <string name="s_set_the_charger_manually" formatted="false">"충전기의 전류와 타이머를 직접 설정하세요."</string>
+    <string name="s_hh_hh_or_hh_mm" formatted="false">"소수 시간 또는 시:분"</string>
+    <string name="s_clock_change_choose_another_time" formatted="false">"시각 변경으로 다른 시간을 선택하세요."</string>
+    <string name="s_choose_a_future_time" formatted="false">"미래 시각을 선택하세요."</string>
+    <string name="s_1_min" formatted="false">"&lt; 1분"</string>
+    <string name="s_h" formatted="false">" 시간 "</string>
+    <string name="s_time" formatted="false">"시각"</string>
+    <string name="s_enter_charger_currents_within_the_line" formatted="false">"회선 한도 이내의 충전 전류를 입력하세요."</string>
+    <string name="s_check_the_fields_outlined_in_red" formatted="false">"빨간색 테두리의 항목을 확인하세요."</string>
+    <string name="s_target_already_reached" formatted="false">"이미 목표에 도달했습니다."</string>
+    <string name="s_not_enough_time_adjust_the_departure" formatted="false">"시간이 부족합니다. 출발 시각이나 목표를 조정하세요."</string>
+    <string name="s_ntoo_late" formatted="false">"\n시간 부족"</string>
+    <string name="s_no_samples_yet" formatted="false">"아직 측정값이 없습니다."</string>
+    <string name="s_plot_against_soc_instead_of_time" formatted="false">"가로축에 시간 대신 SOC 사용"</string>
+    <string name="s_points_follow_recording_order_missing_readings" formatted="false">"기록 순서로 표시합니다. 값이 없거나 간격이 15분을 넘으면 선이 끊깁니다."</string>
+    <string name="s_elapsed_minutes" formatted="false">"경과 시간(분)"</string>
+    <string name="s_battery_temperature_c" formatted="false">"배터리 온도 (°C)"</string>
+    <string name="s_no_readings_for_the_selected_curves" formatted="false">"선택한 곡선에 측정값이 없습니다."</string>
+    <string name="s_select_a_curve_to_display" formatted="false">"곡선을 선택하세요."</string>
+    <string name="s_estimated_losses_by_session_ac_and" formatted="false">"충전별 예상 손실(%). AC와 DC는 따로 비교합니다. 상관관계가 인과관계를 뜻하지는 않습니다."</string>
+    <string name="s_compare_by" formatted="false">"비교 기준 · "</string>
+    <string name="s_of" formatted="false">" / "</string>
+    <string name="s_sessions" formatted="false">" 회 충전"</string>
+    <string name="s_mean_loss" formatted="false">"  ·  평균 손실 "</string>
+    <string name="s_factor_value" formatted="false">"항목 값"</string>
+    <string name="s_too_few_observations_or_too_little" formatted="false">"측정값이나 변화가 부족해 추세를 알 수 없습니다."</string>
+    <string name="s_excludes_unfinished_sessions_missing_values_and" formatted="false">"미완료 충전, 누락된 값, 일치하지 않는 추정값은 제외합니다."</string>
+    <string name="s_comparison_factor" formatted="false">"비교 항목"</string>
+    <string name="s_soc" formatted="false">"SOC"</string>
+    <string name="s_min_alt" formatted="false">"최저"</string>
+    <string name="s_mean" formatted="false">"평균"</string>
+    <string name="s_max" formatted="false">"최고"</string>
+    <string name="s_starting_soc" formatted="false">"시작 SOC (%)"</string>
+    <string name="s_final_soc_alt" formatted="false">"종료 SOC (%)"</string>
+    <string name="s_soc_gain_percentage_points" formatted="false">"SOC 증가폭(%p)"</string>
+    <string name="s_starting_soh" formatted="false">"시작 SOH (%)"</string>
+    <string name="s_minimum_battery_temperature_at_start_c" formatted="false">"시작 시 배터리 최저 온도 (°C)"</string>
+    <string name="s_mean_battery_temperature_at_start_c" formatted="false">"시작 시 배터리 평균 온도 (°C)"</string>
+    <string name="s_maximum_battery_temperature_at_start_c" formatted="false">"시작 시 배터리 최고 온도 (°C)"</string>
+    <string name="s_mean_battery_temperature_change_c" formatted="false">"배터리 평균 온도 변화 (°C)"</string>
+    <string name="s_outside_temperature_at_start_c" formatted="false">"시작 시 외부 온도 (°C)"</string>
+    <string name="s_starting_odometer_km" formatted="false">"시작 시 누적 주행거리 (km)"</string>
+    <string name="s_duration_minutes" formatted="false">"소요 시간(분)"</string>
+    <string name="s_meter_energy_kwh" formatted="false">"계량기 전력량 (kWh)"</string>
+    <string name="s_configured_ac_current_per_phase_a" formatted="false">"상별 AC 전류 (A)"</string>
+    <string name="s_configured_apparent_power_kva" formatted="false">"설정 피상 전력 (kVA)"</string>
+    <string name="s_date" formatted="false">"날짜"</string>
+    <string name="s_start_stamp" formatted="false">"충전 시작"</string>
+    <string name="s_end_stamp" formatted="false">"충전 종료"</string>
+    <string name="s_manual_time" formatted="false">"시각이 변경되었습니다. 당시 측정값을 직접 입력하세요."</string>
+    <string name="s_future" formatted="false">"미래 시각은 선택할 수 없습니다."</string>
+    <string name="s_overlap" formatted="false">"다른 충전과 겹칩니다. 날짜를 확인하세요."</string>
+    <string name="s_order" formatted="false">"마지막 측정 이후 시각을 선택하세요."</string>
+    <string name="s_enter_manually" formatted="false">"측정값을 직접 입력하세요."</string>
+    <string name="s_invalid_values" formatted="false">"측정값과 단위를 확인하세요."</string>
+    <string name="s_soc_range" formatted="false">"SOC는 0~100%입니다."</string>
+    <string name="s_soh_range" formatted="false">"SOH는 0 초과 100% 이하입니다."</string>
+    <string name="s_meter_positive" formatted="false">"계량기 차이는 양수여야 합니다."</string>
+    <string name="s_temp_check" formatted="false">"배터리 온도와 순서를 확인하세요."</string>
+    <string name="s_power_positive" formatted="false">"전압과 충전 전류는 양수여야 합니다."</string>
+    <string name="s_check_odo" formatted="false">"주행거리를 확인하세요."</string>
+    <string name="s_energy_check" formatted="false">"에너지 계량기를 확인하세요."</string>
+    <string name="s_check_number" formatted="false">"올바른 숫자를 입력하세요."</string>
+    <string name="s_bad_stamp" formatted="false">"현지 날짜와 시간을 확인하세요(일.월.연도, 시:분)."</string>
+    <string name="s_tariff" formatted="false">"요금제"</string>
+    <string name="s_no_tariff" formatted="false">"요금제 없음"</string>
+    <string name="s_own" formatted="false">"내 요금제"</string>
+    <string name="s_fast" formatted="false">"일반 급속"</string>
+    <string name="s_slow" formatted="false">"일반 완속"</string>
+    <string name="s_rate" formatted="false">"kWh당 요금"</string>
+    <string name="s_paid" formatted="false">"전력 결제액"</string>
+    <string name="s_cost" formatted="false">"충전 비용"</string>
+    <string name="s_estimated_meter" formatted="false">"결제액으로 추정한 계량기 값"</string>
+    <string name="s_currency" formatted="false">"통화"</string>
+    <string name="s_three_letters" formatted="false">"세 글자를 입력하세요"</string>
+    <string name="s_save" formatted="false">"저장"</string>
+    <string name="s_bad_rate" formatted="false">"단가와 결제액을 확인하세요."</string>
+    <string name="s_energy_note" formatted="false">"계량기를 비워 두면 부가 요금을 뺀 결제액으로 kWh를 계산합니다."</string>
+    <string name="s_calculated" formatted="false">"계산값"</string>
+    <string name="s_plan_title" formatted="false">"완속 충전(AC) 전류 계산"</string>
+    <string name="s_plan_nominal" formatted="false">"정격 용량"</string>
+    <string name="s_average_losses" formatted="false">"평균 손실"</string>
+    <string name="s_rates" formatted="false">"요금제"</string>
+    <string name="s_rate_override" formatted="false">"가격 변경은 이번 충전에만 적용됩니다."</string>
+</resources>

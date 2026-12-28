@@ -1,0 +1,15 @@
+# Copyright (c) 2026 VantoPlus
+/app/out/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.idsig
+.env
+local.properties
+.idea/
+__pycache__/
+.DS_Store
