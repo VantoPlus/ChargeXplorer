@@ -272,4 +272,50 @@
     <string name="s_average_losses" formatted="false">"Средние потери"</string>
     <string name="s_rates" formatted="false">"Тарифы"</string>
     <string name="s_rate_override" formatted="false">"Изменение цены действует только для этой зарядки."</string>
+    <string name="s_current_rate" formatted="false">"Текущий тариф"</string>
+    <string name="s_adjusted_capacity" formatted="false">"Расчётная ёмкость"</string>
+    <string name="s_readings" formatted="false">"По показаниям"</string>
+    <string name="s_gain" formatted="false">"В батарею"</string>
+    <string name="s_loss_title" formatted="false">"Потери"</string>
+    <string name="s_custom_rate" formatted="false">"ручной ввод"</string>
+    <string name="cx_pick" formatted="false">"Выберите тип зарядки"</string>
+    <string name="cx_home" formatted="false">"Домашняя"</string>
+    <string name="cx_public" formatted="false">"Общественная"</string>
+    <string name="cx_portable" formatted="false">"Портативная"</string>
+    <string name="cx_slow" formatted="false">"Медленная"</string>
+    <string name="cx_fast" formatted="false">"Быстрая"</string>
+    <string name="cx_switch" formatted="false">"Сменить тип"</string>
+    <string name="cx_phases" formatted="false">"Количество фаз"</string>
+    <string name="cx_power" formatted="false">"Мощность, Вт"</string>
+    <string name="cx_actual" formatted="false">"Фактические данные после старта зарядки"</string>
+    <string name="cx_invalid" formatted="false">"неверный ввод"</string>
+    <string name="cx_station" formatted="false">"Выдано станцией"</string>
+    <string name="cx_optional" formatted="false">"Необязательно. Энергия на выходе станции за эту зарядку."</string>
+    <string name="cx_receipt" formatted="false">"По чеку станции"</string>
+    <string name="cx_from" formatted="false">"От станции"</string>
+    <string name="cx_to" formatted="false">"До выхода станции"</string>
+    <string name="cx_grid" formatted="false">"От сети"</string>
+    <string name="cx_car" formatted="false">"По данным авто"</string>
+    <string name="cx_summary" formatted="false">"Итоги зарядки"</string>
+    <string name="cx_balance" formatted="false">"Баланс энергии"</string>
+    <string name="cx_edit" formatted="false">"Редактировать"</string>
+    <string name="cx_network" formatted="false">"Сеть и батарея"</string>
+    <string name="cx_pay" formatted="false">"Оплата"</string>
+    <string name="cx_points" formatted="false">"Замеры"</string>
+    <string name="cx_undo" formatted="false">"Вернуть исходные данные"</string>
+    <string name="cx_discard" formatted="false">"Отменить изменения?"</string>
+    <string name="cx_compare" formatted="false">"Было → Стало"</string>
+    <string name="cx_full" formatted="false">"Полные данные"</string>
+    <string name="cx_partial" formatted="false">"Неполные данные"</string>
+    <string name="cx_period" formatted="false">"Период"</string>
+    <string name="cx_type" formatted="false">"Тип зарядки"</string>
+    <string name="cx_chart" formatted="false">"График зарядки"</string>
+    <string name="cx_import" formatted="false">"Импорт CSV"</string>
+    <string name="cx_skip" formatted="false">"Пропущено дублей"</string>
+    <string name="cx_help" formatted="false">"Одна зарядка в строке. Обязательны первые пять столбцов. Неизвестные значения оставьте пустыми. Время без зоны считается местным. Z означает UTC. HOME — дома, PUBLIC — на общественной станции. SOC и SOH в процентах, nominal_kwh — заводская ёмкость. В meter_start и meter_end укажите показания домашнего электросчётчика. В station_kwh — выдачу станции за сеанс. При наличии цены или оплаты добавьте код валюты, например BYN. Дубли пропускаются. Пример ниже."</string>
+    <string name="cx_system" formatted="false">"Информация о системе"</string>
+    <string name="cx_update" formatted="false">"Проверить обновления"</string>
+    <string name="cx_install" formatted="false">"Скачать и установить"</string>
+    <string name="cx_latest" formatted="false">"Нет новых версий"</string>
+    <string name="cx_failed" formatted="false">"Обновление недоступно. Проверьте подключение и подпись APK."</string>
 </resources>

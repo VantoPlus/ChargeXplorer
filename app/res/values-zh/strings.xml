@@ -272,4 +272,50 @@
     <string name="s_average_losses" formatted="false">"平均损耗"</string>
     <string name="s_rates" formatted="false">"电价"</string>
     <string name="s_rate_override" formatted="false">"修改的价格仅用于本次充电。"</string>
+    <string name="s_current_rate" formatted="false">"当前费率"</string>
+    <string name="s_adjusted_capacity" formatted="false">"计算容量"</string>
+    <string name="s_readings" formatted="false">"按读数"</string>
+    <string name="s_gain" formatted="false">"电池增量"</string>
+    <string name="s_loss_title" formatted="false">"损耗"</string>
+    <string name="s_custom_rate" formatted="false">"手动输入"</string>
+    <string name="cx_pick" formatted="false">"选择充电类型"</string>
+    <string name="cx_home" formatted="false">"家用"</string>
+    <string name="cx_public" formatted="false">"公共"</string>
+    <string name="cx_portable" formatted="false">"便携"</string>
+    <string name="cx_slow" formatted="false">"慢充"</string>
+    <string name="cx_fast" formatted="false">"快充"</string>
+    <string name="cx_switch" formatted="false">"更改类型"</string>
+    <string name="cx_phases" formatted="false">"相数"</string>
+    <string name="cx_power" formatted="false">"功率 W"</string>
+    <string name="cx_actual" formatted="false">"开始后的读数"</string>
+    <string name="cx_invalid" formatted="false">"输入无效"</string>
+    <string name="cx_station" formatted="false">"充电站输出"</string>
+    <string name="cx_optional" formatted="false">"选填。本次充电站向车辆输出的电量。"</string>
+    <string name="cx_receipt" formatted="false">"充电账单"</string>
+    <string name="cx_from" formatted="false">"从充电站"</string>
+    <string name="cx_to" formatted="false">"至充电站输出端"</string>
+    <string name="cx_grid" formatted="false">"从电网"</string>
+    <string name="cx_car" formatted="false">"车辆数据"</string>
+    <string name="cx_summary" formatted="false">"充电汇总"</string>
+    <string name="cx_balance" formatted="false">"能量平衡"</string>
+    <string name="cx_edit" formatted="false">"编辑"</string>
+    <string name="cx_network" formatted="false">"电网和电池"</string>
+    <string name="cx_pay" formatted="false">"付款"</string>
+    <string name="cx_points" formatted="false">"采样"</string>
+    <string name="cx_undo" formatted="false">"恢复原始数据"</string>
+    <string name="cx_discard" formatted="false">"放弃更改？"</string>
+    <string name="cx_compare" formatted="false">"之前 → 之后"</string>
+    <string name="cx_full" formatted="false">"完整"</string>
+    <string name="cx_partial" formatted="false">"不完整"</string>
+    <string name="cx_period" formatted="false">"期间"</string>
+    <string name="cx_type" formatted="false">"类型"</string>
+    <string name="cx_chart" formatted="false">"充电曲线"</string>
+    <string name="cx_import" formatted="false">"导入 CSV"</string>
+    <string name="cx_skip" formatted="false">"跳过重复"</string>
+    <string name="cx_help" formatted="false">"每行一次充电，前五列必填。未知留空。无时区则使用本地时间。"</string>
+    <string name="cx_system" formatted="false">"系统信息"</string>
+    <string name="cx_update" formatted="false">"检查更新"</string>
+    <string name="cx_install" formatted="false">"下载并安装"</string>
+    <string name="cx_latest" formatted="false">"暂无新版本"</string>
+    <string name="cx_failed" formatted="false">"更新不可用，请检查连接和签名。"</string>
 </resources>

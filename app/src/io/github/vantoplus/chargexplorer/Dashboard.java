@@ -3,6 +3,8 @@
 package io.github.vantoplus.chargexplorer;
 
 import android.app.*;
+import static io.github.vantoplus.chargexplorer.Journal.*;
+import static java.lang.Double.*;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
@@ -44,7 +46,7 @@ public final class Dashboard extends Activity {
         super.attachBaseContext(base.createConfigurationContext(config));
     }
 
-    private String[] pages(){return new String[]{getString(R.string.s_current_calculation), getString(R.string.s_charge), getString(R.string.s_history), getString(R.string.s_insights), getString(R.string.s_settings)};}
+    private String[] pages(){return new String[]{getString(R.string.s_current_calculation), getString(R.string.s_charge), getString(R.string.s_history), getString(R.string.s_insights), getString(R.string.s_settings),getString(R.string.cx_system)};}
     private String modelLabel(){return model()==0?getString(R.string.s_manual):MODELS[model()];}
     private static final int EXPORT = 11, NOTICES = 12;
     private SharedPreferences profiles;
@@ -53,7 +55,7 @@ public final class Dashboard extends Activity {
     private LinearLayout body, results;
     private ScrollView resultScroll;
     private int page;
-    private Journal.Session exporting;
+
     private Journal journal;
     private final List<Button> tabs = new ArrayList<>();
     private final Map<String, EditText> readings = new HashMap<>();
@@ -61,7 +63,9 @@ public final class Dashboard extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         profiles = getSharedPreferences("profiles", MODE_PRIVATE);
-        if (!profiles.contains("language"))
+        if (!profiles.contains("active"))
+            profiles.edit().putBoolean("setupPending",true).apply();
+        if (!profiles.contains("language") && !profiles.getBoolean("setupPending",false))
             profiles.edit().putString("language",Language.TAGS[language]).apply();
         vehicle = profiles.getString("active", "starter");
         LinearLayout shell = column();
@@ -83,12 +87,16 @@ public final class Dashboard extends Activity {
         LinearLayout strip = new LinearLayout(this);
         strip.setPadding(dp(10), 0, dp(10), 0);
         nav.addView(strip);
-        for (int i = 0; i < pages().length; i++) {
+        for (int i = 0; i < 4; i++) {
             final int tab = i;
             tabs.add(button(strip, pages()[i], () -> open(tab)));
         }
         strip.addView(new Space(this), new LinearLayout.LayoutParams(0, 1, 1));
-        button(strip, getString(R.string.s_quit), this::finishAndRemoveTask);
+        for(int i=4;i<6;i++){
+            final int k=i;
+            tabs.add(icon(strip,k==4?"⚙":"ⓘ",pages()[k],()->open(k)));
+        }
+        icon(strip,"⏻",getString(R.string.s_quit),this::finishAndRemoveTask);
         ScrollView viewport = new ScrollView(this);
         body = column();
         body.setPadding(dp(8), 0, dp(8), dp(16));
@@ -108,20 +116,23 @@ public final class Dashboard extends Activity {
         if(saved==null) try{if(book(vehicle).active()!=null) initial=1;}catch(IOException ignored){}
         if(saved!=null){reportName=saved.getString("cxReport");saving=reportName!=null;}
         select(vehicle, initial>=pages().length?0:initial);
-        if (saved != null && saved.containsKey("exportId")) {
-            restoreExport(saved.getString("exportVehicle"), saved.getLong("exportId"));
-        }
         if (saved == null) followNotice(getIntent());
+        if (profiles.getBoolean("setupPending",false)) {
+            if (profiles.contains("language")) settings();
+            else new AlertDialog.Builder(this).setTitle(R.string.s_language)
+                .setSingleChoiceItems(R.array.languages,languageIndex(),(d,i)->{
+                    d.dismiss();
+                    profiles.edit().putString("language",Language.TAGS[i]).apply();
+                    if(i==languageIndex()) settings();
+                    else recreate();
+                }).setOnCancelListener(d->finish()).show();
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("tab", page);
         if(reportName!=null) out.putString("cxReport",reportName);
-        if (exporting != null) {
-            out.putLong("exportId", exporting.first().time);
-            out.putString("exportVehicle", profiles.getString("exportVehicle", vehicle));
-        }
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -196,13 +207,17 @@ public final class Dashboard extends Activity {
     private LinearLayout captureActions;
     private void open(int tab) {
         page = tab;
-        planTitle.setText(tab == 0 ? getString(R.string.s_plan_title) : "");
+        String capacity=draft.getString("nominal","");
+        planTitle.setText((model()==0?name(vehicle):"BYD "+modelLabel().split(" · ")[0])+(capacity.isEmpty()?"":" - "+capacity+getString(R.string.s_kwh)));
+        inDetail=false;
         captureActions.removeAllViews();
         captureActions.setVisibility(View.GONE);
         getWindow().getDecorView().clearFocus();
         live.clear();
         edited.clear();
         status=null;
+        if(summary!=null&&previewAction!=null)summary.removeCallbacks(previewAction);
+        summary=null;previewAction=null;
         snapshot=null;
         readings.clear();
         body.removeAllViews();
@@ -227,13 +242,14 @@ public final class Dashboard extends Activity {
                 PlanForm plan=new PlanForm(this, body, split ? results : body);
                 for(String key:Arrays.asList("soc","soh")) bind(key,plan.inputs.get(key));
             }
-            else if (tab == 4) about();
+            else if(tab==4)about();
+            else if(tab==5)systemInfo();
             else {
                 if (journal == null) journal = book(vehicle);
                 if (tab == 1) logCharge(journal.active());
 
-                if (tab == 2) history(journal.history());
-                if (tab == 3) body.addView(Charts.insights(this, journal.history()));
+                if(tab==2)overview(journal.history(),false);
+                if(tab==3)overview(journal.history(),true);
             }
         } catch (IOException e) {
             text(body, getString(R.string.s_could_not_read_this_journal_your), ALERT, 16);
@@ -297,6 +313,10 @@ public final class Dashboard extends Activity {
     TextView text(LinearLayout parent, String value, int color, int size) {
         TextView t = new TextView(this);
         t.setTextColor(color);
+        if (color == LIME) {
+            t.setGravity(Gravity.CENTER);
+            t.setBackgroundColor(0xff204956);
+        }
         t.setTextSize(size);
         t.setPadding(0, dp(4), 0, dp(5));
         t.setText(value);
@@ -308,8 +328,8 @@ public final class Dashboard extends Activity {
         b.setAllCaps(false);
         b.setText(title);
         b.setTextSize(15);
-        b.setTextColor(LIME);
-        b.setBackground(round(FIELD, 12));
+        b.setTextColor(BLUE);
+        b.setBackground(round(FIELD, 7));
         b.setPadding(dp(14), dp(7), dp(14), dp(7));
         b.setMinHeight(dp(48));
         b.setOnClickListener(v -> action.run());
@@ -343,7 +363,7 @@ public final class Dashboard extends Activity {
             edit.setSaveEnabled(false);
             label.setLabelFor(edit.getId());
             edit.setSingleLine();
-            edit.setTextSize(17);
+            edit.setTextSize(16);
             edit.setInputType(list ? InputType.TYPE_CLASS_TEXT :
                 InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL | InputType.TYPE_NUMBER_FLAG_SIGNED);
             if (!list) {
@@ -354,15 +374,10 @@ public final class Dashboard extends Activity {
             edit.setTextColor(WHITE);
             edit.setText(initial);
             edit.setMinHeight(dp(48));
-            GradientDrawable focused = round(FIELD, 9);
-            focused.setStroke(dp(2), LIME);
-            android.graphics.drawable.StateListDrawable background =
-                    new android.graphics.drawable.StateListDrawable();
-            background.addState(new int[]{android.R.attr.state_focused}, focused);
-            background.addState(new int[0], round(FIELD, 9));
-            edit.setBackground(background);
-            edit.setPadding(dp(10), dp(6), dp(10), dp(6));
-            box.addView(edit, list ? MATCH_PARENT : dp(136), WRAP_CONTENT);
+            outlineInput(edit);
+            edit.setGravity(Gravity.CENTER);
+            edit.setPadding(dp(3), dp(3), dp(3), dp(3));
+            box.addView(edit, list ? MATCH_PARENT : dp(112), WRAP_CONTENT);
             return edit;
         }
     }
@@ -411,10 +426,12 @@ public final class Dashboard extends Activity {
     private EditText recordDate, recordClock;
     private ZoneId recordZone;
 
+    private LinearLayout firstLine;
     private void timeFields(LinearLayout panel, boolean start, List<Journal.Session> history) {
         recordZone = ZoneId.systemDefault();
         ZonedDateTime now = Instant.ofEpochMilli(captured).atZone(recordZone);
         LinearLayout row = row(panel);
+        firstLine=row;
         recordDate = stampField(row, R.string.s_date, now.format(RecordTime.DATE), "0123456789.");
         recordClock = stampField(row, R.string.s_time, now.format(RecordTime.TIME), "0123456789:");
         recordDate.setOnClickListener(v -> {
@@ -437,6 +454,7 @@ public final class Dashboard extends Activity {
         Runnable changed = () -> {
             manualTime = true;
             snapshot.clear();
+            for(String k:Arrays.asList("remaining","total","session","mean"))if(!edited.contains(k)&&readings.containsKey(k))readings.get(k).setText("");
             captureNote.setText(R.string.s_manual_time);
             if (start) suggestMeter(history);
         };
@@ -446,7 +464,9 @@ public final class Dashboard extends Activity {
 
     private EditText stampField(LinearLayout row, int label, String value, String digits) {
         LinearLayout part = column();
-        row.addView(part, new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, WRAP_CONTENT, 1);
+        if (row.getChildCount() > 0) params.leftMargin = dp(8);
+        row.addView(part, params);
         TextView caption = text(part, getString(label), MUTED, 14);
         EditText field = new EditText(this);
         field.setId(View.generateViewId());
@@ -456,10 +476,16 @@ public final class Dashboard extends Activity {
         field.setKeyListener(android.text.method.DigitsKeyListener.getInstance(digits));
         field.setText(value);
         field.setTextColor(WHITE);
-        field.setTextSize(17);
+        field.setTextSize(16);
+        field.setGravity(Gravity.CENTER);
         field.setMinHeight(dp(48));
         field.setSelectAllOnFocus(true);
-        part.addView(field, MATCH_PARENT, WRAP_CONTENT);
+        outlineInput(field);
+        field.setPadding(dp(3), dp(3), dp(3), dp(3));
+        field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(value.length())});
+        field.setWidth(dp(112));
+        tint(field,true,false);onText(field,()->tint(field,false,false));
+        part.addView(field, WRAP_CONTENT, WRAP_CONTENT);
         return field;
     }
 
@@ -472,93 +498,159 @@ public final class Dashboard extends Activity {
     private String decimal(double n){
         return Double.isFinite(n)?java.math.BigDecimal.valueOf(n).stripTrailingZeros().toPlainString():"";
     }
-    EditText phaseChoice(LinearLayout parent,String initial) {
-        return phaseChoice(parent,initial,false);
+    private String chargeMode="AC";
+    private int site;
+    private final List<String> lastPair=new ArrayList<>();
+    private final Map<String,TextView> warnings=new HashMap<>();
+    private String route(){return "."+chargeMode+site;}
+    private String kind(String mode,int location){
+        return mode+" "+(location==0?"":location==2?getString(R.string.cx_public):getString(R.string.cx_home)+
+            (mode.equals("AC")?"/"+getString(R.string.cx_portable):""));
     }
-
-    EditText phaseChoice(LinearLayout parent,String initial,boolean inline) {
-        LinearLayout row=parent;
-        if(inline){
-            row=new LinearLayout(this);
-            row.setOrientation(LinearLayout.HORIZONTAL);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            parent.addView(row,MATCH_PARENT,WRAP_CONTENT);
-        }
-        TextView label=text(row,getString(R.string.s_ac_phases),MUTED,14);
-        if(inline) label.setLayoutParams(new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
-        RadioGroup group=new RadioGroup(this);
-        group.setOrientation(LinearLayout.HORIZONTAL);
-        if(inline) row.addView(group,WRAP_CONTENT,WRAP_CONTENT);
-        else parent.addView(group);
-        EditText value=new EditText(this);
-        value.setText("3".equals(initial)?"3":"1");
-        for(String count:new String[]{"1","3"}){
-            RadioButton option=new RadioButton(this);
-            option.setId(View.generateViewId());
-            option.setSaveEnabled(false);
-            option.setText(count);
-            option.setTextColor(WHITE);
-            option.setMinWidth(dp(inline?48:80));
-            if(inline){
-                option.setMinHeight(dp(48));
-                option.setContentDescription(label.getText()+" "+count);
-                group.addView(option,WRAP_CONTENT,WRAP_CONTENT);
-            }else group.addView(option);
-            if(count.contentEquals(value.getText())) group.check(option.getId());
-            option.setOnClickListener(v->value.setText(count));
-        }
-        return value;
+    private List<Session> compatible(List<Session> list){
+        List<Session> subset=new ArrayList<>();
+        for(Session s:list)if(s.setup.site==site && s.setup.mode.equals(chargeMode))subset.add(s);
+        return subset;
     }
-
-    private void linkCapacity(){
-        EditText nominal=readings.get("nominal"), soh=readings.get("soh"), usable=readings.get("usable");
-        boolean[] changing={false};
-        Runnable refresh=()->{
-            if(changing[0]) return;
-            changing[0]=true;
-            try{
-                double capacity=value("nominal")*value("soh")/100;
-                usable.setText(Double.isFinite(capacity)?number(capacity):"");
-            }catch(IllegalArgumentException e){usable.setText("");}
-            finally{changing[0]=false;}
-        };
-        onText(nominal,refresh);
-        onText(soh,refresh);
-        onText(usable,()->{
-            if(changing[0]) return;
-            changing[0]=true;
-            try{
-                double percent=value("usable")/value("nominal")*100;
-                soh.setText(Double.isFinite(percent)?format("%.6f",percent):"");
-            }catch(IllegalArgumentException e){soh.setText("");}
-            finally{changing[0]=false;}
+    private Button icon(LinearLayout bar,String glyph,String title,Runnable run){
+        Button b=button(bar,glyph,run);b.setTextSize(22);b.setContentDescription(title);
+        b.setTooltipText(title);b.setMinWidth(dp(48));return b;
+    }
+    private LinearLayout part(LinearLayout row,float weight){
+        LinearLayout c=column();row.addView(c,new LinearLayout.LayoutParams(0,WRAP_CONTENT,weight));return c;
+    }
+    private LinearLayout strip(LinearLayout panel){
+        HorizontalScrollView h=new HorizontalScrollView(this);h.setFillViewport(true);panel.addView(h,MATCH_PARENT,WRAP_CONTENT);
+        LinearLayout r=new LinearLayout(this);r.setGravity(Gravity.CENTER_VERTICAL);h.addView(r);return r;
+    }
+    private void tint(EditText e,boolean auto,boolean error){
+        GradientDrawable bg=round(NAVY,7);
+        bg.setStroke(dp(auto||error?2:1),error?0xffff4949:auto?0xffffeaa4:0xff879abd);
+        e.setBackground(bg);e.setPadding(dp(4),dp(3),dp(4),dp(3));
+    }
+    private static String group(double n){
+        String s=Exchange.num(n);int i=s.indexOf('.');
+        for(int j=(i<0?s.length():i)-3;j>0;j-=3)s=s.substring(0,j)+"\u202f"+s.substring(j);
+        return s;
+    }
+    private double nominal(){return Exchange.number(draft.getString("nominal",""));}
+    private void wire(String k,EditText e){
+        if(k.equals("phases")){
+            e.setKeyListener(android.text.method.DigitsKeyListener.getInstance("13"));
+            e.setFilters(new InputFilter[]{new InputFilter.LengthFilter(1)});
+        }else e.setKeyListener(android.text.method.DigitsKeyListener.getInstance("0123456789.,+-\u202f "));
+        if(k.equals("odo")&&e.length()>0)try{e.setText(group(Exchange.number(e.getText().toString())));}catch(Exception ignored){}
+        tint(e,e.length()>0,false);
+        TextView w=text((LinearLayout)e.getParent(),getString(R.string.cx_invalid),0xffff6262,12);
+        w.setVisibility(View.GONE);warnings.put(k,w);
+        onText(e,()->{
+            tint(e,applying&&e.length()>0,false);w.setVisibility(View.GONE);
+            if(!applying && Arrays.asList("volts","amps","power").contains(k)){
+                lastPair.remove(k);
+                if(e.length()>0)lastPair.add(k);
+                while(lastPair.size()>2)lastPair.remove(0);
+            }
         });
-        refresh.run();
+        e.setOnFocusChangeListener((v,focus)->{if(!focus)normalize(k);});
+        e.setOnEditorActionListener((v,action,event)->{normalize(k);return false;});
     }
-
+    private void setNumber(String k,double v,boolean auto){
+        EditText e=readings.get(k);
+        String s=k.equals("power")||k.equals("odo")?group(v):decimal(v);
+        applying=true;
+        try{if(!s.contentEquals(e.getText()))e.setText(s);tint(e,auto&&s.length()>0,false);}
+        finally{applying=false;}
+    }
+    private void invalid(String k){
+        tint(readings.get(k),false,true);warnings.get(k).setVisibility(View.VISIBLE);
+    }
+    private boolean normalize(String k){
+        if(!readings.containsKey(k))return true;
+        try{
+            double n=value(k);
+            if(isNaN(n))return !k.equals("soc")&&!k.equals("phases");
+            if(k.equals("power")){
+                n=Exchange.power(n);setNumber(k,n,!edited.contains(k));
+            }
+            if(k.equals("odo"))setNumber(k,n,!edited.contains(k));
+            if(k.equals("outside")?(n< -70||n>70):k.equals("min")||k.equals("max")?
+                (n< -60||n>120):n<0||k.equals("odo")&&n>3000000||k.equals("soc")&&n>100||
+                k.equals("soh")&&(n==0||n>100)||k.equals("volts")&&(n<80||n>300)||
+                k.equals("amps")&&(n<0.1||n>150)||k.equals("phases")&&n!=1&&n!=3||
+                k.equals("station")&&n==0)throw new IllegalArgumentException();
+            if(Arrays.asList("phases","amps","volts","power").contains(k)&&readings.containsKey("power")){
+                double ph=value("phases"),u=value("volts"),i=value("amps"),p=value("power");
+                String target=dependent(lastPair,u,i,p);
+                if(target!=null){
+                    double v=calc(target,ph,u,i,p);
+                    if(isFinite(v)){
+                        edited.remove(target);setNumber(target,v,true);warnings.get(target).setVisibility(View.GONE);
+                        if(target.equals("power")&&(v<500||v>33000)||target.equals("amps")&&(v<0.1||v>150)||target.equals("volts")&&(v<80||v>300)){
+                            invalid(target);return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        }catch(IllegalArgumentException ex){invalid(k);return false;}
+    }
+    private static String dependent(List<String> pair,double u,double i,double p){
+        if(pair.size()>=2)return !pair.contains("power")?"power":!pair.contains("amps")?"amps":"volts";
+        if(pair.contains("power"))return isFinite(u)?"amps":isFinite(i)?"volts":null;
+        return isFinite(u)&&isFinite(i)?"power":null;
+    }
+    private static double calc(String k,double ph,double u,double i,double p){
+        double v=k.equals("volts")?p/(ph*i):k.equals("amps")?p/(ph*u):u*i*ph;
+        return isFinite(v)?Math.rint(v*1000000)/1000000:NaN;
+    }
+    private boolean validateInputs(){
+        View f=getCurrentFocus();if(f!=null)f.clearFocus();
+        if(readings.containsKey("power")&&!normalize("phases"))return false;
+        for(String k:readings.keySet()){
+            if(!normalize(k)){invalid(k);return false;}
+        }
+        if(readings.containsKey("power")&&isFinite(value("power"))&&!isFinite(value("amps")*value("volts"))){invalid("power");return false;}
+        if(value("min")>value("max")){invalid("max");return false;}
+        return true;
+    }
+    private void box(LinearLayout row,String key,String label,String fallback){
+        LinearLayout cell=part(row,1);
+        field(new Fields(cell),key,label,fallback);
+    }
+    private void info(String title,String body){
+        TextView t=new TextView(this);t.setPadding(dp(20),dp(12),dp(20),dp(12));t.setTextSize(16);
+        t.setTextIsSelectable(true);t.setText(body);
+        ScrollView v=new ScrollView(this);v.addView(t);
+        new AlertDialog.Builder(this).setTitle(title).setView(v).setPositiveButton(android.R.string.ok,null).show();
+    }
     private void field(Fields group,String key,String title,String fallback){
         EditText edit=group.add(title,snapshot.getOrDefault(key,fallback),false);
         readings.put(key,edit);
+        wire(key,edit);
         onText(edit,()->{if(!applying) edited.add(key);});
     }
     private double value(String key){
-        if (key.equals("session") || key.equals("mean")) {
-            String reading = snapshot.get(key);
+        if(!readings.containsKey(key)) {
+            String reading = snapshot==null?null:snapshot.get(key);
             return reading == null ? Double.NaN : Planner.number(reading);
         }
         String raw=readings.get(key).getText().toString().trim();
-        return raw.isEmpty()?Double.NaN:Planner.number(raw);
+        return Exchange.number(raw);
     }
     private void logCharge(Journal.Session active){
         LinearLayout panel=card(body,active==null?getString(R.string.s_new_charge):getString(R.string.s_session_in_progress));
         if(active==null){
-            CheckBox dc=new CheckBox(this);
-            dc.setText(getString(R.string.s_dc_charging));
-            dc.setTextColor(WHITE);
-            dc.setChecked(draft.getBoolean("dc",false));
-            panel.addView(dc);
-            dc.setOnCheckedChangeListener((v,b)->draft.edit().putBoolean("dc",b).apply());
-            button(panel,getString(R.string.s_capture_charge_start),()->capture(null,true));
+            text(panel,getString(R.string.cx_pick),WHITE,19);
+            LinearLayout line=wide()?row(panel):panel;
+            for(int i=0;i<2;i++){
+                LinearLayout col=wide()?part(line,1):line;
+                text(col,getString(i==0?R.string.cx_slow:R.string.cx_fast),i==0?BLUE:LIME,18);
+                for(int k:new int[]{2,1}){
+                    final String mode=i==0?"AC":"DC";
+                    Button b=button(col,kind(mode,k),()->{site=k;chargeMode=mode;capture(null,true);});
+                    b.setTextColor(WHITE);b.setMinHeight(dp(68));b.getLayoutParams().width=MATCH_PARENT;
+                }
+            }
         }else{
             text(panel,time(active.first().time)+" · "+active.setup.mode+" · SOC "+number(active.first().soc)+"%",BLUE,17);
             text(panel,getString(R.string.s_initial_meter_kwh)+number(active.setup.meterStart),WHITE,16);
@@ -575,9 +667,24 @@ public final class Dashboard extends Activity {
         return profiles.getString("currency", Language.CURRENCIES[language]);
     }
     private void currencySettings(LinearLayout parent) {
-        LinearLayout row = row(parent);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        text(row, getString(R.string.s_currency)+"    ", WHITE, 16);
+        text(parent, getString(R.string.s_currency), MUTED, 14);
+        button(parent, currency(), this::editCurrency);
+    }
+
+    private void outlineInput(EditText input) {
+        GradientDrawable normal = round(NAVY, 8);
+        normal.setStroke(Math.max(1, dp(1)), 0xff657395);
+        GradientDrawable focused = round(NAVY, 8);
+        focused.setStroke(dp(2), BLUE);
+        android.graphics.drawable.StateListDrawable background =
+                new android.graphics.drawable.StateListDrawable();
+        background.addState(new int[]{android.R.attr.state_focused}, focused);
+        background.addState(new int[0], normal);
+        input.setBackground(background);
+        input.setPadding(dp(6), dp(3), dp(6), dp(3));
+    }
+
+    private void editCurrency() {
         EditText code = new EditText(this);
         code.setSingleLine();
         code.setSelectAllOnFocus(true);
@@ -586,18 +693,22 @@ public final class Dashboard extends Activity {
         code.setText(currency());
         code.setTextColor(LIME);
         code.setMinHeight(dp(48));
-        row.addView(code, dp(106), WRAP_CONTENT);
-        button(row, getString(R.string.s_save), () -> {
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.s_currency)
+                .setView(code).setNegativeButton(R.string.s_cancel, null)
+                .setPositiveButton(R.string.s_save, null).show();
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             try {
                 String value = Language.currency(code.getText().toString());
                 profiles.edit().putString("currency", value).apply();
                 open(4);
                 message(getString(R.string.s_currency)+" · "+value);
+                dialog.dismiss();
             } catch (IllegalArgumentException e) { code.setError(getString(R.string.s_three_letters)); }
         });
     }
 
     private Tariff.Type tariffType;
+    private boolean manualRate, selectingRate;
     private String billCurrency;
     private EditText rateInput, paidInput;
     private TextView billResult;
@@ -605,14 +716,17 @@ public final class Dashboard extends Activity {
     private void tariffSettings(LinearLayout parent) {
         String unit=currency();
         text(parent,getString(R.string.s_rates)+" · "+getString(R.string.s_rate)+" · "+unit,BLUE,15);
+        LinearLayout line=row(parent);
+        line.setGravity(Gravity.BOTTOM);
         for (Tariff.Type type:Tariff.Type.values()) {
             if (type==Tariff.Type.NONE) continue;
             String key=rateKey(unit,type);
             String title=getString(TARIFF_LABELS[type.ordinal()]);
-            LinearLayout line=row(parent);
-            line.setGravity(Gravity.CENTER_VERTICAL);
-            TextView label=text(line,title,WHITE,15);
-            label.setLayoutParams(new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
+            LinearLayout box=column();
+            LinearLayout.LayoutParams params=new LinearLayout.LayoutParams(0,WRAP_CONTENT,1);
+            if(line.getChildCount()>0) params.leftMargin=dp(8);
+            line.addView(box,params);
+            text(box,title,MUTED,14);
             EditText price=new EditText(this);
             price.setSaveEnabled(false);
             price.setContentDescription(title);
@@ -623,7 +737,8 @@ public final class Dashboard extends Activity {
             price.setTextColor(LIME);
             price.setMinHeight(dp(48));
             price.setText(draft.getString(key,""));
-            line.addView(price,dp(116),WRAP_CONTENT);
+            outlineInput(price);
+            box.addView(price,MATCH_PARENT,WRAP_CONTENT);
             onText(price,()->{
                 try {
                     double value=optional(price);
@@ -643,98 +758,191 @@ public final class Dashboard extends Activity {
         return Planner.number(field.getText().toString());
     }
     private Tariff tariff() {
-        return new Tariff(tariffType,tariffType==Tariff.Type.NONE?Double.NaN:optional(rateInput),
-                optional(paidInput),false,billCurrency);
+        double rate=optional(rateInput);
+        Tariff.Type type=tariffType==Tariff.Type.NONE && Double.isFinite(rate)?Tariff.Type.OWN:tariffType;
+        return new Tariff(type,rate,optional(paidInput),false,billCurrency);
     }
     private void rememberTariff(SharedPreferences.Editor prefs,Tariff t) {
-        prefs.putInt("tariffType",t.type.ordinal());
+        prefs.putInt("tariffType"+route(),tariffType.ordinal()).putBoolean("custom"+route(),manualRate)
+            .putString("price"+route()+t.currency,decimal(t.rate));
         if (!profiles.contains("currency") && (t.type!=Tariff.Type.NONE || Double.isFinite(t.paid)))
             profiles.edit().putString("currency",t.currency).apply();
     }
     private void billing(LinearLayout parent, Journal.Session active, List<Journal.Session> history) {
         Tariff initial=active==null?Tariff.NONE:active.tariff;
         billCurrency=initial.currency.isEmpty()?currency():initial.currency;
-        tariffType=active==null?Tariff.Type.values()[draft.getInt("tariffType",0)]:initial.type;
+        manualRate=active==null?draft.getBoolean("custom"+route(),false):draft.getLong("manualRateStart",-1)==active.first().time;
+        tariffType=active==null ? Tariff.Type.values()[draft.getInt("tariffType"+route(),0)] : initial.type;
         LinearLayout panel=card(parent,getString(R.string.s_tariff));
         String[] types=new String[TARIFF_LABELS.length];
         for(int i=0;i<types.length;i++)types[i]=getString(TARIFF_LABELS[i]);
         LinearLayout line=row(panel);
         line.setGravity(Gravity.CENTER_VERTICAL);
-        final Button choose=button(line,types[tariffType.ordinal()]+"  ▾",()->{});
+        TextView label=text(line,getString(R.string.s_current_rate)+"\n"+billCurrency+"/"+getString(R.string.s_kwh).trim(),MUTED,14);
+        label.setLayoutParams(new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
+        rateInput=new EditText(this);
+        rateInput.setId(View.generateViewId());
+        label.setLabelFor(rateInput.getId());
+        rateInput.setSaveEnabled(false);
+        rateInput.setSingleLine();
+        rateInput.setSelectAllOnFocus(true);
+        rateInput.setKeyListener(android.text.method.DigitsKeyListener.getInstance("0123456789.,"));
+        rateInput.setRawInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        rateInput.setTextSize(16);
+        rateInput.setTextColor(WHITE);
+        rateInput.setGravity(Gravity.CENTER);
+        rateInput.setMinHeight(dp(48));
+        outlineInput(rateInput);
+        line.addView(rateInput,new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
+        rateInput.setText(active!=null ? decimal(initial.rate) : manualRate?draft.getString("price"+route()+billCurrency,""):draft.getString(rateKey(billCurrency,tariffType),""));
+        Button choose=button(line,"",()->{});
+        choose.setPadding(dp(4),dp(5),dp(4),dp(5));
+        choose.setTextSize(14);
         LinearLayout.LayoutParams lp=(LinearLayout.LayoutParams)choose.getLayoutParams();
         lp.width=0;
-        lp.weight=1;
-        LinearLayout rates=column();
-        line.addView(rates,new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
-        rateInput=new Fields(rates).add(getString(R.string.s_rate)+" · "+billCurrency,
-                active!=null ? decimal(initial.rate) : draft.getString(rateKey(billCurrency,tariffType),""),false);
-        rates.setVisibility(tariffType==Tariff.Type.NONE?View.GONE:View.VISIBLE);
-        TextView hint=text(panel,getString(R.string.s_rate_override),MUTED,13);
-        hint.setVisibility(rates.getVisibility());
+        lp.weight=1.35f;
+        lp.leftMargin=dp(8);
+        Runnable caption=()->choose.setText((manualRate?getString(R.string.s_custom_rate):types[tariffType.ordinal()])+"  ▾");
+        caption.run();tint(rateInput,rateInput.length()>0,false);
+        onText(rateInput,()->{
+            if(selectingRate)return;
+            tint(rateInput,false,false);manualRate=true;
+            caption.run();
+        });
+        text(panel,getString(R.string.s_rate_override),MUTED,13);
         paidInput=null;
-        if(active!=null) {
-            paidInput=new Fields(panel).add(getString(R.string.s_paid)+" · "+billCurrency,"",false);
-            billResult=text(panel,"",LIME,17);
-            text(panel,getString(R.string.s_energy_note),MUTED,14);
-            Runnable update=()->billPreview(active);
-            onText(rateInput,update);
-            onText(paidInput,update);
-            onText(readings.get("after"),update);
-            update.run();
+        if(active!=null && site==2){
+            paidInput=readings.get("paid");
+            text(panel,getString(R.string.s_energy_note),MUTED,12);
         }
         choose.setOnClickListener(v->new AlertDialog.Builder(this).setTitle(R.string.s_tariff)
-            .setSingleChoiceItems(types,tariffType.ordinal(),(dialog,i)->{
+            .setSingleChoiceItems(types,manualRate?-1:tariffType.ordinal(),(dialog,i)->{
                 dialog.dismiss();
-                if(i==tariffType.ordinal())return;
                 tariffType=Tariff.Type.values()[i];
-                choose.setText(types[i]+"  ▾");
-                rates.setVisibility(i==0?View.GONE:View.VISIBLE);
-                hint.setVisibility(rates.getVisibility());
-                rateInput.setText(active!=null && initial.type==tariffType?
-                        decimal(initial.rate):draft.getString(rateKey(billCurrency,tariffType),""));
+                selectingRate=true;
+                try { rateInput.setText(draft.getString(rateKey(billCurrency,tariffType),"")); }
+                finally { selectingRate=false; }
+                manualRate=false;
+                caption.run();
                 if(active==null) suggestMeter(history);
-                else billPreview(active);
+                tint(rateInput,rateInput.length()>0,false);
             }).show());
         if(active==null)suggestMeter(history);
     }
     private void suggestMeter(List<Journal.Session> history) {
-        if (edited.contains("before")) return;
+        if (!readings.containsKey("before") || edited.contains("before")) return;
         String next = "";
         try {
             if (tariffType!=Tariff.Type.FAST && tariffType!=Tariff.Type.SLOW)
-                next = decimal(Journal.suggestionBefore(history,manualTime?enteredTime():captured));
+                next = decimal(Journal.suggestionBefore(compatible(history),manualTime?enteredTime():captured));
         } catch (DateTimeException ignored) { /* partial date */ }
         applying=true;
         try { readings.get("before").setText(next); }
         finally { applying=false; }
     }
-    private String costLabel(Tariff t,double energy) {
-        double cost=t.cost(energy);
-        return Double.isFinite(cost)?getString(R.string.s_cost)+"  "+number(cost)+" "+t.currency:"";
+    private LinearLayout summary;
+    private Runnable previewAction;
+    private void later(){
+        if(summary!=null&&previewAction!=null){summary.removeCallbacks(previewAction);summary.postDelayed(previewAction,180);}
     }
-    private void billPreview(Journal.Session active) {
-        try {
-            Tariff t=tariff();
-            double before=active.setup.meterStart, after=value("after");
-            boolean estimate=Double.isNaN(after);
-            double kwh=estimate?t.inferredKwh():Double.isFinite(before)?Journal.difference(before,after):after;
-            String result=costLabel(t,kwh);
-            if(Double.isFinite(kwh)) {
-                result+="\n"+getString(R.string.s_from_grid)+decimal(kwh)+getString(R.string.s_kwh);
-                if(estimate){
-                    result+="\n"+getString(R.string.s_estimated_meter);
-                    if(Double.isFinite(before))result+="  "+decimal(java.math.BigDecimal.valueOf(before)
-                            .add(java.math.BigDecimal.valueOf(kwh)).doubleValue())+getString(R.string.s_kwh);
-                } else if(Double.isFinite(t.paid) && t.rate>0){
-                    result+="\n"+getString(R.string.s_calculated)+"  "+number(t.inferredKwh())+getString(R.string.s_kwh);
-                }
+    private void switchType(){
+        Map<String,String> values=new HashMap<>();
+        for(String key:Arrays.asList("soc","soh","odo","min","max","outside","before"))if(readings.containsKey(key))values.put(key,readings.get(key).getText().toString());
+        String d=recordDate.getText().toString(),t=recordClock.getText().toString();
+        boolean changed=manualTime;
+        Set<String> manual=new HashSet<>(edited);
+        new AlertDialog.Builder(this).setTitle(R.string.cx_pick).setItems(types(),(dialog,i)->{
+            chargeMode=i<2?"AC":"DC";site=i%2==0?2:1;
+            capture(null,true);
+            if(changed){recordDate.setText(d);recordClock.setText(t);}
+            applying=true;
+            try{values.forEach((k,v)->{if(readings.containsKey(k)){
+                EditText e=readings.get(k);e.setText(v);tint(e,!manual.contains(k)&&!v.isEmpty(),false);
+            }});edited.addAll(manual);}
+            finally{applying=false;}
+        }).show();
+    }
+    private String[] types(){return new String[]{kind("AC",2),kind("AC",1),kind("DC",2),kind("DC",1)};}
+    private Session finished(Session active,Sample end){
+        Tariff t=tariff();Setup x=active.setup;
+        double station=value("station"),grid=NaN;
+        if(site==2){
+            if(isNaN(station)&&t.paid>0&&t.rate>0){station=t.inferredKwh();t=t.withEstimate(true);}
+        }else{
+            double before=x.meterStart,after=value("after");
+            if(isFinite(before))grid=Journal.difference(before,after);
+            else if(site==0)grid=after;
+        }
+        List<Sample> ps=new ArrayList<>(active.points);ps.add(end);
+        return new Session(null,x,ps,true,grid,t,station);
+    }
+    private void preview(Session s){
+        if(snapshot==null||summary==null||!summary.isAttachedToWindow()&&summary.getParent()==null)return;
+        summary.removeAllViews();
+        try{
+            Sample end=new Sample(manualTime?enteredTime():captured,value("soc"),value("soh"),NaN,NaN,NaN,NaN,NaN,Source.MANUAL,NaN,NaN,value("remaining"),false);
+            if(end.time<=s.last().time)throw new IllegalArgumentException();
+            totals(summary,finished(s,end));
+        }catch(RuntimeException e){text(summary,getString(R.string.s_invalid_values),ALERT,14);}
+    }
+    private String pct(double v){return isFinite(v)?number(v)+" %":"—";}
+    private String kwh(double v){return isFinite(v)?number(v)+getString(R.string.s_kwh):"—";}
+    private String cost(Session s){return isFinite(s.cost())?number(s.cost())+" "+s.tariff.currency:"—";}
+    private String duration(Session s){
+        long m=(s.last().time-s.first().time)/60000;
+        return m<60?m+getString(R.string.s_min):format("%d:%02d",m/60,m%60);
+    }
+    private String stage(int i){return getString(i==0?R.string.cx_grid:i==1?R.string.cx_from:R.string.cx_to);}
+    private String missing(){return getString(R.string.cx_partial);}
+    private void helpLabel(LinearLayout p,String title,String desc){
+        TextView t=text(p,title+"  ⓘ",BLUE,14);t.setMinHeight(dp(34));
+        t.setOnClickListener(v->info(title,desc));
+    }
+    private void metric(LinearLayout line,String title,String result,String desc){
+        LinearLayout p=part(line,1);
+        helpLabel(p,title,desc);
+        text(p,result,LIME,17);
+    }
+    private String method(Session s,int i,boolean soc){
+        double a=s.input(i),b=s.output(i,soc);
+        String prefix=i==2?getString(R.string.cx_station):soc?
+            getString(R.string.s_plan_nominal)+" × SOH × ΔSOC\n"+decimal(s.setup.nominal)+" × "+pct(s.health())+" × "+pct(s.last().soc-s.first().soc):
+            getString(R.string.s_energy_in_battery_kwh)+"\n"+number(s.last().remaining)+" − "+number(s.first().remaining);
+        return prefix+"\n= "+kwh(b)+"\n\n"+stage(i)+"\n"+(isFinite(s.loss(i,soc))?
+            kwh(a)+" − "+kwh(b)+" = "+kwh(a-b)+"\n("+number(a)+" − "+number(b)+") / "+number(a)+" × 100 ≈ "+pct(s.pct(i,soc)):
+            missing()+" · "+kwh(a)+" → "+kwh(b));
+    }
+    private void totals(LinearLayout p,Session s){
+        LinearLayout h=row(p);
+        text(part(h,1),getString(R.string.cx_summary),WHITE,16);
+        String delta=decimal(s.first().soc)+" → "+decimal(s.last().soc)+" %";
+        helpLabel(h,"SOC  "+delta+" ("+format("%+.1f",s.last().soc-s.first().soc)+" %)",decimal(s.last().soc)+" − "+decimal(s.first().soc)+" = "+pct(s.last().soc-s.first().soc));
+        LinearLayout r=row(p);
+        metric(r,getString(R.string.s_duration),duration(s),time(s.first().time)+" → "+time(s.last().time)+"\n"+duration(s));
+        boolean pub=s.setup.site==2;
+        String how=s.tariff.estimatedMeter?getString(R.string.s_estimated_meter)+"\n"+number(s.tariff.paid)+" / "+number(s.tariff.rate):
+            pub?getString(R.string.cx_receipt):number(s.meterEnd())+" − "+number(s.setup.meterStart);
+        metric(r,stage(pub?1:0),kwh(s.billed()),how+" = "+kwh(s.billed()));
+        metric(r,getString(R.string.s_cost),cost(s),(isFinite(s.tariff.paid)?getString(R.string.s_paid):kwh(s.billed())+" × "+decimal(s.tariff.rate))+" = "+cost(s));
+        if(s.tariff.estimatedMeter)text(p,getString(R.string.s_estimated_meter),BLUE,13);
+        LinearLayout labels=row(p);
+        text(part(labels,1),getString(R.string.s_loss_title),MUTED,14);
+        for(boolean soc:new boolean[]{false,true})helpLabel(part(labels,1),soc?"SOC/SOH":getString(R.string.cx_car),method(s,pub?1:0,soc));
+        for(int i:new int[]{2,1,0}){
+            if(i==2&&!isFinite(s.station+s.meterKwh)||i==1&&!isFinite(s.station)&&!pub||i==0&&pub)continue;
+            LinearLayout line=row(p);
+            helpLabel(part(line,1),stage(i),method(s,i,false)+(i==2?"":"\n\n"+method(s,i,true)));
+            for(boolean soc:new boolean[]{false,true}){
+                if(i==2&&soc)break;
+                TextView v=text(part(line,i==2?2:1),isFinite(s.loss(i,soc))?kwh(s.loss(i,soc))+" · "+pct(s.pct(i,soc)):"—",i==2?WHITE:soc?LIME:ALERT,14);
+                v.setGravity(Gravity.CENTER);
             }
-            billResult.setText(result.trim());
-        } catch(IllegalArgumentException e) { billResult.setText(validation(e)); }
+        }
     }
-
     private void capture(Journal.Session active,boolean endpoint){
-        boolean start=active==null,finish=!start && endpoint,dc=draft.getBoolean("dc",false);
+        boolean start=active==null,finish=!start && endpoint,dc=chargeMode.equals("DC");
+        if(!start){site=active.setup.site;chargeMode=active.setup.mode;}
+        readings.clear();edited.clear();lastPair.clear();summary=null;previewAction=null;
         captured=System.currentTimeMillis();
         manualTime=false;
         boolean fromNotes=active!=null && draft.getLong("manualStart",-1)==active.first().time;
@@ -754,35 +962,44 @@ public final class Dashboard extends Activity {
             right.leftMargin=dp(8);
             layout.addView(side,right);
         }
-        LinearLayout p=card(main,start?getString(R.string.s_start_stamp):finish?getString(R.string.s_end_stamp):
-                time(captured)+" · "+getString(R.string.s_reading));
+        warnings.clear();
+        LinearLayout p=card(main,(start?getString(R.string.s_start_stamp):finish?getString(R.string.s_end_stamp):getString(R.string.s_reading))+" · "+kind(chargeMode,site));
+        LinearLayout note=row(p);
+        captureNote=text(part(note,1),model()==0||fromNotes?getString(R.string.s_enter_manually):snapshot.isEmpty()?getString(R.string.s_no_fresh_adb_data_enter_readings):getString(R.string.s_adb_readings_captured_check_values),BLUE,14);
+        if(start)button(note,getString(R.string.cx_switch),()->switchType());
         timeFields(p,start,history);
-        captureNote=text(p,model()==0 || fromNotes?getString(R.string.s_enter_manually):snapshot.isEmpty()?getString(R.string.s_no_fresh_adb_data_enter_readings):
-            getString(R.string.s_adb_readings_captured_check_values),BLUE,15);
-        Fields f=new Fields(p);
-        field(f,"soc",finish?getString(R.string.s_final_soc_alt):"SOC, %","");
-        String health=draft.getString("soh","");
-        if(active!=null && Double.isFinite(active.first().soh)) health=decimal(active.first().soh);
-        if(!start) field(f,"soh","SOH, %",health);
-        if(start){
-            field(f,"before",getString(R.string.s_external_meter_reading_kwh),"");
-            field(f,"amps",getString(R.string.s_actual_charging_current_a),draft.getString(dc?"dc.amps":"log.amps",""));
-            field(f,"volts",getString(R.string.s_actual_voltage_v),dc?draft.getString("dc.volts",""):draft.getString("log.volts",draft.getString("volts","230")));
-            if(!dc) {
-                readings.put("phases",phaseChoice(p,draft.getString("log.phases",draft.getString("phases","1"))));
-                f=new Fields(p);
-            }
-            field(f,"nominal",getString(R.string.s_nominal_capacity_kwh),draft.getString("nominal",""));
-            field(f,"soh","SOH, %",health);
-            field(f,"usable",getString(R.string.s_actual_capacity_kwh),"");
-            linkCapacity();
-        }else if(finish){
-            if(Double.isFinite(active.setup.meterStart)){
-                field(f,"after",getString(R.string.s_final_meter_kwh),"");
-                text(p,getString(R.string.s_starting_reading)+decimal(active.setup.meterStart),BLUE,15);
-            }else field(f,"after",getString(R.string.s_meter_difference_for_session_kwh),"");
+        LinearLayout meter=wide()?firstLine:row(p);
+        if(start&&site==1)box(meter,"before",getString(R.string.s_external_meter_reading_kwh),"");
+        if(finish){
+            if(site==2)box(meter,"station",getString(R.string.cx_receipt)+getString(R.string.s_kwh),"");
+            else if(isFinite(active.setup.meterStart)){
+                box(meter,"after",getString(R.string.s_final_meter_kwh),"");
+                text(p,getString(R.string.s_starting_reading)+group(active.setup.meterStart),BLUE,13);
+            }else if(site==0)box(meter,"after",getString(R.string.s_meter_difference_for_session_kwh),"");
+            else text(p,getString(R.string.cx_partial)+" · "+getString(R.string.s_initial_meter_kwh),ALERT,14);
         }
+        LinearLayout second=row(p);
+        box(second,"soc",finish?getString(R.string.s_final_soc_alt):"SOC, %","");
+        box(second,"soh","SOH, %",active!=null&&isFinite(active.first().soh)?decimal(active.first().soh):draft.getString("soh",""));
+        if(!wide())second=row(p);
+        if(start&&!dc&&site==1){
+            box(second,"phases",getString(R.string.cx_phases),draft.getString("log.phases",draft.getString("phases","1")));
+            text(p,getString(R.string.cx_actual),WHITE,16);
+            LinearLayout line=row(p);
+            box(line,"volts",getString(R.string.s_actual_voltage_v),draft.getString("log.volts",draft.getString("volts","230")));
+            box(line,"amps",getString(R.string.s_actual_charging_current_a),draft.getString("log.amps",""));
+            box(wide()?line:row(p),"power",getString(R.string.cx_power),"");
+            normalize("phases");
+        }
+        if(finish&&site==2)box(second,"paid",getString(R.string.s_paid)+" · "+(active.tariff.currency.isEmpty()?currency():active.tariff.currency),"");
+        if(finish&&site!=2){
+            
+            box(second,"station",getString(R.string.cx_station)+getString(R.string.s_kwh),"");
+            helpLabel(p,getString(R.string.cx_optional),getString(R.string.cx_station)+" · "+stage(2)+" → "+stage(1)+"\n"+getString(R.string.s_from_grid)+" → "+getString(R.string.cx_station)+" → "+getString(R.string.cx_car));
+        }
+        if(start&&site==2)text(p,getString(R.string.s_end_stamp)+" · "+getString(R.string.cx_receipt)+getString(R.string.s_kwh)+" / "+getString(R.string.s_paid),BLUE,14);
         if(endpoint)billing(side,active,history);
+        if(finish){summary=column();p.addView(summary);}
         captureActions.setVisibility(View.VISIBLE);
         Button save=button(captureActions,start?getString(R.string.s_save_start):finish?getString(R.string.s_save_and_finish):getString(R.string.s_save_reading),()->record(active,finish));
         save.setBackground(round(LIME,12));
@@ -797,24 +1014,20 @@ public final class Dashboard extends Activity {
             }
         }
         Fields q=new Fields(card(wide() && endpoint?side:body,getString(R.string.s_recorded_conditions)));
-        field(q,"remaining",getString(R.string.s_energy_in_battery_kwh),"");
         field(q,"odo",getString(R.string.s_odometer_km),"");
-        field(q,"min",getString(R.string.s_battery_min_c),"");
-        field(q,"max",getString(R.string.s_battery_max_c),"");
-        field(q,"outside",getString(R.string.s_outside_c),"");
-        field(q,"total",getString(R.string.s_total_consumption_kwh),"");
+        field(q,"outside","t° "+getString(R.string.s_outside_c),"");
+        field(q,"min","t° "+getString(R.string.s_battery_min_c),"");
+        field(q,"max","t° "+getString(R.string.s_battery_max_c),"");
+        if(finish){
+            previewAction=()->preview(active);
+            for(EditText e:readings.values())onText(e,this::later);
+            for(EditText e:new EditText[]{recordDate,recordClock,rateInput})onText(e,this::later);
+            preview(active);
+        }
         top();
     }
     private void record(Journal.Session active,boolean finish){
-        if(active==null && edited.contains("usable") && !readings.get("usable").getText().toString().isEmpty()){
-            try{
-                if(!(value("usable")>0 && value("usable")<=value("nominal") && value("soh")>0))
-                    throw new IllegalArgumentException();
-            }catch(IllegalArgumentException e){
-                readings.get("usable").setError(getString(R.string.s_check_capacity));
-                return;
-            }
-        }
+        if(!validateInputs())return;
         boolean start=active==null;
         try{
             if(!Double.isFinite(value("soc"))) throw new IllegalArgumentException(getString(R.string.s_enter_soc));
@@ -824,31 +1037,34 @@ public final class Dashboard extends Activity {
             Journal.Sample sample=new Journal.Sample(stamp,value("soc"),value("soh"),value("min"),value("mean"),value("max"),
                 value("outside"),value("odo"),origin(),value("total"),value("session"),value("remaining"),
                 snapshot.containsKey("session") && !edited.contains("session"));
+            Exchange.ranges(sample);
             Journal.Session result;
             SharedPreferences.Editor prefs=draft.edit();
             if(start){
-                boolean dc=draft.getBoolean("dc",false);
+                boolean dc=chargeMode.equals("DC");
                 double phases=dc?0:value("phases");
+                if(!dc && site==2)phases=1; // encoded mode only, Setup drops unknown public phases
                 if(!dc && phases!=1 && phases!=3) throw new IllegalArgumentException(getString(R.string.s_use_1_or_3_phases));
                 if(value("before")<0) throw new IllegalArgumentException(getString(R.string.s_meter_cannot_be_negative));
-                Journal.Setup setup=new Journal.Setup(dc?"DC":"AC",value("nominal"),(int)phases,value("volts"),value("amps"),value("before"));
+                Journal.Setup setup=new Journal.Setup(dc?"DC":"AC",nominal(),(int)phases,value("volts"),value("amps"),value("before"),site);
+                Exchange.electrical(setup);
                 Tariff t=tariff();
                 result=journal.start(setup,sample,t);
                 rememberTariff(prefs,t);
+                if(manualRate) prefs.putLong("manualRateStart",stamp);
+                else prefs.remove("manualRateStart");
                 if (manualTime) prefs.putLong("manualStart",stamp);
                 else prefs.remove("manualStart");
                 prefs.putString("nominal",decimal(setup.nominal));
-                if(!dc) prefs.putString("log.phases",decimal(phases));
+                if(!dc && site==1) prefs.putString("log.phases",decimal(phases));
                 for(String key:new String[]{"amps","volts"}) if(Double.isFinite(value(key))) prefs.putString((dc?"dc.":"log.")+key,decimal(value(key)));
             }else if(finish){
-                double before=active.setup.meterStart,after=value("after");
-                if(Double.isFinite(after) && after<=(Double.isFinite(before)?before:0))
-                    throw new IllegalArgumentException(getString(R.string.s_final_reading_must_exceed_initial_reading));
-                Tariff t=tariff();
-                result=journal.finish(sample,Double.isFinite(before)?Journal.difference(before,after):after,t);
+                Session finishData=finished(active,sample);
+                Tariff t=finishData.tariff;
+                result=journal.finishSplit(sample,finishData.meterKwh,t,finishData.station);
                 rememberTariff(prefs,t);
             }else result=journal.add(sample);
-            if(finish) prefs.remove("manualStart");
+            if(finish) prefs.remove("manualStart").remove("manualRateStart");
             if(Double.isFinite(sample.soh)) prefs.putString("soh",decimal(sample.soh));
             prefs.apply();
             if(finish){
@@ -864,135 +1080,476 @@ public final class Dashboard extends Activity {
         catch(IOException e){message(getString(R.string.s_journal_write_failed));}
     }
 
-    private void history(List<Journal.Session> entries) {
-        LinearLayout group = card(body, getString(R.string.s_charging_history));
-        if (entries.isEmpty()) {
-            text(group, getString(R.string.s_log_a_session_to_see_its), MUTED, 16);
-            button(group, getString(R.string.s_log_charge), () -> open(1));
-            return;
-        }
-        LinearLayout filters = row(group);
-        LinearLayout list = column();
-        group.addView(list);
-        for (String mode : new String[]{"All", "AC", "DC"}) {
-            button(filters, mode.equals("All")?getString(R.string.s_all):mode, () -> {
-                draft.edit().putString("filter", mode).apply();
-                populate(list, entries, mode);
-            });
-        }
-        populate(list, entries, draft.getString("filter", "All"));
+    private boolean inDetail;
+    private int typeFilter,quality,stageFilter,sort,offset;
+    private boolean reverse=true;
+    private LocalDate since,until;
+    private void resetFilters(){typeFilter=quality=stageFilter=sort=offset=0;since=until=null;reverse=true;}
+    private int type(Session s){return s.setup.site==0?5:(s.setup.mode.equals("DC")?2:0)+(s.setup.site==2?1:2);}
+    private LocalDate day(long stamp){return Instant.ofEpochMilli(stamp).atZone(ZoneId.systemDefault()).toLocalDate();}
+    private String date(long stamp){return DateTimeFormatter.ofPattern("dd.MM.yy\nHH:mm").withZone(ZoneId.systemDefault()).format(Instant.ofEpochMilli(stamp));}
+    private void selectFilter(LinearLayout r,String[] choices,int ix,java.util.function.IntConsumer change){
+        button(r,choices[ix]+" ▾",()->new AlertDialog.Builder(this).setSingleChoiceItems(choices,ix,(d,i)->{
+            d.dismiss();change.accept(i);open(page);
+        }).show());
     }
-
-    private void populate(LinearLayout list, List<Journal.Session> sessions, String filter) {
-        list.removeAllViews();
-        text(list, (filter.equals("All")?getString(R.string.s_all_sessions):filter), BLUE, 15);
-        for (Journal.Session s : sessions) {
-            if (!filter.equals("All") && !filter.equals(s.setup.mode)) continue;
-            String loss = Double.isFinite(s.lossPercent()) ? number(s.lossPercent()) + getString(R.string.s_loss) : getString(R.string.s_no_estimate);
-            button(list, time(s.first().time) + "   " + s.setup.mode + "\n" +
-                    number(s.first().soc) + "% → " + number(s.last().soc) + "%   ·   " +
-                    (s.complete() ? loss : getString(R.string.s_open)) +
-                    (costLabel(s.tariff,s.meterKwh).isEmpty()?"":"   ·   "+costLabel(s.tariff,s.meterKwh)), () -> detail(s));
-        }
-        if (list.getChildCount() == 1) text(list, getString(R.string.s_no_matching_sessions), MUTED, 16);
+    private void period(){
+        LocalDate d=since==null?LocalDate.now().withDayOfMonth(1):since;
+        DatePickerDialog from=new DatePickerDialog(this,(v,y,m,a)->{
+            LocalDate first=LocalDate.of(y,m+1,a),last=until==null||until.isBefore(first)?LocalDate.now():until;
+            DatePickerDialog to=new DatePickerDialog(this,(z,b,c,e)->{
+                since=first;until=LocalDate.of(b,c+1,e);open(page);
+            },last.getYear(),last.getMonthValue()-1,last.getDayOfMonth());
+            to.getDatePicker().setMinDate(first.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli());
+            to.setTitle(R.string.s_finish_alt);to.show();
+        },d.getYear(),d.getMonthValue()-1,d.getDayOfMonth());
+        from.getDatePicker().setMaxDate(System.currentTimeMillis());from.setTitle(R.string.s_start);
+        from.setButton(DialogInterface.BUTTON_NEUTRAL,getString(R.string.s_all),(v,i)->{since=until=null;open(page);});from.show();
     }
-
-    private void detail(Journal.Session s) {
-        body.removeAllViews();
-        button(body, getString(R.string.s_history_alt), () -> open(2));
-        LinearLayout p = card(body, s.setup.mode + "   ·   " + time(s.first().time)
-                + (s.complete() ? "   →   " + time(s.last().time) : ""));
-        text(p, number(s.first().soc) + "% → " + number(s.last().soc) + "%   ·   " +
-                Long.toString(Math.round((s.last().time - s.first().time) / 60000.0)) + getString(R.string.s_min), WHITE, 18);
-        if (s.tariff.type!=Tariff.Type.NONE || Double.isFinite(s.tariff.paid)) {
-            text(p,getString(R.string.s_tariff)+" · "+getString(TARIFF_LABELS[s.tariff.type.ordinal()])+
-                    (Double.isFinite(s.tariff.rate)?"   "+decimal(s.tariff.rate)+" "+s.tariff.currency+"/"+getString(R.string.s_kwh).trim():""),BLUE,16);
-            text(p,costLabel(s.tariff,s.meterKwh),LIME,20);
-
+    private double sortKey(Session s){
+        switch(sort){
+            case 0:return s.first().time;
+            case 1:return type(s);
+            case 2:return s.last().soc-s.first().soc;
+            case 3:return s.billed();
+            case 4:return s.cost();
+            default:return s.pct(stageFilter,sort==6);
         }
-        if (Double.isFinite(s.first().total) || Double.isFinite(s.last().total) || Double.isFinite(s.first().remaining)
-                || Double.isFinite(s.last().remaining)) energy(p,s);
-        text(p,getString(R.string.s_capacity)+number(s.setup.nominal)+getString(R.string.s_kwh)+
-            "   ·   "+number(s.setup.volts)+getString(R.string.s_v)+"   ·   "+number(s.setup.amps)+getString(R.string.s_a),MUTED,15);
-        if(!s.complete()) button(p,getString(R.string.s_continue),()->open(1));
-        else {
-            String unit=getString(R.string.s_kwh);
-            text(p,(s.tariff.estimatedMeter?getString(R.string.s_estimated_meter)+"   ":getString(R.string.s_meter))+(Double.isFinite(s.setup.meterStart)?decimal(s.setup.meterStart):"—")+" → "+(Double.isFinite(s.meterEnd())?decimal(s.meterEnd()):"—")+
-                "\n"+getString(R.string.s_from_grid)+number(s.meterKwh)+unit,WHITE,17);
-            text(p,(s.hasEnergyPair()?getString(R.string.s_battery_gain_from_readings):
-                getString(R.string.s_battery_gain_from_soc_and_soh))+number(s.batteryKwh())+unit,WHITE,17);
-            if(Double.isFinite(s.lossPercent()))
-                text(p,getString(R.string.s_loss_alt)+number(s.lossKwh())+unit+"  ·  "+number(s.lossPercent())+"%",LIME,20);
-            else if(s.meterKwh<s.batteryKwh() || (s.hasEnergyPair() && s.last().remaining<=s.first().remaining))
-                text(p,getString(R.string.s_inconsistent_readings_check_interval_and_meters),ALERT,16);
-            else text(p,getString(R.string.s_loss_requires_grid_energy_and_either),MUTED,15);
-            boolean absolute=Double.isFinite(s.setup.meterStart);
-            EditText correction=new Fields(p).add(absolute?getString(R.string.s_final_meter_kwh_alt):
-                getString(R.string.s_session_meter_difference_kwh),"",false);
-            button(p, getString(R.string.s_update_meter_energy), () -> {
-                try { double v=Planner.number(correction.getText().toString());
-                    detail(journal.setMeter(s,absolute?Journal.difference(s.setup.meterStart,v):v)); }
-                catch (IllegalArgumentException e) { message(validation(e)); }
-                catch (IOException e) { message(getString(R.string.s_could_not_update_this_record)); }
-            });
-        }
-        button(p, getString(R.string.s_export_readings_as_csv), () -> export(s));
-        body.addView(Charts.session(this, s));
-        LinearLayout points = card(body, getString(R.string.s_recorded_conditions));
-        for (Journal.Sample q : s.points) {
-            text(points, time(q.time) + "   ·   " + number(q.soc) + "% SOC   ·   " +
-                    number(q.soh) + "% SOH", BLUE, 15);
-            text(points, getString(R.string.s_battery) + number(q.min) + " / " +
-                    number(q.mean) + " / " + number(q.max) + getString(R.string.s_c_min_mean_max_noutside) +
-                    number(q.outside) + " °C   ·   " + number(q.odo) + " km", MUTED, 14);
-        }
-        top();
     }
-
-    private void export(Journal.Session s) {
-        exporting = s;
-        profiles.edit().putString("exportVehicle", vehicle).apply();
-        Intent pick = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
-                .setType("text/csv").putExtra(Intent.EXTRA_TITLE, "ChargeXplorer-" + s.first().time + ".csv");
-        try { startActivityForResult(pick, EXPORT); }
-        catch (ActivityNotFoundException e) { exporting = null; message(getString(R.string.s_no_document_picker_available)); }
-    }
-
-    private void restoreExport(String id, long start) {
-        if (!vehicles().contains(id)) return;
-        try {
-            for (Journal.Session item : book(id).history()) {
-                if (item.first().time == start) { exporting = item; return; }
+    private void overview(List<Session> entries,boolean analysis){
+        LinearLayout bar=strip(body);
+        button(bar,(since==null?getString(R.string.cx_period):since+" — "+until)+" ▾",this::period);
+        String[] k=types();
+        selectFilter(bar,new String[]{getString(R.string.cx_type),k[0],k[1],k[2],k[3],"AC/DC · ?"},typeFilter,i->typeFilter=i);
+        selectFilter(bar,new String[]{getString(R.string.s_all),getString(R.string.cx_full),missing()},quality,i->quality=i);
+        List<Session> list=new ArrayList<>();
+        int count=0;
+        for(Session s:entries){
+            if(!s.complete()){
+                if(!analysis)button(body,"▶ "+getString(R.string.s_session_in_progress)+" · "+time(s.first().time),()->open(1));
+                continue;
             }
-        } catch (IOException ignored) { exporting = null; }
-    }
-
-    @Override protected void onActivityResult(int code, int result, Intent data) {
-        super.onActivityResult(code, result, data);
-        if(code==REPORT){saveReport(result,data);return;}
-        if (code != EXPORT) return;
-        Journal.Session snapshot = exporting;
-        exporting = null;
-        if (result != RESULT_OK) return;
-        if (snapshot == null || data == null || data.getData() == null) {
-            message(getString(R.string.s_export_unavailable_reopen_the_session_and));
-            return;
+            LocalDate d=day(s.first().time);
+            if(since!=null&&(d.isBefore(since)||d.isAfter(until))||typeFilter!=0&&typeFilter!=type(s))continue;
+            count++;
+            if(quality==0||quality==1==s.full())list.add(s);
         }
-        Uri destination = data.getData();
-        new Thread(() -> {
-            try {
-                OutputStream stream = getContentResolver().openOutputStream(destination, "wt");
-                if (stream == null) throw new IOException();
-                try (Writer writer = new BufferedWriter(new OutputStreamWriter(stream, StandardCharsets.UTF_8))) {
-                    Journal.export(snapshot, writer);
+        if(!analysis){
+            button(bar,"↑ "+getString(R.string.cx_import),()->csv(null));
+            icon(bar,"ⓘ",getString(R.string.cx_import),this::csvHelp);
+        }
+        button(bar,"↓ CSV",()->csv(list)).setEnabled(!list.isEmpty());
+        if(list.isEmpty()){text(body,getString(R.string.s_log_a_session_to_see_its),BLUE,16);return;}
+        if(analysis){analysis(list,count);return;}
+        LinearLayout lossbar=strip(body);
+        text(lossbar,getString(R.string.s_loss_title),WHITE,16);
+        for(int j=0;j<3;j++){
+            int n=j;
+            Button b=button(lossbar,stage(j),()->{stageFilter=n;open(2);});if(j==stageFilter)b.setTextColor(LIME);
+        }
+        if(stageFilter==2&&sort==6)sort=5;
+        list.sort((a,b)->{
+            double v=sortKey(a),w=sortKey(b);
+            if(isNaN(v)||isNaN(w))return Boolean.compare(isNaN(v),isNaN(w));
+            return Double.compare(v,w)*(reverse?-1:1);
+        });
+        HorizontalScrollView table=new HorizontalScrollView(this);table.setFillViewport(true);
+        body.addView(table,MATCH_PARENT,WRAP_CONTENT);
+        LinearLayout inside=column();inside.setMinimumWidth(dp(850));table.addView(inside);
+        LinearLayout titles=row(inside);titles.setBackgroundColor(FIELD);
+        String[] cols={getString(R.string.s_start),getString(R.string.cx_type),"SOC",getString(R.string.s_kwh),getString(R.string.s_cost),
+            stageFilter==2?stage(2):getString(R.string.cx_car),"SOC/SOH"};
+        float[] weights={1.1f,1.9f,1.25f,1.25f,1.3f,1.35f,1.15f};
+        int limit=stageFilter==2?6:7;
+        for(int i=0;i<limit;i++){
+            int ix=i;
+            TextView t=text(part(titles,weights[i]),cols[i]+(i==sort?(reverse?" ↓":" ↑"):""),WHITE,14);t.setMinHeight(dp(46));
+            t.setOnClickListener(v->{reverse=sort!=ix||!reverse;sort=ix;open(2);});
+        }
+        ListView scroll=new ListView(this);
+        inside.addView(scroll,MATCH_PARENT,Math.max(dp(206),getResources().getDisplayMetrics().heightPixels-dp(350)));
+        scroll.setAdapter(new BaseAdapter(){
+            public int getCount(){return list.size();}
+            public Session getItem(int i){return list.get(i);}
+            public long getItemId(int i){return getItem(i).first().time;}
+            public View getView(int index,View recycled,ViewGroup parent){
+                LinearLayout line=(LinearLayout)recycled;
+                if(line==null){
+                    line=new LinearLayout(Dashboard.this);
+                    line.setGravity(Gravity.CENTER_VERTICAL);line.setMinimumHeight(dp(60));
+                    for(int i=0;i<limit;i++)text(part(line,weights[i]),"",i==5&&limit==7?ALERT:i==6?LIME:i==1?BLUE:WHITE,14);
                 }
-                runOnUiThread(() -> message(getString(R.string.s_csv_saved)));
-            } catch (IOException | RuntimeException error) {
-                runOnUiThread(() -> message(getString(R.string.s_unable_to_save_csv)));
+                line.setBackgroundColor(index%2==0?NAVY:CARD);
+                Session s=list.get(index);
+                String[] cells={date(s.first().time),kind(s.setup.mode,s.setup.site)+"\n"+duration(s),decimal(s.first().soc)+" → "+decimal(s.last().soc)+" %",
+                    (s.tariff.estimatedMeter?"≈ ":"")+kwh(s.billed())+"\n"+stage(s.setup.site==2?1:0),cost(s),pct(s.pct(stageFilter,false)),pct(s.pct(stageFilter,true))};
+                for(int i=0;i<limit;i++)((TextView)((LinearLayout)line.getChildAt(i)).getChildAt(0)).setText(cells[i]);
+                return line;
             }
-        }, "csv-export").start();
+        });
+        scroll.setOnItemClickListener((parent,v,pos,id)->{offset=scroll.getFirstVisiblePosition();detail(list.get(pos));});
+        scroll.setSelection(Math.min(offset,list.size()-1));offset=0;
+        Map<String,java.math.BigDecimal> sums=new LinkedHashMap<>();
+        for(Session s:list)if(isFinite(s.cost()))sums.merge(s.tariff.currency,java.math.BigDecimal.valueOf(s.cost()),java.math.BigDecimal::add);
+        StringBuilder footer=new StringBuilder("Σ "+list.size());
+        sums.forEach((unit,n)->footer.append("   ·   ").append(n.toPlainString()).append(" ").append(unit));
+        text(body,footer+"     —  "+missing(),WHITE,15);
     }
-
+    private void analysis(List<Session> list,int count){
+        LinearLayout c=card(body,getString(R.string.cx_balance)+"   "+list.size()+" / "+count);
+        String[] names={getString(R.string.s_from_grid),getString(R.string.cx_station),getString(R.string.cx_car),"SOC/SOH"};
+        LinearLayout h=row(c);
+        for(int j=0;j<4;j++){
+            double sum=0;int n=0;
+            for(Session s:list){
+                double v=j==0?s.meterKwh:j==1?s.station:j==2?s.readingsKwh():s.socKwh();
+                if(isFinite(v)){sum+=v;n++;}
+            }
+            text(part(h,1),names[j]+" ("+n+")\n"+(n==0?"—":kwh(sum)),j==2?ALERT:j==3?LIME:WHITE,15);
+        }
+        for(int stage:new int[]{2,1,0}){
+            LinearLayout r=row(c);
+            text(part(r,1),stage(stage),WHITE,16);
+            for(boolean soc:new boolean[]{false,true}){
+                if(stage==2&&soc)break;
+                double sum=0,input=0;int n=0;
+                for(Session s:list)if(isFinite(s.loss(stage,soc))){
+                    input+=s.input(stage);sum+=s.loss(stage,soc);n++;
+                }
+                LinearLayout box=part(r,stage==2?2:1);
+                final String calculation=kwh(sum)+" / "+kwh(input)+" × 100 = "+pct(sum/input*100);
+                final String name=stage(stage);
+                TextView metric=text(box,(n==0?"—":kwh(sum)+" · "+pct(sum/input*100))+"  ("+n+") ⓘ",stage==2?WHITE:soc?LIME:ALERT,15);
+                metric.setOnClickListener(v->info(name,calculation));
+                ProgressBar bar=new ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal);
+                bar.setMax(1000);bar.setProgress((int)Math.round(sum/input*1000));box.addView(bar,MATCH_PARENT,dp(8));
+            }
+        }
+        button(c,getString(R.string.s_history)+" ›",()->open(2));
+        body.addView(Charts.insights(this,list));
+    }
+    private void fold(String name,View contents){
+        contents.setVisibility(View.GONE);
+        Button b=button(body,name+" ▾",()->contents.setVisibility(contents.getVisibility()==View.GONE?View.VISIBLE:View.GONE));
+        b.getLayoutParams().width=MATCH_PARENT;body.addView(contents);
+    }
+    private void detail(Session s){
+        body.removeAllViews();inDetail=true;
+        LinearLayout actions=strip(body);
+        button(actions,getString(R.string.s_history_alt),()->open(2));
+        text(actions,kind(s.setup.mode,s.setup.site)+" · "+time(s.first().time)+" → "+time(s.last().time),WHITE,15);
+        button(actions,"✎ "+getString(R.string.cx_edit),()->new Revision(s).show(0));
+        button(actions,"↓ CSV",()->csv(Collections.singletonList(s)));
+        LinearLayout line=wide()?row(body):body;
+        LinearLayout main=wide()?part(line,1.4f):line;
+        LinearLayout data=wide()?part(line,1):line;
+        totals(card(main,""),s);
+        LinearLayout p=card(data,getString(R.string.s_readings));
+        if(s.setup.site!=2)button(p,(isFinite(s.meterKwh)||isFinite(s.station)?"✎ ":"＋ ")+getString(R.string.s_meter)+group(s.setup.meterStart)+" → "+group(s.meterEnd()),()->new Revision(s).show(0));
+        text(p,getString(R.string.cx_station)+"   "+kwh(s.station),WHITE,15);
+        text(p,"SOC   "+pct(s.first().soc)+" → "+pct(s.last().soc)+"\nSOH   "+pct(s.first().soh)+" → "+pct(s.last().soh),WHITE,15);
+        text(p,getString(R.string.s_current_capacity)+"   "+kwh(s.capacityKwh()),BLUE,15);
+        text(p,getString(R.string.s_gain)+" · "+getString(R.string.cx_car)+"   "+kwh(s.readingsKwh()),ALERT,15);
+        text(p,getString(R.string.s_gain)+" · SOC/SOH   "+kwh(s.socKwh()),LIME,15);
+        if(isFinite(s.setup.volts))text(p,number(s.setup.volts)+" V · "+number(s.setup.amps)+" A · "+s.setup.phases+" ×",WHITE,15);
+        text(p,getString(R.string.s_current_rate)+"   "+number(s.tariff.rate)+" "+s.tariff.currency+"/"+getString(R.string.s_kwh),WHITE,15);
+        fold(getString(R.string.cx_chart),Charts.session(this,s));
+        LinearLayout samples=column();
+        for(Sample q:s.points){
+            text(samples,time(q.time)+" · "+pct(q.soc)+" · "+kwh(q.remaining)+" · "+q.source,BLUE,15);
+            text(samples,number(q.min)+" / "+number(q.mean)+" / "+number(q.max)+getString(R.string.s_c_min_mean_max_noutside)+number(q.outside)+" °C · "+group(q.odo)+" km",MUTED,14);
+        }
+        fold(getString(R.string.cx_points),samples);top();
+    }
+    @Override public void onBackPressed(){
+        if(inDetail)open(2);
+        else if(snapshot!=null)open(1);
+        else super.onBackPressed();
+    }
+    private final class Revision {
+        final Session old;
+        final Map<String,String> fields=new LinkedHashMap<>(),initial=new LinkedHashMap<>();
+        final List<Sample> points=new ArrayList<>();
+        final List<String> pair=new ArrayList<>();
+        int routeIndex,selected,tariffIndex,tab;
+        LinearLayout form,tabsPanel,changes;
+        AlertDialog dialog;
+        boolean changed;
+        final String[] sampleKeys={"soc","soh","min","mean","max","outside","odo","total","session","remaining"};
+        final String[] labels={"SOC, %","SOH, %",getString(R.string.s_battery_min_c),"t° Ø, °C",getString(R.string.s_battery_max_c),getString(R.string.s_outside_c),getString(R.string.s_odometer_km),getString(R.string.s_total_consumption_kwh),"Δ kWh",getString(R.string.s_energy_in_battery_kwh)};
+        Revision(Session target){old=target;load(old);initial.putAll(fields);}
+        void load(Session s){
+            points.clear();fields.clear();pair.clear();
+            routeIndex=type(s)-1;tariffIndex=s.tariff.type.ordinal();
+            for(Sample point:s.points)add(point);
+            Setup x=s.setup;
+            String[] names={"before","after","station","nominal","phases","volts","amps","power","rate","paid","grid"};
+            double[] vals={x.meterStart,s.meterEnd(),s.station,x.nominal,x.phases,x.volts,x.amps,
+                x.volts*x.amps*Math.max(1,x.phases),s.tariff.rate,s.tariff.paid,s.meterKwh};
+            for(int i=0;i<names.length;i++)fields.put(names[i],names[i].equals("power")?group(vals[i]):decimal(vals[i]));
+            fields.put("unit",s.tariff.currency.isEmpty()?currency():s.tariff.currency);
+            selected=0;
+        }
+        void add(Sample point){
+            String id=points.size()+".";
+            points.add(point);
+            ZonedDateTime z=Instant.ofEpochMilli(point.time).atZone(ZoneId.systemDefault());
+            fields.put(id+"date",z.format(RecordTime.DATE));fields.put(id+"clock",z.format(RecordTime.TIME));
+            double[] a=Exchange.values(point);
+            for(int i=0;i<a.length;i++)fields.put(id+sampleKeys[i],i==6?group(a[i]):decimal(a[i]));
+        }
+        boolean dirty(String key){return !Objects.equals(fields.get(key),initial.get(key));}
+        double n(String k){return Exchange.number(fields.get(k));}
+        Sample readPoint(int index){
+            String id=index+".";
+            Sample p=points.get(index);
+            double[] a=new double[10];boolean modified=false;
+            for(int i=0;i<a.length;i++){a[i]=n(id+sampleKeys[i]);modified|=dirty(id+sampleKeys[i]);}
+            long t=dirty(id+"clock")||dirty(id+"date")?
+                RecordTime.parse(fields.get(id+"date"),fields.get(id+"clock"),ZoneId.systemDefault()):p.time;
+            Sample v=Exchange.sample(t,a,modified&&p.source!=Source.MANUAL?Source.MIXED:p.source,p.adbCounter&&!dirty(id+"session"));
+            Exchange.ranges(v);return v;
+        }
+        Session read(){
+            List<Sample> ps=new ArrayList<>();
+            for(int i=0;i<points.size();i++)ps.add(readPoint(i));
+            for(int i=1;i<ps.size();i++)if(ps.get(i).time<=ps.get(i-1).time||ps.get(i).time>System.currentTimeMillis())throw new IllegalArgumentException();
+            int place=routeIndex==4?0:routeIndex%2==0?2:1;
+            String mode=routeIndex==4?old.setup.mode:routeIndex<2?"AC":"DC";
+            double ph=mode.equals("DC")?0:place==2?1:n("phases");
+            if(mode.equals("AC")&&ph!=1&&ph!=3)throw new IllegalArgumentException();
+            boolean supply=mode.equals("AC")&&place!=2;
+            Setup setup=new Setup(mode,n("nominal"),(int)ph,supply?n("volts"):place==0?n("volts"):NaN,
+                supply?n("amps"):place==0?n("amps"):NaN,place==2?NaN:n("before"),place);
+            Exchange.electrical(setup);
+            double grid=place==2?NaN:isFinite(setup.meterStart)?Journal.difference(setup.meterStart,n("after")):place==0?n("grid"):NaN;
+            if(place==1&&!isFinite(setup.meterStart)&&!dirty("before")&&!dirty("after")&&old.setup.site==1)grid=n("grid");
+            if(grid<=0)throw new IllegalArgumentException("grid");
+            if(place!=2&&isFinite(n("after"))&&!isFinite(setup.meterStart))throw new IllegalArgumentException();
+            double station=n("station");
+            Tariff.Type tt=Tariff.Type.values()[tariffIndex];
+            if(tt==Tariff.Type.NONE&&isFinite(n("rate")))tt=Tariff.Type.OWN;
+            Tariff t=new Tariff(tt,n("rate"),n("paid"),false,fields.get("unit"));
+            if(old.tariff.estimatedMeter&&old.setup.site==2&&!dirty("station"))station=NaN;
+            if(place==2&&!isFinite(station)&&t.rate>0&&t.paid>0){
+                station=t.inferredKwh();t=t.withEstimate(true);
+            }
+            if(place==0&&old.tariff.estimatedMeter&&!dirty("grid")&&!dirty("after")){
+                grid=t.inferredKwh();t=t.withEstimate(isFinite(grid));
+            }
+            return new Session(null,setup,ps,true,grid,t,station);
+        }
+        void input(LinearLayout parent,String key,String label){
+            if(!label.isEmpty())text(parent,label,MUTED,14);
+            EditText e=new EditText(Dashboard.this);e.setTextColor(WHITE);e.setTextSize(16);e.setSingleLine();e.setSelectAllOnFocus(true);e.setMinHeight(dp(46));
+            e.setContentDescription(label.isEmpty()?key:label);e.setSaveEnabled(false);
+            if(!key.equals("unit"))e.setKeyListener(android.text.method.DigitsKeyListener.getInstance("0123456789.,:+- \u202f"));
+            e.setText(fields.get(key));tint(e,!dirty(key)&&e.length()>0,false);
+            parent.addView(e,MATCH_PARENT,WRAP_CONTENT);
+            onText(e,()->{
+                if(program)return;fields.put(key,e.getText().toString());changed=true;tint(e,false,false);
+                if(Arrays.asList("power","amps","volts").contains(key)){
+                    pair.remove(key);pair.add(key);if(pair.size()>2)pair.remove(0);
+                }
+                try{if(!key.equals("unit")&&!key.endsWith(".date")&&!key.endsWith(".clock"))n(key);}
+                catch(Exception ex){tint(e,false,true);}
+                refresh();
+            });
+            if(Arrays.asList("power","amps","volts","phases").contains(key))e.setOnFocusChangeListener((v,focus)->{
+                if(!focus&&dirty(key)){
+                    try{derive();for(Map.Entry<String,EditText> cell:electrical.entrySet()){
+                        EditText field=cell.getValue();String k=cell.getKey(),value=fields.get(k);
+                        if(!value.contentEquals(field.getText())){program=true;try{field.setText(value);tint(field,!pair.contains(k),false);}finally{program=false;}}
+                    }refresh();}catch(Exception ex){tint(e,false,true);error();}
+                }
+            });
+            electrical.put(key,e);
+        }
+        final Map<String,EditText> electrical=new HashMap<>();
+        boolean program;
+        void derive(){
+            if(pair.isEmpty()&&!dirty("phases"))return;
+            if(pair.contains("power"))fields.put("power",group(Exchange.power(n("power"))));
+            double u=n("volts"),i=n("amps"),p=n("power"),ph=n("phases");
+            String k=dependent(pair,u,i,p);
+            if(k!=null){
+                double v=calc(k,ph,u,i,p);
+                if(!isFinite(v))throw new IllegalArgumentException();
+                fields.put(k,k.equals("power")?group(v):decimal(v));
+            }
+        }
+        void error(){changes.removeAllViews();text(changes,getString(R.string.cx_invalid),ALERT,16);dialog.getButton(-1).setEnabled(false);}
+        void refresh(){
+            changes.removeAllViews();
+            try{
+                Session s=read();
+                text(changes,getString(R.string.cx_compare),BLUE,17);
+                text(changes,getString(R.string.s_duration)+"  "+duration(old)+" → "+duration(s),WHITE,15);
+                text(changes,getString(R.string.s_from_grid)+kwh(old.meterKwh)+" → "+kwh(s.meterKwh),WHITE,15);
+                text(changes,getString(R.string.cx_station)+"  "+kwh(old.station)+" → "+kwh(s.station),WHITE,15);
+                text(changes,getString(R.string.s_cost)+"  "+cost(old)+" → "+cost(s),WHITE,15);
+                for(int stage:new int[]{2,1,0}){
+                    if(!isFinite(s.input(stage))&&!isFinite(old.input(stage)))continue;
+                    text(changes,stage(stage),BLUE,14);
+                    for(boolean soc:new boolean[]{false,true}){
+                        if(stage==2&&soc)break;
+                        text(changes,(stage==2?"":soc?"SOC/SOH  ":getString(R.string.cx_car)+"  ")+pct(old.pct(stage,soc))+" → "+pct(s.pct(stage,soc)),stage==2?WHITE:soc?LIME:ALERT,14);
+                    }
+                }
+                double peak=s.points.stream().mapToDouble(a->a.max).filter(Double::isFinite).max().orElse(NaN);
+                text(changes,getString(R.string.s_battery_max_c)+"  "+number(peak),WHITE,14);
+                dialog.getButton(-1).setEnabled(changed);
+            }catch(Exception e){error();}
+            for(String key:fields.keySet())if(dirty(key)&&initial.containsKey(key)){
+                button(changes,"↶ "+key+"   "+initial.get(key)+" → "+fields.get(key),()->{
+                    fields.put(key,initial.get(key));pair.clear();if(Arrays.asList("power","amps","volts").contains(key))
+                        for(String t:new String[]{"power","amps","volts"})fields.put(t,initial.get(t));
+                    render();
+                });
+            }
+        }
+        void both(String key,String title){
+            LinearLayout r=row(form);
+            text(part(r,1.3f),title,WHITE,14);
+            input(part(r,1),"0."+key,"");input(part(r,1),(points.size()-1)+"."+key,"");
+        }
+        void render(){
+            electrical.clear();form.removeAllViews();tabsPanel.removeAllViews();
+            int[] titles={R.string.s_readings,R.string.cx_network,R.string.cx_pay,R.string.cx_points};
+            for(int i=0;i<4;i++){int n=i;Button b=button(tabsPanel,getString(titles[i]),()->{tab=n;render();});if(tab==i)b.setTextColor(LIME);}
+            if(tab==0){
+                LinearLayout h=row(form);part(h,1.3f);text(part(h,1),getString(R.string.s_start),BLUE,13);text(part(h,1),getString(R.string.s_finish_alt),BLUE,13);
+                both("date",getString(R.string.s_date));both("clock",getString(R.string.s_time));
+                if(routeIndex%2==1||routeIndex==4){
+                    LinearLayout r=row(form);text(part(r,1.3f),getString(R.string.s_meter),WHITE,14);
+                    input(part(r,1),"before","");input(part(r,1),"after","");
+                    if(!isFinite(old.setup.meterStart)&&(routeIndex==4||isFinite(old.meterKwh)))input(form,"grid",getString(R.string.s_meter_energy_kwh));
+                }
+                both("soc","SOC, %");both("soh","SOH, %");both("remaining",labels[9]);
+                input(form,"station",getString(R.string.cx_station)+getString(R.string.s_kwh));
+            }else if(tab==1){
+                String[] options=types();
+                button(form,(routeIndex==4?old.setup.mode:options[routeIndex])+" ▾",()->new AlertDialog.Builder(Dashboard.this)
+                    .setItems(options,(d,i)->{routeIndex=i;changed=true;pair.clear();if(i<2&&"0".equals(fields.get("phases")))fields.put("phases","1");render();}).show());
+                input(form,"nominal",getString(R.string.s_nominal_capacity_kwh));
+                if(routeIndex==1||routeIndex==4){
+                    if(routeIndex!=4||old.setup.phases!=0)input(form,"phases",getString(R.string.cx_phases));
+                    input(form,"volts",getString(R.string.s_actual_voltage_v));
+                    input(form,"amps",getString(R.string.s_actual_charging_current_a));
+                    input(form,"power",getString(R.string.cx_power));
+                }
+            }else if(tab==2){
+                String[] rates=new String[4];for(int j=0;j<4;j++)rates[j]=getString(TARIFF_LABELS[j]);
+                button(form,rates[tariffIndex]+" ▾",()->new AlertDialog.Builder(Dashboard.this).setItems(rates,(d,i)->{
+                    tariffIndex=i;fields.put("rate",i==0?"":draft.getString(rateKey(fields.get("unit"),Tariff.Type.values()[i]),""));changed=true;render();
+                }).show());
+                input(form,"unit",getString(R.string.s_currency));input(form,"rate",getString(R.string.s_rate));input(form,"paid",getString(R.string.s_paid));
+            }else{
+                String[] names=new String[points.size()];
+                for(int i=0;i<names.length;i++)names[i]=fields.get(i+".date")+" "+fields.get(i+".clock")+" · "+points.get(i).source;
+                LinearLayout actions=strip(form);
+                button(actions,names[selected]+" ▾",()->new AlertDialog.Builder(Dashboard.this).setItems(names,(d,i)->{selected=i;render();}).show());
+                button(actions,"＋ "+getString(R.string.s_add_reading),this::insert);
+                String id=selected+".";
+                LinearLayout h=row(form);input(part(h,1),id+"date",getString(R.string.s_date));input(part(h,1),id+"clock",getString(R.string.s_time));
+                for(int i=0;i<10;i+=2){LinearLayout r=row(form);for(int j=i;j<i+2;j++)input(part(r,1),id+sampleKeys[j],labels[j]);}
+            }
+            refresh();
+        }
+        void insert(){
+            try{
+                int i=Math.min(selected,points.size()-2);
+                Sample a=readPoint(i),b=readPoint(i+1);
+                if(b.time-a.time<120000)throw new IllegalArgumentException();
+                int n=points.size();
+                add(new Sample(a.time+(b.time-a.time)/2,a.soc,a.soh,NaN,NaN,NaN,NaN,NaN));
+                selected=i+1;points.add(selected,points.remove(n));
+                for(Map<String,String> map:Arrays.asList(fields,initial)){
+                    Map<String,String> next=new LinkedHashMap<>();
+                    for(Map.Entry<String,String> item:map.entrySet()){
+                        String key=item.getKey();int dot=key.indexOf('.');
+                        if(dot>0){int index=Integer.parseInt(key.substring(0,dot));key=(index==n?selected:index>=selected?index+1:index)+key.substring(dot);}
+                        next.put(key,item.getValue());
+                    }
+                    map.clear();map.putAll(next);
+                }
+                fields.put(selected+".soc","");changed=true;render();
+            }catch(Exception e){message(getString(R.string.s_order));}
+        }
+        void show(int start){
+            tab=start;ScrollView scroll=new ScrollView(Dashboard.this);LinearLayout root=column();scroll.addView(root);
+            root.setPadding(dp(8),dp(4),dp(8),dp(4));root.setBackgroundColor(NAVY);
+            LinearLayout panes=wide()?row(root):root;
+            LinearLayout left=wide()?part(panes,1.3f):panes;
+            tabsPanel=strip(left);form=card(left,"");
+            LinearLayout right=wide()?part(panes,1):panes;changes=card(right,"");
+            button(right,"↶ "+getString(R.string.cx_undo),()->{load(old.original==null?old:old.original);changed=old.original!=null;render();});
+            dialog=new AlertDialog.Builder(Dashboard.this).setView(scroll).setPositiveButton(R.string.s_save,null).setNegativeButton(R.string.s_cancel,null).setCancelable(false).show();
+            dialog.getWindow().setLayout(MATCH_PARENT,MATCH_PARENT);
+            dialog.getButton(-2).setOnClickListener(v->{if(!changed)dialog.dismiss();else new AlertDialog.Builder(Dashboard.this).setMessage(R.string.cx_discard).setPositiveButton(android.R.string.ok,(d,i)->dialog.dismiss()).setNegativeButton(android.R.string.cancel,null).show();});
+            dialog.getButton(-1).setOnClickListener(v->{
+                try{derive();Session s=read();Session saved=journal.commit(old,Collections.singletonList(s));dialog.dismiss();detail(saved);}
+                catch(IllegalArgumentException e){message(validation(e));}
+                catch(IOException e){message(getString(R.string.s_journal_write_failed));}
+                catch(RuntimeException e){message(getString(R.string.cx_invalid));}
+            });
+            render();
+        }
+    }
+    private List<Session> exporting;
+    private Journal importer;
+    String pendingUpdate;
+    private void csvHelp(){
+        info(getString(R.string.cx_import),getString(R.string.cx_help)+"\n\n"+Exchange.HELP+"\n\n"+
+            "meter_start / meter_end · "+getString(R.string.s_external_meter_reading_kwh)+"\nstation_kwh · "+getString(R.string.cx_station)+"\nbattery_start / battery_end · "+getString(R.string.s_energy_in_battery_kwh)+"\nrate · "+getString(R.string.s_rate)+"\npaid · "+getString(R.string.s_paid));
+    }
+    private void csv(List<Session> data){
+        exporting=data;importer=journal;
+        Intent i=data==null?new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*"):
+            new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("text/csv").putExtra(Intent.EXTRA_TITLE,"ChargeXplorer-"+LocalDate.now()+".csv");
+        try{startActivityForResult(i.addCategory(Intent.CATEGORY_OPENABLE),data==null?18:EXPORT);}
+        catch(ActivityNotFoundException e){message(getString(R.string.s_no_document_picker_available));}
+    }
+    @Override protected void onActivityResult(int code,int result,Intent data){
+        super.onActivityResult(code,result,data);
+        if(code==19){String tag=pendingUpdate;pendingUpdate=null;if(tag!=null&&getPackageManager().canRequestPackageInstalls())Updates.install(this,tag);return;}
+        if(code==REPORT){saveReport(result,data);return;}
+        if(result!=RESULT_OK||data==null||data.getData()==null)return;
+        final Journal book=importer;
+        List<Session> sessions=exporting;
+        if(book==null||book!=journal){message(getString(R.string.s_export_unavailable_reopen_the_session_and));return;}
+        Uri uri=data.getData();
+        if(!"content".equals(uri.getScheme()))return;
+        new Thread(()->{
+            try{
+                if(code==EXPORT){
+                    try(Writer out=new BufferedWriter(new OutputStreamWriter(getContentResolver().openOutputStream(uri,"wt"),StandardCharsets.UTF_8))){
+                        Exchange.export(sessions,out);
+                    }
+                    runOnUiThread(()->message(getString(R.string.s_csv_saved)));
+                }else if(code==18){
+                    Exchange x=new Exchange();
+                    ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+                    try(InputStream input=getContentResolver().openInputStream(uri)){
+                        byte[] buf=new byte[8192];int n;
+                        while((n=input.read(buf))!=-1){if(bytes.size()+n>8388608)throw new IOException("CSV > 8 MiB");bytes.write(buf,0,n);}
+                    }
+                    x.load(new StringReader(bytes.toString("UTF-8")),book.history());
+                    runOnUiThread(()->{
+                        if(isFinishing()||isDestroyed()||book!=journal)return;
+                        String desc=name(vehicle)+"\n"+getString(R.string.cx_import)+" · "+x.rows.size()+"\n"+getString(R.string.cx_skip)+" · "+x.duplicates;
+                        if(x.rows.isEmpty()){info("CSV",desc);return;}
+                        Session first=x.rows.get(0);
+                        new AlertDialog.Builder(this).setTitle(R.string.cx_import).setMessage(desc+"\n"+time(first.first().time)+" → "+time(first.last().time))
+                            .setNegativeButton(R.string.s_cancel,null).setPositiveButton(R.string.cx_import,(d,i)->new Thread(()->{
+                                try{book.commit(null,x.rows);runOnUiThread(()->{if(book==journal){resetFilters();open(2);}});}
+                                catch(Exception e){runOnUiThread(()->message(getString(R.string.s_journal_write_failed)));}
+                            }).start()).show();
+                    });
+                }
+            }catch(Exception e){runOnUiThread(()->message(code==18?"CSV · "+e.getMessage():getString(R.string.s_unable_to_save_csv)));}
+        },"CX-CSV").start();
+    }
     // The notice only reopens a manual journal. It never starts a polling service.
     private void notifyActive() {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
@@ -1246,26 +1803,29 @@ public final class Dashboard extends Activity {
         currencySettings(p);
         tariffSettings(p);
         button(p,getString(R.string.s_vehicle_profiles)+" · "+name(vehicle),this::chooseVehicle);
-        button(p,getString(R.string.s_configure_adb)+modelLabel(),this::settings);
-        LinearLayout report=card(settings,getString(R.string.s_diagnostics));
+        LinearLayout stack=column();
+        settings.addView(stack,MATCH_PARENT,WRAP_CONTENT);
+        LinearLayout adb=card(stack,getString(R.string.s_adb_connection));
+        button(adb,getString(R.string.s_configure_adb)+modelLabel(),this::settings);
+        LinearLayout report=card(stack,getString(R.string.s_diagnostics));
         if(wide()) {
             p.setLayoutParams(new LinearLayout.LayoutParams(0,WRAP_CONTENT,1));
             LinearLayout.LayoutParams right=new LinearLayout.LayoutParams(0,WRAP_CONTENT,1);
             right.leftMargin=dp(8);
-            report.setLayoutParams(right);
+            stack.setLayoutParams(right);
         }
         reportButton=button(report,getString(R.string.s_export_diagnostics_for_all_tabs),this::exportReport);
         modeButton=compareButton=null;
         if(model()!=0){
-            modeButton=button(report,getString(R.string.s_connection)+(modern()?getString(R.string.s_alternative):getString(R.string.s_standard)),()->{
+            modeButton=button(adb,getString(R.string.s_connection)+(modern()?getString(R.string.s_alternative):getString(R.string.s_standard)),()->{
                 new AlertDialog.Builder(this).setTitle(getString(R.string.s_adb_connection))
                     .setSingleChoiceItems(new String[]{getString(R.string.s_standard_5037_or_5555),
                         getString(R.string.s_alternative_5555_256_kib)},modern()?1:0,(d,i)->{
                             d.dismiss();draft.edit().putBoolean("adbModern",i==1).apply();reconnect();open(4);
                         }).show();
             });
-            compareButton=button(report,getString(R.string.s_test_both_adb_modes_and_create),this::compare);
-            text(report,getString(R.string.s_only_while_parked_uses_existing_access),MUTED,14);
+            compareButton=button(adb,getString(R.string.s_test_both_adb_modes_and_create),this::compare);
+            text(adb,getString(R.string.s_only_while_parked_uses_existing_access),MUTED,14);
         }
         button(report,getString(R.string.s_last_report_this_session),this::reportReady);
         controls(!saving);
@@ -1280,7 +1840,13 @@ public final class Dashboard extends Activity {
                 capacity.setError(null);
             }catch(IllegalArgumentException ex){capacity.setError(getString(R.string.s_check_capacity));}
         });
-        p = card(body, "");
+    }
+    private void systemInfo(){
+        LinearLayout p=card(body,getString(R.string.cx_system));
+        button(p,"↻  "+getString(R.string.cx_update),()->Updates.check(this));
+        button(p,"CSV  ⓘ",this::csvHelp);
+        text(p,deviceInfo(),MUTED,14);
+        p=card(body,"");
         p.addView(image(R.drawable.cx_logo, "ChargeXplorer"), MATCH_PARENT, dp(58));
         p.addView(image(R.drawable.studio_credit, "by VantoPlus"), MATCH_PARENT, dp(24));
         text(p, getString(R.string.s_plan_your_charge_track_your_energy), LIME, 18).setGravity(Gravity.CENTER);
@@ -1307,9 +1873,12 @@ public final class Dashboard extends Activity {
     private static final String[] MODELS={"Manual","Song Plus EV 2023 · DiLink 4","Leopard 3 EV 2025 · DiLink 5"};
     private int model(){return draft.getInt("model",0);}
     private void settings(){
+        boolean setup=profiles.getBoolean("setupPending",false);
         new AlertDialog.Builder(this).setTitle(getString(R.string.s_adb_profile)+name(vehicle))
+            .setOnCancelListener(d->{if(setup) finish();})
             .setSingleChoiceItems(new String[]{getString(R.string.s_manual),MODELS[1],MODELS[2]},model(),(d,i)->{
                 d.dismiss();
+                if(setup) profiles.edit().remove("setupPending").apply();
                 if(i==model()){if(i!=0 && !saving) reconnect(); return;}
                 try {
                     if(i!=0 && model()!=0 && book(vehicle).active()!=null){
@@ -1327,7 +1896,9 @@ public final class Dashboard extends Activity {
             "\n"+getString(R.string.s_battery_energy)+pair(a.remaining,b.remaining),BLUE,16);
     }
     private String pair(double a,double b){
-        return number(a)+" → "+number(b)+(b>=a?"   (+"+number(b-a)+")":b<a?getString(R.string.s_reset):"");
+        String unit=getString(R.string.s_kwh);
+        return number(a)+(Double.isFinite(a)?unit:"")+" → "+number(b)+(Double.isFinite(b)?unit:"")+
+                (b>=a?" (+"+number(b-a)+unit+")":b<a?getString(R.string.s_reset):"");
     }
     private final Map<String,EditText> live=new HashMap<>();
     private final Set<String> edited=new HashSet<>();
@@ -1390,10 +1961,11 @@ public final class Dashboard extends Activity {
                 applying=true;
                 try{
                     values.forEach((key,v)->{
-                        if(!readings.containsKey(key) || edited.contains(key) || snapshot.containsKey(key)) return;
+                        if(edited.contains(key) || snapshot.containsKey(key)) return;
                         snapshot.put(key,v);
-                        readings.get(key).setText(v);
+                        if(readings.containsKey(key)){readings.get(key).setText(v);tint(readings.get(key),true,false);}
                     });
+                    later();
                     if(!snapshot.isEmpty()) captureNote.setText(getString(R.string.s_adb_readings_received_check_values));
                 }finally{applying=false;}
             }
@@ -1430,7 +2002,7 @@ public final class Dashboard extends Activity {
                     runOnUiThread(()->{if(ticket==generation) diag.poll(LocalAdb.mode(alt)+" "+link.route(),values,raw);});
                     if(SystemClock.elapsedRealtime()-start>10000) throw new IOException("poll timeout");
                     show(ticket,start,values,values.isEmpty()?getString(R.string.s_adb_connected)+stage(link):
-                        "ADB "+link.route()+" · "+android.text.format.DateFormat.format("HH:mm:ss",System.currentTimeMillis())+
+                        "ADB "+link.route()+" · "+android.text.format.DateFormat.format("HH:mm",System.currentTimeMillis())+
                         " · SOC "+values.getOrDefault("soc","—")+"% · SOH "+values.getOrDefault("soh","—")+
                         "% · "+values.getOrDefault("pack","—")+getString(R.string.s_v));
                     if(request!=0) runOnUiThread(()->{if(ticket==generation) finishReport(request,link.route()+" values="+values.size());});

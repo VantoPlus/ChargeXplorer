@@ -272,4 +272,50 @@
     <string name="s_average_losses" formatted="false">"평균 손실"</string>
     <string name="s_rates" formatted="false">"요금제"</string>
     <string name="s_rate_override" formatted="false">"가격 변경은 이번 충전에만 적용됩니다."</string>
+    <string name="s_current_rate" formatted="false">"현재 요금"</string>
+    <string name="s_adjusted_capacity" formatted="false">"계산된 용량"</string>
+    <string name="s_readings" formatted="false">"측정값"</string>
+    <string name="s_gain" formatted="false">"충전량"</string>
+    <string name="s_loss_title" formatted="false">"손실"</string>
+    <string name="s_custom_rate" formatted="false">"직접 입력"</string>
+    <string name="cx_pick" formatted="false">"충전 유형 선택"</string>
+    <string name="cx_home" formatted="false">"가정용"</string>
+    <string name="cx_public" formatted="false">"공용"</string>
+    <string name="cx_portable" formatted="false">"휴대용"</string>
+    <string name="cx_slow" formatted="false">"완속"</string>
+    <string name="cx_fast" formatted="false">"급속"</string>
+    <string name="cx_switch" formatted="false">"유형 변경"</string>
+    <string name="cx_phases" formatted="false">"상 수"</string>
+    <string name="cx_power" formatted="false">"전력 W"</string>
+    <string name="cx_actual" formatted="false">"시작 후 측정값"</string>
+    <string name="cx_invalid" formatted="false">"입력 오류"</string>
+    <string name="cx_station" formatted="false">"충전기 출력"</string>
+    <string name="cx_optional" formatted="false">"선택 사항. 이번 충전에서 차량에 공급한 에너지."</string>
+    <string name="cx_receipt" formatted="false">"충전 영수증"</string>
+    <string name="cx_from" formatted="false">"충전기부터"</string>
+    <string name="cx_to" formatted="false">"충전기 출력까지"</string>
+    <string name="cx_grid" formatted="false">"전력망부터"</string>
+    <string name="cx_car" formatted="false">"차량 데이터"</string>
+    <string name="cx_summary" formatted="false">"충전 요약"</string>
+    <string name="cx_balance" formatted="false">"에너지 수지"</string>
+    <string name="cx_edit" formatted="false">"편집"</string>
+    <string name="cx_network" formatted="false">"전력망 및 배터리"</string>
+    <string name="cx_pay" formatted="false">"결제"</string>
+    <string name="cx_points" formatted="false">"측정"</string>
+    <string name="cx_undo" formatted="false">"원본 복원"</string>
+    <string name="cx_discard" formatted="false">"변경 취소?"</string>
+    <string name="cx_compare" formatted="false">"이전 → 이후"</string>
+    <string name="cx_full" formatted="false">"전체"</string>
+    <string name="cx_partial" formatted="false">"누락"</string>
+    <string name="cx_period" formatted="false">"기간"</string>
+    <string name="cx_type" formatted="false">"유형"</string>
+    <string name="cx_chart" formatted="false">"충전 그래프"</string>
+    <string name="cx_import" formatted="false">"CSV 가져오기"</string>
+    <string name="cx_skip" formatted="false">"중복 제외"</string>
+    <string name="cx_help" formatted="false">"한 줄에 충전 한 건. 첫 다섯 열 필수. 모르면 빈칸. 시간대 없으면 현지 시각."</string>
+    <string name="cx_system" formatted="false">"시스템 정보"</string>
+    <string name="cx_update" formatted="false">"업데이트 확인"</string>
+    <string name="cx_install" formatted="false">"다운로드 및 설치"</string>
+    <string name="cx_latest" formatted="false">"최신 버전"</string>
+    <string name="cx_failed" formatted="false">"업데이트 불가. 연결 및 서명 확인."</string>
 </resources>

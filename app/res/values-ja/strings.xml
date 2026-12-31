@@ -272,4 +272,50 @@
     <string name="s_average_losses" formatted="false">"平均損失"</string>
     <string name="s_rates" formatted="false">"料金プラン"</string>
     <string name="s_rate_override" formatted="false">"変更した単価は今回の充電にのみ適用されます。"</string>
+    <string name="s_current_rate" formatted="false">"現在の料金"</string>
+    <string name="s_adjusted_capacity" formatted="false">"計算容量"</string>
+    <string name="s_readings" formatted="false">"計測値"</string>
+    <string name="s_gain" formatted="false">"充電量"</string>
+    <string name="s_loss_title" formatted="false">"損失"</string>
+    <string name="s_custom_rate" formatted="false">"手動入力"</string>
+    <string name="cx_pick" formatted="false">"充電方式を選択"</string>
+    <string name="cx_home" formatted="false">"自宅"</string>
+    <string name="cx_public" formatted="false">"公共"</string>
+    <string name="cx_portable" formatted="false">"携帯型"</string>
+    <string name="cx_slow" formatted="false">"普通"</string>
+    <string name="cx_fast" formatted="false">"急速"</string>
+    <string name="cx_switch" formatted="false">"方式変更"</string>
+    <string name="cx_phases" formatted="false">"相数"</string>
+    <string name="cx_power" formatted="false">"電力 W"</string>
+    <string name="cx_actual" formatted="false">"開始後の測定値"</string>
+    <string name="cx_invalid" formatted="false">"入力エラー"</string>
+    <string name="cx_station" formatted="false">"充電器出力"</string>
+    <string name="cx_optional" formatted="false">"任意。今回の充電で車に供給された電力量。"</string>
+    <string name="cx_receipt" formatted="false">"充電明細"</string>
+    <string name="cx_from" formatted="false">"充電器から"</string>
+    <string name="cx_to" formatted="false">"充電器出力まで"</string>
+    <string name="cx_grid" formatted="false">"系統から"</string>
+    <string name="cx_car" formatted="false">"車両データ"</string>
+    <string name="cx_summary" formatted="false">"充電結果"</string>
+    <string name="cx_balance" formatted="false">"エネルギー収支"</string>
+    <string name="cx_edit" formatted="false">"編集"</string>
+    <string name="cx_network" formatted="false">"電源と電池"</string>
+    <string name="cx_pay" formatted="false">"支払い"</string>
+    <string name="cx_points" formatted="false">"測定"</string>
+    <string name="cx_undo" formatted="false">"元に戻す"</string>
+    <string name="cx_discard" formatted="false">"変更を破棄しますか？"</string>
+    <string name="cx_compare" formatted="false">"変更前 → 変更後"</string>
+    <string name="cx_full" formatted="false">"完全"</string>
+    <string name="cx_partial" formatted="false">"不足"</string>
+    <string name="cx_period" formatted="false">"期間"</string>
+    <string name="cx_type" formatted="false">"方式"</string>
+    <string name="cx_chart" formatted="false">"充電グラフ"</string>
+    <string name="cx_import" formatted="false">"CSV 読込"</string>
+    <string name="cx_skip" formatted="false">"重複除外"</string>
+    <string name="cx_help" formatted="false">"1行1回。先頭5列は必須。不明は空欄。時間帯省略時は現地時刻。"</string>
+    <string name="cx_system" formatted="false">"システム情報"</string>
+    <string name="cx_update" formatted="false">"更新を確認"</string>
+    <string name="cx_install" formatted="false">"ダウンロードしてインストール"</string>
+    <string name="cx_latest" formatted="false">"最新版です"</string>
+    <string name="cx_failed" formatted="false">"更新できません。接続と署名を確認してください。"</string>
 </resources>

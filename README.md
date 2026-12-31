@@ -6,12 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="docs/images/download-en.svg" width="365" alt="Download ChargeXplorer 0.8.1"></a><br>
+  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="docs/images/download-en.svg" width="365" alt="Download ChargeXplorer 0.9.0"></a><br>
   <strong>Public Preview · Android 8.0 or later · APK</strong><br>
   9 languages · Works offline · <a href="LICENSE">MIT license</a>
 </p>
 
 🌐 **English** · [Deutsch](docs/languages/README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português](docs/languages/README.pt.md) · [Русский](docs/languages/README.ru.md) · [简体中文](docs/languages/README.zh.md) · [한국어](docs/languages/README.ko.md) · [日本語](docs/languages/README.ja.md)
+
+[CSV · Import / Export](docs/CSV.md)
 
 # ChargeXplorer · Plan your charge around departure
 
@@ -69,7 +71,7 @@ In **Insights**, compare losses by starting SOC, outdoor temperature or session 
 
 ## Data and permissions
 
-Profiles and history stay on your device. Optional notifications take you back to an open session. Network access is used for optional readings via local ADB.
+Profiles and history stay on your device. Optional notifications take you back to an open session. Network access is used for optional readings via local ADB and for user-initiated GitHub update checks and downloads under System information. Confirm installation in Android.
 
 **ADB support is experimental.** Use it only while parked and with the owner's permission. Compatibility with specific vehicles and firmware is unconfirmed.
 

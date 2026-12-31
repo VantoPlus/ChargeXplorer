@@ -6,12 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="../images/download-es.svg" width="365" alt="Descargar ChargeXplorer 0.8.1"></a><br>
+  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="../images/download-es.svg" width="365" alt="Descargar ChargeXplorer 0.9.0"></a><br>
   <strong>Public Preview · Android 8.0 o posterior · APK</strong><br>
   9 idiomas · Funciona sin conexión · <a href="../../LICENSE">Licencia MIT</a>
 </p>
 
 🌐 [English](../../README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português](README.pt.md) · [Русский](README.ru.md) · [简体中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+[CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · Planifica la carga según tu hora de salida
 

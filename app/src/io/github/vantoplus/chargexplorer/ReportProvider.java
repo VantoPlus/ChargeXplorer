@@ -22,13 +22,14 @@ public final class ReportProvider extends ContentProvider {
     }
     private File file(Uri uri) {
         String name=uri.getLastPathSegment();
+        if("ChargeXplorer-update.apk".equals(name) && report(name).equals(uri))return new File(getContext().getCacheDir(),name);
         if(valid(name) && report(name).equals(uri))
             return new File(new File(getContext().getCacheDir(),"reports"),name);
         throw new IllegalArgumentException("invalid report URI");
     }
 
     @Override public boolean onCreate() { return true; }
-    @Override public String getType(Uri uri) { file(uri); return "text/plain"; }
+    @Override public String getType(Uri uri) { return file(uri).getName().endsWith(".apk")?"application/vnd.android.package-archive":"text/plain"; }
     @Override public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         if (!"r".equals(mode)) throw new FileNotFoundException("read only");
         return ParcelFileDescriptor.open(file(uri), ParcelFileDescriptor.MODE_READ_ONLY);

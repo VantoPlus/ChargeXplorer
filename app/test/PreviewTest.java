@@ -28,6 +28,7 @@ public class PreviewTest {
         reject(()->RecordTime.parse("31.11.2026","01:23",zone));
         reject(()->RecordTime.parse("29.03.2026","02:15",zone));
         reject(()->RecordTime.parse("25.10.2026","02:15",zone));
+        assert "08:05".equals(LocalTime.of(8,5,42).format(RecordTime.TIME));
         long start=RecordTime.parse("27.11.2026","22:30:00",zone);
         long end=RecordTime.parse("28.11.2026","07:45",zone);
         assert end-start==555*60000L;

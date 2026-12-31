@@ -164,12 +164,10 @@ final class Charts {
         }
     }
 
-    static View insights(Context c, List<Journal.Session> sessions) {
+    static View insights(Dashboard c, List<Journal.Session> sessions) {
         LinearLayout root = panel(c);
         note(root, c.getString(R.string.s_estimated_losses_by_session_ac_and));
-        Button choose = new Button(c);
-        choose.setAllCaps(false);
-        root.addView(choose);
+        Button choose = c.button(root, "", () -> {});
         LinearLayout results = new LinearLayout(c);
         results.setOrientation(LinearLayout.VERTICAL);
         root.addView(results);
@@ -181,26 +179,27 @@ final class Charts {
             results.removeAllViews();
             Factor factor = factors[selected[0]];
             choose.setText((c.getString(R.string.s_compare_by)) + titles[selected[0]]);
-            for (String mode : new String[]{"AC", "DC"}) {
+            for (int stage=0;stage<2;stage++) for (String mode : new String[]{"AC", "DC"}) {
                 if ("DC".equals(mode) && (factor == Factor.AMPS || factor == Factor.POWER)) continue;
                 int total = 0, count = 0;
-                double sum = 0;
+                double sum = 0, input = 0;
                 double[] xs = new double[sessions.size()];
                 double[] ys = new double[sessions.size()];
                 for (Journal.Session s : sessions) {
                     if (!mode.equals(s.setup.mode)) continue;
                     total++;
                     if (!s.complete()) continue;
-                    double loss = s.lossPercent();
+                    double loss = s.pct(stage,false);
                     double value = factor.value(s);
                     if (!Double.isFinite(loss) || loss < 0 || loss > 100 || !Double.isFinite(value)) continue;
                     xs[count] = value;
                     ys[count] = loss;
-                    sum += loss;
+                    sum += s.loss(stage,false);input += s.input(stage);
                     count++;
                 }
-                note(results, mode + "  ·  " + count + (c.getString(R.string.s_of)) + total + (c.getString(R.string.s_sessions)) +
-                        (count > 0 ? (c.getString(R.string.s_mean_loss)) + format(sum / count) + "%" : "")).setTextColor(TEXT);
+                if(count==0)continue;
+                note(results, c.getString(stage==0?R.string.cx_grid:R.string.cx_from)+" · "+c.getString(R.string.cx_car)+" · "+ mode + "  ·  " + count + (c.getString(R.string.s_of)) + total + (c.getString(R.string.s_sessions)) +
+                        (count > 0 ? (c.getString(R.string.s_mean_loss)) + format(100*sum / input) + "%" : "")).setTextColor(TEXT);
                 if (count == 0) continue;
                 Plot scatter = new Plot(c, java.util.Arrays.copyOf(xs, count), null, (c.getString(R.string.s_factor_value)));
                 scatter.add(java.util.Arrays.copyOf(ys, count), "AC".equals(mode) ? LIME : COLORS[0]);

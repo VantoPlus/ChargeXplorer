@@ -58,9 +58,12 @@ final class PlanForm {
         }
         LinearLayout t = ui.card(page, ui.getString(R.string.s_charging_time));
         input(t, "hours", ui.getString(R.string.s_hours_until_departure), "", ui.getString(R.string.s_h).trim(), R.string.s_hh_hh_or_hh_mm);
-        ui.text(t, ui.getString(R.string.s_departure), MUTED, 14);
         LinearLayout departure = ui.row(t);
         departure.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        TextView departureLabel = ui.text(departure, ui.getString(R.string.s_departure), MUTED, 14);
+        departureLabel.setLayoutParams(new LinearLayout.LayoutParams(0, fieldHeight(), 1f));
+        departureLabel.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        departureLabel.setPadding(0, 0, ui.dp(6), 0);
         date = new Button(ui);
         time = new Button(ui);
         for (Button button : new Button[]{date, time}) {
@@ -98,7 +101,7 @@ final class PlanForm {
 
         LinearLayout g = ui.card(supply, ui.getString(R.string.s_grid));
         input(g, "volts", ui.getString(R.string.s_voltage_during_charging_v), "230", ui.getString(R.string.s_v).trim(), 0);
-        input(g, "phases", ui.getString(R.string.s_ac_phases), "1", "", 0);
+        input(g, "phases", ui.getString(R.string.cx_phases), "1", "", 0);
         input(g, "pf", ui.getString(R.string.s_power_factor_pf), "1", "", 0);
         input(g, "limit", ui.getString(R.string.s_continuous_line_limit_a_per_phase), "16", ui.getString(R.string.s_a).trim(), R.string.s_check_continuous_wiring_and_outlet_ratings);
 
@@ -186,7 +189,8 @@ final class PlanForm {
         label.setPadding(0, ui.dp(2), 0, ui.dp(2));
         label.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         boolean compact = unit != null;
-        label.setLayoutParams(new LinearLayout.LayoutParams(0, WRAP_CONTENT, compact ? 77 : 57));
+        if (!compact) label.setSingleLine(false);
+        label.setLayoutParams(new LinearLayout.LayoutParams(0, WRAP_CONTENT, compact ? 77 : 14));
         field.setId(View.generateViewId());
         field.setSaveEnabled(false);
         label.setLabelFor(field.getId());
@@ -195,7 +199,7 @@ final class PlanForm {
         int number = numberWidth();
         LinearLayout.LayoutParams params = compact
                 ? new LinearLayout.LayoutParams(number, fieldHeight())
-                : new LinearLayout.LayoutParams(0, WRAP_CONTENT, 43);
+                : new LinearLayout.LayoutParams(0, WRAP_CONTENT, 86);
         params.leftMargin = ui.dp(6);
         row.addView(field, params);
         if (!(field instanceof CheckBox)) field.setPadding(ui.dp(3), ui.dp(3), ui.dp(3), ui.dp(3));

@@ -272,4 +272,50 @@
     <string name="s_average_losses" formatted="false">"Average losses"</string>
     <string name="s_rates" formatted="false">"Tariffs"</string>
     <string name="s_rate_override" formatted="false">"Price changes apply only to this session."</string>
+    <string name="s_current_rate" formatted="false">"Current tariff"</string>
+    <string name="s_adjusted_capacity" formatted="false">"Calculated capacity"</string>
+    <string name="s_readings" formatted="false">"Readings"</string>
+    <string name="s_gain" formatted="false">"Battery gain"</string>
+    <string name="s_loss_title" formatted="false">"Losses"</string>
+    <string name="s_custom_rate" formatted="false">"Manual entry"</string>
+    <string name="cx_pick" formatted="false">"Choose charging type"</string>
+    <string name="cx_home" formatted="false">"Home"</string>
+    <string name="cx_public" formatted="false">"Public"</string>
+    <string name="cx_portable" formatted="false">"Portable"</string>
+    <string name="cx_slow" formatted="false">"Slow"</string>
+    <string name="cx_fast" formatted="false">"Fast"</string>
+    <string name="cx_switch" formatted="false">"Change type"</string>
+    <string name="cx_phases" formatted="false">"Phases"</string>
+    <string name="cx_power" formatted="false">"Power, W"</string>
+    <string name="cx_actual" formatted="false">"Readings after start"</string>
+    <string name="cx_invalid" formatted="false">"Invalid input"</string>
+    <string name="cx_station" formatted="false">"Station output"</string>
+    <string name="cx_optional" formatted="false">"Optional. Energy delivered to the car during this charge."</string>
+    <string name="cx_receipt" formatted="false">"Station receipt"</string>
+    <string name="cx_from" formatted="false">"From station"</string>
+    <string name="cx_to" formatted="false">"To station output"</string>
+    <string name="cx_grid" formatted="false">"From grid"</string>
+    <string name="cx_car" formatted="false">"Vehicle data"</string>
+    <string name="cx_summary" formatted="false">"Charge summary"</string>
+    <string name="cx_balance" formatted="false">"Energy balance"</string>
+    <string name="cx_edit" formatted="false">"Edit"</string>
+    <string name="cx_network" formatted="false">"Supply and battery"</string>
+    <string name="cx_pay" formatted="false">"Payment"</string>
+    <string name="cx_points" formatted="false">"Samples"</string>
+    <string name="cx_undo" formatted="false">"Restore original"</string>
+    <string name="cx_discard" formatted="false">"Discard changes?"</string>
+    <string name="cx_compare" formatted="false">"Before → After"</string>
+    <string name="cx_full" formatted="false">"Full data"</string>
+    <string name="cx_partial" formatted="false">"Missing data"</string>
+    <string name="cx_period" formatted="false">"Period"</string>
+    <string name="cx_type" formatted="false">"Charging type"</string>
+    <string name="cx_chart" formatted="false">"Charge chart"</string>
+    <string name="cx_import" formatted="false">"Import CSV"</string>
+    <string name="cx_skip" formatted="false">"Skipped duplicates"</string>
+    <string name="cx_help" formatted="false">"One charge per row. First five columns required. Blank means unknown. Times without zone are local. See example below."</string>
+    <string name="cx_system" formatted="false">"System information"</string>
+    <string name="cx_update" formatted="false">"Check for updates"</string>
+    <string name="cx_install" formatted="false">"Download and install"</string>
+    <string name="cx_latest" formatted="false">"No newer version"</string>
+    <string name="cx_failed" formatted="false">"Update unavailable. Check connection and APK signature."</string>
 </resources>

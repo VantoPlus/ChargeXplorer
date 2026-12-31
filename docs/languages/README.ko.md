@@ -6,12 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="../images/download-ko.svg" width="365" alt="ChargeXplorer 다운로드 0.8.1"></a><br>
+  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="../images/download-ko.svg" width="365" alt="ChargeXplorer 다운로드 0.9.0"></a><br>
   <strong>Public Preview · Android 8.0 이상 · APK</strong><br>
   9개 언어 지원 · 오프라인 사용 가능 · <a href="../../LICENSE">MIT 라이선스</a>
 </p>
 
 🌐 [English](../../README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [简体中文](README.zh.md) · **한국어** · [日本語](README.ja.md)
+
+[CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · 출발 시간에 맞춰 충전 계획하기
 

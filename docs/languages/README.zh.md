@@ -6,12 +6,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="../images/download-zh.svg" width="365" alt="下载 ChargeXplorer 0.8.1"></a><br>
+  <a href="https://github.com/VantoPlus/ChargeXplorer/releases"><img src="../images/download-zh.svg" width="365" alt="下载 ChargeXplorer 0.9.0"></a><br>
   <strong>Public Preview · Android 8.0 及以上版本 · APK</strong><br>
   支持 9 种语言 · 可离线使用 · <a href="../../LICENSE">MIT 许可证</a>
 </p>
 
 🌐 [English](../../README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · [Русский](README.ru.md) · **简体中文** · [한국어](README.ko.md) · [日本語](README.ja.md)
+
+[CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · 按出发时间规划充电
 

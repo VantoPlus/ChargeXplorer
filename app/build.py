@@ -47,7 +47,7 @@ def verify(apk, package_id, label):
     require(f"name='{package_id}' versionCode='{VERSION_CODE}' versionName='{VERSION}'" in info, "Package mismatch")
     require("sdkVersion:'26'" in info and "targetSdkVersion:'34'" in info, "Unexpected SDK")
     require(re.findall("uses-permission: name='([^']+)'", info) ==
-            ["android.permission.POST_NOTIFICATIONS", "android.permission.INTERNET"], "Unexpected permissions")
+            ["android.permission.POST_NOTIFICATIONS", "android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES"], "Unexpected permissions")
     require(f"application-label:'{label}'" in info, "Wrong product name")
     required = {"AndroidManifest.xml", "classes.dex", "resources.arsc",
                 "res/raw/license.txt", "res/raw/branding.txt"}
@@ -116,7 +116,7 @@ def main():
                         f'VERSION="{VERSION}"; static final int CODE={VERSION_CODE}; }}', encoding="ascii")
         javac = ["javac", "-encoding", "UTF-8", "--release", "8"]
         execute(*javac, "-d", tests, info, source / "Language.java", source / "Tariff.java",
-                source / "RecordTime.java", source / "ReportName.java", source / "Planner.java", source / "Journal.java", source / "Telemetry.java", source / "LocalAdb.java", source / "Diagnostics.java",
+                source / "RecordTime.java", source / "ReportName.java", source / "Planner.java", source / "Journal.java", source / "Exchange.java", source / "Telemetry.java", source / "LocalAdb.java", source / "Diagnostics.java",
                 *sorted(Path("test").glob("*.java")))
         for test in sorted(Path("test").glob("*Test.java")):
             execute("java", "-ea", "-cp", tests, APP + "." + test.stem)

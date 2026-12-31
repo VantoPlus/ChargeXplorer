@@ -272,4 +272,50 @@
     <string name="s_average_losses" formatted="false">"Mittlere Verluste"</string>
     <string name="s_rates" formatted="false">"Tarife"</string>
     <string name="s_rate_override" formatted="false">"Preisänderungen gelten nur für diesen Ladevorgang."</string>
+    <string name="s_current_rate" formatted="false">"Aktueller Tarif"</string>
+    <string name="s_adjusted_capacity" formatted="false">"Berechnete Kapazität"</string>
+    <string name="s_readings" formatted="false">"Messwerte"</string>
+    <string name="s_gain" formatted="false">"Energiezuwachs"</string>
+    <string name="s_loss_title" formatted="false">"Verluste"</string>
+    <string name="s_custom_rate" formatted="false">"Manuelle Eingabe"</string>
+    <string name="cx_pick" formatted="false">"Ladeart wählen"</string>
+    <string name="cx_home" formatted="false">"Zuhause"</string>
+    <string name="cx_public" formatted="false">"Öffentlich"</string>
+    <string name="cx_portable" formatted="false">"Mobil"</string>
+    <string name="cx_slow" formatted="false">"Langsam"</string>
+    <string name="cx_fast" formatted="false">"Schnell"</string>
+    <string name="cx_switch" formatted="false">"Typ ändern"</string>
+    <string name="cx_phases" formatted="false">"Phasen"</string>
+    <string name="cx_power" formatted="false">"Leistung, W"</string>
+    <string name="cx_actual" formatted="false">"Werte nach Start"</string>
+    <string name="cx_invalid" formatted="false">"Ungültige Eingabe"</string>
+    <string name="cx_station" formatted="false">"Stationsabgabe"</string>
+    <string name="cx_optional" formatted="false">"Optional. Abgabe ans Auto pro Ladung."</string>
+    <string name="cx_receipt" formatted="false">"Stationsbeleg"</string>
+    <string name="cx_from" formatted="false">"Ab Station"</string>
+    <string name="cx_to" formatted="false">"Bis Stationsausgang"</string>
+    <string name="cx_grid" formatted="false">"Ab Netz"</string>
+    <string name="cx_car" formatted="false">"Fahrzeugdaten"</string>
+    <string name="cx_summary" formatted="false">"Ladebilanz"</string>
+    <string name="cx_balance" formatted="false">"Energiebilanz"</string>
+    <string name="cx_edit" formatted="false">"Bearbeiten"</string>
+    <string name="cx_network" formatted="false">"Netz und Akku"</string>
+    <string name="cx_pay" formatted="false">"Zahlung"</string>
+    <string name="cx_points" formatted="false">"Messwerte"</string>
+    <string name="cx_undo" formatted="false">"Original wiederherstellen"</string>
+    <string name="cx_discard" formatted="false">"Änderungen verwerfen?"</string>
+    <string name="cx_compare" formatted="false">"Vorher → Nachher"</string>
+    <string name="cx_full" formatted="false">"Vollständig"</string>
+    <string name="cx_partial" formatted="false">"Unvollständig"</string>
+    <string name="cx_period" formatted="false">"Zeitraum"</string>
+    <string name="cx_type" formatted="false">"Ladeart"</string>
+    <string name="cx_chart" formatted="false">"Ladekurve"</string>
+    <string name="cx_import" formatted="false">"CSV importieren"</string>
+    <string name="cx_skip" formatted="false">"Duplikate übersprungen"</string>
+    <string name="cx_help" formatted="false">"Eine Ladung je Zeile. Erste fünf Spalten erforderlich. Unbekanntes leer lassen. Ohne Zone gilt Ortszeit."</string>
+    <string name="cx_system" formatted="false">"Systeminfo"</string>
+    <string name="cx_update" formatted="false">"Updates suchen"</string>
+    <string name="cx_install" formatted="false">"Laden und installieren"</string>
+    <string name="cx_latest" formatted="false">"Keine neue Version"</string>
+    <string name="cx_failed" formatted="false">"Update nicht verfügbar. Verbindung und Signatur prüfen."</string>
 </resources>

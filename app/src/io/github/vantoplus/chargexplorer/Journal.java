@@ -14,6 +14,8 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.TreeMap;
+import java.util.Map;
 import java.util.zip.CRC32;
 
 /**
@@ -26,6 +28,7 @@ final class Journal {
 
     static final class Setup {
         final String mode;
+        final int site; // 0 legacy, 1 home, 2 public
         final double nominal, volts, amps, meterStart;
         final int phases;
 
@@ -33,16 +36,21 @@ final class Journal {
             this(mode,nominal,phases,volts,amps,Double.NaN);
         }
         Setup(String mode,double nominal,int phases,double volts,double amps,double meterStart) {
+            this(mode,nominal,phases,volts,amps,meterStart,0);
+        }
+        Setup(String mode,double nominal,int phases,double volts,double amps,double meterStart,int site) {
             check(Double.isNaN(meterStart) || (Double.isFinite(meterStart) && meterStart>=0),"Check meter start.");
             this.meterStart=meterStart;
-            check(("AC".equals(mode) && (phases == 1 || phases == 3))
+            check(site>=0 && site<=2 && (site!=2 || Double.isNaN(meterStart)), "Invalid site");
+            this.site=site;
+            check(("AC".equals(mode) && (phases == 1 || phases == 3 || site==2 && phases==0))
                     || ("DC".equals(mode) && phases == 0), "Check mode and phase count.");
             positiveOrMissing(nominal, "Nominal capacity must be positive.");
             positiveOrMissing(volts, "Voltage must be positive.");
             positiveOrMissing(amps, "Supply current must be positive.");
             this.mode = mode;
             this.nominal = nominal;
-            this.phases = phases;
+            this.phases = site==2 ? 0 : phases;
             this.volts = volts;
             this.amps = amps;
         }
@@ -109,7 +117,15 @@ final class Journal {
         private final boolean finished;
         private final File journal;
 
-        private Session(File journal, Setup setup, List<Sample> points, boolean finished, double meterKwh, Tariff tariff) {
+        final double station;
+        Session original;
+        Session(File journal, Setup setup, List<Sample> points, boolean finished, double meterKwh, Tariff tariff) {
+            this(journal,setup,points,finished,meterKwh,tariff,Double.NaN);
+        }
+        Session(File journal, Setup setup, List<Sample> points, boolean finished, double meterKwh, Tariff tariff, double station) {
+            positiveOrMissing(station,"station");
+            check(!(station>meterKwh),"station > grid");
+            this.station=station;
             this.tariff = tariff;
             this.journal = journal;
             this.setup = setup;
@@ -118,6 +134,16 @@ final class Journal {
             this.meterKwh = meterKwh;
         }
 
+        double billed(){ return setup.site==2 ? station : meterKwh; }
+        double cost(){return tariff.cost(billed());}
+        double input(int stage){return stage==1?station:meterKwh;}
+        double output(int stage,boolean soc){return stage==2?station:soc?socKwh():readingsKwh();}
+        double loss(int stage,boolean soc){
+            double a=input(stage),b=output(stage,soc);
+            return b>0 && b<=a?a-b:Double.NaN;
+        }
+        double pct(int stage,boolean soc){return loss(stage,soc)*100/input(stage);}
+        boolean full(){return complete() && (setup.site==2 || Double.isFinite(loss(2,false))) && Double.isFinite(loss(1,true)) && Double.isFinite(loss(1,false));}
         Sample first() { return points.get(0); }
         Sample last() { return points.get(points.size() - 1); }
         boolean complete() { return finished; }
@@ -129,17 +155,24 @@ final class Journal {
         boolean hasEnergyPair() {
             return finished && Double.isFinite(first().remaining) && Double.isFinite(last().remaining);
         }
-        double batteryKwh() {
-            if(hasEnergyPair()) return last().remaining>first().remaining ? last().remaining-first().remaining : Double.NaN;
-            if (!finished || last().soc <= first().soc) return Double.NaN;
-            double health = Double.isNaN(last().soh) ? first().soh : last().soh;
-            return setup.nominal * (health / 100) * ((last().soc - first().soc) / 100);
-        }
+        double health() { return Double.isNaN(last().soh) ? first().soh : last().soh; }
+        double capacityKwh() { return setup.nominal * (health() / 100); }
 
-        double lossKwh() {
-            double battery = batteryKwh();
-            return battery <= meterKwh ? meterKwh - battery : Double.NaN;
+        double readingsKwh() {
+            return hasEnergyPair() && last().remaining > first().remaining
+                    ? last().remaining - first().remaining : Double.NaN;
         }
+        double socKwh() {
+            if (!finished || last().soc <= first().soc) return Double.NaN;
+            return capacityKwh() * ((last().soc - first().soc) / 100);
+        }
+        double batteryKwh() { return hasEnergyPair() ? readingsKwh() : socKwh(); }
+
+        double lossKwh(double battery) {
+            return battery > 0 && battery <= meterKwh ? meterKwh - battery : Double.NaN;
+        }
+        double lossPercent(double battery) { return lossKwh(battery) / meterKwh * 100; }
+        double lossKwh() { return lossKwh(batteryKwh()); }
 
         boolean counterReset() {
             double previous=Double.NaN;
@@ -161,7 +194,7 @@ final class Journal {
             return delta<=meterKwh ? meterKwh-delta : Double.NaN;
         }
 
-        double lossPercent() { return lossKwh() / meterKwh * 100; }
+        double lossPercent() { return lossPercent(batteryKwh()); }
     }
 
     static double difference(double before,double after) {
@@ -198,7 +231,7 @@ final class Journal {
 
     private static final Object LOCK = new Object();
     private static final int START = 1, ADD = 2, FINISH = 3, METER = 4;
-    private static final int FORMAT = 6;
+    private static final int FORMAT = 7;
     private final File file;
     private final List<Session> completed = new ArrayList<>();
     private final List<Sample> pending = new ArrayList<>();
@@ -262,6 +295,15 @@ final class Journal {
         if (estimate) meterKwh = tariff.inferredKwh();
         return append(FINISH, null, point, meterKwh, tariff.withEstimate(estimate));
     }
+    Session finishSplit(Sample point,double grid,Tariff tariff,double station) throws IOException {
+        synchronized(LOCK){
+            refresh();
+            check(current!=null && (current.site!=2 || Double.isNaN(grid)), "grid");
+            positiveOrMissing(station,"station");
+            check(!(station>grid),"station > grid");
+            return append(FINISH,null,point,grid,tariff,station);
+        }
+    }
 
     /** Record a late or corrected meter difference without changing the observation timeline. */
     Session setMeter(Session target, double meterKwh) throws IOException {
@@ -291,7 +333,8 @@ final class Journal {
 
     private Session replaceMeter(int index, double meter) {
         Session previous = completed.get(index);
-        Session updated = new Session(file, previous.setup, previous.points, true, meter, previous.tariff.withEstimate(false));
+        Session updated = new Session(file, previous.setup, previous.points, true, meter, previous.tariff.withEstimate(false),previous.station);
+        updated.original=previous.original==null?previous:previous.original;
         completed.set(index, updated);
         return updated;
     }
@@ -327,18 +370,19 @@ final class Journal {
                 && Double.compare(a.odo, b.odo) == 0;
     }
 
-    private void apply(int event, Setup setup, Sample point, double meter, Tariff tariff) {
+    private void apply(int event, Setup setup, Sample point, double meter, Tariff tariff, double station) {
         if (event == START) { current = setup; currentTariff = tariff; }
         if (pending.isEmpty() || pending.get(pending.size() - 1).time != point.time) pending.add(point);
         if (event == FINISH) {
-            completed.add(new Session(file, current, pending, true, meter, tariff));
+            completed.add(new Session(file, current, pending, true, meter, tariff,station));
             current = null;
             currentTariff = Tariff.NONE;
             pending.clear();
         }
     }
 
-    private Session append(int event, Setup setup, Sample p, double meter, Tariff tariff) throws IOException {
+    private Session append(int event, Setup setup, Sample p, double meter, Tariff tariff, double... outputs) throws IOException {
+        double station=outputs.length==0?Double.NaN:outputs[0];
         synchronized (LOCK) {
             refresh();
             validate(event, setup, p, meter);
@@ -352,7 +396,7 @@ final class Journal {
                     p.outside, p.odo, p.total, p.session,p.remaining}) data.writeDouble(v);
             data.writeBoolean(p.adbCounter);
             if (event == START) {
-                data.writeByte(setup.phases);
+                data.writeByte(setup.mode.equals("AC") && setup.site==2 ? 1 : setup.phases); // legacy mode byte, public phase count unknown
                 data.writeDouble(setup.nominal);
                 data.writeDouble(setup.volts);
                 data.writeDouble(setup.amps);
@@ -360,8 +404,10 @@ final class Journal {
             }
             if (event == FINISH) data.writeDouble(meter);
             if (event == START || event == FINISH) tariff.write(data);
+            if(event==START)data.writeByte(setup.site);
+            if(event==FINISH)data.writeDouble(station);
             writeFrame(bytes.toByteArray());
-            apply(event, setup, p, meter, tariff);
+            apply(event, setup, p, meter, tariff,station);
             return event == FINISH ? completed.get(completed.size() - 1) : snapshot();
         }
     }
@@ -390,7 +436,7 @@ final class Journal {
             input.seek(committed);
             while (input.length() - committed >= 8) {
                 int length = input.readInt();
-                if (input.readInt() != ~length || length < 1 || length > 187) {
+                if (input.readInt() != ~length || length < 1 || length > 8388608) {
                     throw new IOException("Invalid session frame.");
                 }
                 if (input.length() - input.getFilePointer() < length + 4) return;
@@ -407,6 +453,7 @@ final class Journal {
         DataInputStream data = new DataInputStream(new ByteArrayInputStream(payload));
         int format = data.readUnsignedByte();
         int event = data.readUnsignedByte();
+        if(format==7 && event==5){batch(data);return;}
         if ((format < 1 || format > FORMAT) || event < START || event > METER) {
             throw new IOException("Unsupported session record.");
         }
@@ -441,12 +488,62 @@ final class Journal {
             }
             double meter = event == FINISH ? data.readDouble() : Double.NaN;
             Tariff tariff = format >= 5 && event != ADD ? Tariff.read(data) : Tariff.NONE;
+            if(format>=7 && event==START)setup=new Setup(setup.mode,setup.nominal,setup.phases,setup.volts,setup.amps,setup.meterStart,data.readUnsignedByte());
+            double station=format>=7 && event==FINISH?data.readDouble():Double.NaN;
             if (data.available() != 0) throw new IOException("Unexpected session fields.");
             validate(event, setup, sample, meter);
-            apply(event, setup, sample, meter, tariff);
+            apply(event, setup, sample, meter, tariff,station);
         } catch (IllegalArgumentException invalid) {
             throw new IOException("Invalid session data.", invalid);
         }
+    }
+
+
+    // A correction or a whole import is one checksummed commit. Never overwrite raw samples.
+    Session commit(Session prior,List<Session> rows) throws IOException {
+        synchronized(LOCK){
+            refresh();
+            check(prior==null || (rows.size()==1 && completed.contains(prior)),"Stale record");
+            check(!rows.isEmpty() && rows.size()<=10000,"1–10000");
+            ByteArrayOutputStream bytes=new ByteArrayOutputStream();
+            DataOutputStream d=new DataOutputStream(bytes);
+            d.writeByte(FORMAT);d.writeByte(5);d.writeLong(prior==null?-1:prior.first().time);
+            d.writeInt(rows.size());
+            for(Session s:rows){
+                check(s.complete() && s.last().time<=System.currentTimeMillis(),"time");
+                Exchange.write(d,s);
+                check(bytes.size()<=8388608,"8 MiB");
+            }
+            return batch(new DataInputStream(new ByteArrayInputStream(bytes.toByteArray(),2,bytes.size()-2)),bytes.toByteArray());
+        }
+    }
+    private Session batch(DataInputStream d,byte[]... save)throws IOException {
+        long replace=d.readLong();
+        int n=d.readInt();
+        if(n<1||n>10000||replace>=0 && n!=1)throw new IOException("batch");
+        TreeMap<Long,Long> spans=new TreeMap<>();
+        Session old=null;
+        for(Session s:completed){
+            if(s.first().time==replace)old=s;
+            else spans.put(s.first().time,s.last().time);
+        }
+        if(replace>=0 && old==null)throw new IOException("missing");
+        if(current!=null)spans.put(pending.get(0).time,Long.MAX_VALUE);
+        List<Session> add=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            Session s=Exchange.read(d,file);
+            long a=s.first().time,b=s.last().time;
+            Map.Entry<Long,Long> before=spans.lowerEntry(b);
+            check(before==null||before.getValue()<=a,"Overlapping charge");
+            spans.put(a,b);
+            if(old!=null)s.original=old.original==null?old:old.original;
+            add.add(s);
+        }
+        if(d.available()!=0)throw new IOException("trailing");
+        if(save.length!=0)writeFrame(save[0]);
+        if(old!=null)completed.remove(old);
+        completed.addAll(add);
+        return add.get(0);
     }
 
     private static int checksum(byte[] payload) {
@@ -477,7 +574,7 @@ final class Journal {
             }
             Tariff t = session.tariff;
             out.write("," + t.type.name() + "," + cell(t.rate) + "," + cell(t.paid)
-                    + "," + cell(t.cost(session.meterKwh)) + "," + t.estimatedMeter + "," + t.currency + "\n");
+                    + "," + cell(session.cost()) + "," + t.estimatedMeter + "," + t.currency + "\n");
         }
     }
 
