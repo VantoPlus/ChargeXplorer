@@ -13,6 +13,8 @@
 
 🌐 [English](../../README.md) · **Deutsch** · [Français](README.fr.md) · [Español](README.es.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [简体中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
+**0.9.0** · Exportieren Sie vor dem Update den gesamten Verlauf. Ältere Versionen lesen neue Einträge nicht. Unter ⓘ können Sie nach Updates suchen. Die Fahrzeuganbindung ist experimentell.
+
 [CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · Laden bis zur Abfahrt
@@ -40,19 +42,25 @@ Erfassen Sie unter **Laden** Beginn und Ende. Sie können das tatsächliche Datu
 - **Mit Zählerständen** geben Sie den Stand vor und nach dem Laden ein. Die Differenz ist die aus dem Netz bezogene Energie.
 - **Mit einem Beleg** geben Sie den Tarif und den reinen Energiepreis ohne Parkgebühren oder Zuschläge ein. Bei 0,35 BYN pro kWh entsprechen 11,90 BYN einer Energiemenge von 34 kWh.
 
-| Ladeverlauf | Details zum Ladevorgang |
-|:---:|:---:|
-| ![Ladeverlauf](../images/history-de.png) | ![Details zum Ladevorgang](../images/session-de.png) |
+## Wo bleiben die 4 kWh?
+
+*Darstellungen der Oberfläche von 0.9.0 mit Beispieldaten. Die übrigen Bildschirmfotos zeigen eine frühere Version.*
+
+Wählen Sie AC oder DC und den Ladeort. Erfassen Sie zu Hause beide Zählerstände und möglichst auch die abgegebene Energie der Ladestation. An öffentlichen Stationen zählen die kWh auf dem Beleg. Netzverluste bleiben dort unbekannt.
+
+![Ladeart wählen](../images/types-de.png)
+
+Der Hauszähler erfasst 40 kWh. Die Station liefert 38 kWh, der Akku nimmt laut Fahrzeug 36 kWh auf. Bis zum Ausgang der Station gehen 2 kWh verloren, danach weitere 2 kWh. Insgesamt sind das 4 kWh oder 10 % des Netzbezugs.
+
+![Ladebilanz](../images/losses-de.png)
+
+Warum weicht die zweite Spalte ab? Bei 60 kWh Nennkapazität und 98 % SOH ergibt der Anstieg von 20 auf 80 % SOC geschätzte 35,28 kWh. Vergleichen Sie den Wert mit der Fahrzeugmessung. Die Prozentwerte beziehen sich jeweils auf die zugeführte Energie der Stufe.
+
+**Verlauf · Bearbeiten**
+
+Korrigieren Sie im Verlauf einen Messwert und vergleichen Sie die Ergebnisse vor dem Speichern. Filtern Sie nach Ladeart oder Zeitraum und exportieren Sie die Auswahl als CSV. Die Importvorschau zeigt, wie viele Duplikate übersprungen werden.
 
 Unter **Verlauf** können Sie nach Wechselstrom (AC) und Gleichstrom (DC) filtern. Speichern Sie Tarife für jedes Fahrzeug oder ändern Sie den Preis für einen einzelnen Vorgang.
-
-## Wie viel Energie kam im Akku an?
-
-Öffnen Sie einen Eintrag, um Netzbezug und Energiezuwachs im Akku zu vergleichen. Fehlen direkte Messwerte, schätzt die App den Zuwachs anhand der Änderung des Ladezustands (SOC), der Nennkapazität und des Gesundheitszustands (SOH).
-
-Am 25. Dezember zeigte der Zähler einen Verbrauch von **39,26 kWh**. Im Akku kamen geschätzt **35,14 kWh** an. Die Differenz betrug rund **4,12 kWh** oder **10,5 %** des Netzbezugs. Bei 0,35 BYN pro kWh kostete das Laden **13,74 BYN**.
-
-Einzelne Ladevorgänge lassen sich als CSV für die Tabellenkalkulation exportieren.
 
 ## Ladeverluste vergleichen
 

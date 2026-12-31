@@ -13,6 +13,8 @@
 
 🌐 [English](../../README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · **Português** · [Русский](README.ru.md) · [简体中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
+**0.9.0** · Exporte todo o histórico antes de atualizar. Versões anteriores não leem os novos registros. Procure atualizações em ⓘ. A conexão com o veículo é experimental.
+
 [CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · Planeje a recarga para a hora de sair
@@ -40,19 +42,25 @@ Em **Carregamento**, registre o início e o fim da sessão. Já saiu do posto? I
 - **Com as leituras do medidor**, informe os valores antes e depois da recarga. A diferença é a energia consumida da rede.
 - **Se tiver apenas o recibo**, informe a tarifa e o valor da energia sem estacionamento ou outras taxas. A 0,35 BYN por kWh, 11,90 BYN equivalem a 34 kWh.
 
-| Histórico de recargas | Detalhes da sessão |
-|:---:|:---:|
-| ![Histórico de recargas](../images/history-pt.png) | ![Detalhes da sessão](../images/session-pt.png) |
+## Onde se perderam os 4 kWh?
+
+*Ilustrações da interface 0.9.0 com dados de exemplo. As demais capturas mostram uma versão anterior.*
+
+Escolha AC ou DC e o local da recarga. Em casa, registre as duas leituras do medidor e, se possível, a energia fornecida pelo carregador. Em uma estação pública, informe os kWh do recibo. As perdas do lado da rede são desconhecidas.
+
+![Tipo de carga](../images/types-pt.png)
+
+O medidor registra 40 kWh, o carregador fornece 38 kWh e o carro indica um ganho de 36 kWh na bateria. Perdem-se 2 kWh até a saída do carregador e mais 2 kWh até a bateria. São 4 kWh no total, ou 10% da energia da rede.
+
+![Resumo](../images/losses-pt.png)
+
+Por que a segunda coluna é diferente? Com capacidade de 60 kWh e SOH de 98%, passar de 20% para 80% de carga resulta em um ganho estimado de 35,28 kWh. Compare com a leitura do carro. Cada percentual considera a energia que entra na respectiva etapa.
+
+**Histórico · Editar**
+
+Corrija uma leitura no histórico e compare os resultados antes de salvar. Filtre por tipo de recarga ou período e exporte a seleção em CSV. A prévia da importação mostra quantas duplicatas serão ignoradas.
 
 Em **Histórico**, filtre por corrente alternada (AC) ou contínua (DC). Salve as tarifas por veículo ou altere o preço de uma única sessão.
-
-## Quanta energia chegou à bateria?
-
-Abra uma sessão para comparar o consumo da rede com o ganho de energia da bateria. Sem medições diretas, o aplicativo estima esse ganho pela variação do nível de carga (SOC), pela capacidade nominal e pelo estado de saúde da bateria (SOH).
-
-Em 25 de dezembro, o medidor registrou **39,26 kWh**. A bateria recebeu cerca de **35,14 kWh**. A diferença foi de aproximadamente **4,12 kWh**, ou **10,5%** da energia consumida. A 0,35 BYN por kWh, a recarga custou **13,74 BYN**.
-
-Exporte os dados de cada sessão em CSV para analisá-los em uma planilha.
 
 ## Compare as perdas
 

@@ -13,6 +13,8 @@
 
 🌐 [English](../../README.md) · [Deutsch](README.de.md) · **Français** · [Español](README.es.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [简体中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
+**0.9.0** · Exportez tout l’historique avant la mise à jour. Les anciennes versions ne lisent pas les nouvelles entrées. Recherchez les mises à jour sous ⓘ. La connexion au véhicule reste expérimentale.
+
 [CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · Une recharge adaptée à votre heure de départ
@@ -40,19 +42,25 @@ Dans **Recharge**, enregistrez le début et la fin de la session. Vous avez déj
 - **Avec les relevés du compteur**, entrez les index avant et après la recharge. La différence correspond à l’énergie prélevée sur le réseau.
 - **Avec un simple reçu**, indiquez le tarif et le montant de l’énergie, hors stationnement et autres frais. À 0,35 BYN par kWh, 11,90 BYN correspondent à 34 kWh.
 
-| Historique des recharges | Détail d’une recharge |
-|:---:|:---:|
-| ![Historique des recharges](../images/history-fr.png) | ![Détail d’une recharge](../images/session-fr.png) |
+## Où sont passés les 4 kWh ?
+
+*Illustrations de l’interface 0.9.0 avec des données fictives. Les autres captures montrent une version antérieure.*
+
+Choisissez AC ou DC, puis le lieu de recharge. À domicile, relevez le compteur avant et après la recharge et, si possible, l’énergie fournie par la borne. Sur une borne publique, saisissez les kWh du reçu. Les pertes côté réseau restent inconnues.
+
+![Type de recharge](../images/types-fr.png)
+
+Le compteur indique 40 kWh, la borne fournit 38 kWh et le véhicule signale un gain de 36 kWh. On perd 2 kWh jusqu’à la sortie de la borne, puis 2 kWh jusqu’à la batterie. Au total, cela représente 4 kWh, soit 10 % de l’énergie prélevée.
+
+![Bilan](../images/losses-fr.png)
+
+Pourquoi cet écart dans la seconde colonne ? Pour une batterie de 60 kWh avec un SOH de 98 %, passer de 20 à 80 % de charge donne un gain estimé de 35,28 kWh. Comparez cette valeur au relevé du véhicule. Chaque pourcentage se rapporte à l’énergie en entrée de l’étape.
+
+**Historique · Modifier**
+
+Corrigez un relevé dans l’historique et comparez les résultats avant d’enregistrer. Filtrez par type de recharge ou par période, puis exportez en CSV. L’aperçu de l’import indique le nombre de doublons ignorés.
 
 Dans **Historique**, filtrez par courant alternatif (AC) ou continu (DC). Enregistrez les tarifs de chaque véhicule ou ajustez le prix pour une seule recharge.
-
-## Quelle quantité d’énergie la batterie a-t-elle stockée ?
-
-Ouvrez une session pour comparer la consommation au compteur et le gain d’énergie de la batterie. Sans mesure directe, l’application estime ce gain à partir de la variation du niveau de charge (SOC), de la capacité nominale et de l’état de santé (SOH).
-
-Le 25 décembre, le compteur a enregistré **39,26 kWh**. La batterie a gagné environ **35,14 kWh**. L’écart atteint **4,12 kWh**, soit **10,5 %** de l’énergie consommée. À 0,35 BYN par kWh, la recharge a coûté **13,74 BYN**.
-
-Exportez les relevés de chaque session au format CSV pour les étudier dans un tableur.
 
 ## Comparer les pertes
 

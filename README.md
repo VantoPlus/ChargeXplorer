@@ -13,6 +13,8 @@
 
 🌐 **English** · [Deutsch](docs/languages/README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português](docs/languages/README.pt.md) · [Русский](docs/languages/README.ru.md) · [简体中文](docs/languages/README.zh.md) · [한국어](docs/languages/README.ko.md) · [日本語](docs/languages/README.ja.md)
 
+**0.9.0** · Before updating, export your full history. Older versions cannot read new entries. Check for updates under ⓘ. Vehicle integration is experimental.
+
 [CSV · Import / Export](docs/CSV.md)
 
 # ChargeXplorer · Plan your charge around departure
@@ -40,19 +42,25 @@ In **Charge**, record the start and end of each session. Already left the statio
 - **With meter readings**, enter the values before and after charging. The difference is the energy drawn from the grid.
 - **With just a receipt**, enter the rate and the energy charge, excluding parking and other fees. At 0.35 BYN per kWh, 11.90 BYN buys 34 kWh.
 
-| Charging history | Session details |
-|:---:|:---:|
-| ![Charging history](docs/images/history-en.png) | ![Session details](docs/images/session-en.png) |
+## Where did the 4 kWh go?
+
+*Illustrations based on the 0.9.0 interface with sample data. Other screenshots show an earlier version.*
+
+Choose AC or DC, then home or public charging. At home, record both meter readings and, if available, the station output. At a public charger, enter the kWh on the receipt. Grid losses are unknown there.
+
+![Choose charging type](docs/images/types-en.png)
+
+The home meter shows 40 kWh. The station delivered 38 kWh and the car reports a gain of 36 kWh. That leaves 2 kWh before the station output and 2 kWh between the output and the battery. Total loss is 4 kWh, or 10% of grid energy.
+
+![Charge summary](docs/images/losses-en.png)
+
+Why does the second column differ? A 60 kWh battery at 98% SOH going from 20% to 80% gains an estimated 35.28 kWh. Compare that estimate with the car reading. Each loss percentage uses the energy entering that stage.
+
+**History · Edit**
+
+Correct a reading in History and compare the recalculated figures before saving. Filter sessions by charging type or period, then export to CSV. Import previews show duplicates to be skipped.
 
 Filter **History** by alternating current (AC) or direct current (DC). Save rates for each vehicle or override a price for just one session.
-
-## How much energy reached the battery?
-
-Open a session to compare grid energy with the battery gain. If direct battery readings are missing, the app estimates the gain from the change in state of charge (SOC), nominal capacity and state of health (SOH).
-
-On December 25, the meter recorded **39.26 kWh**. The battery gained an estimated **35.14 kWh**. The difference was about **4.12 kWh**, or **10.5%** of the energy drawn. At 0.35 BYN per kWh the session cost **13.74 BYN**.
-
-Export individual sessions to CSV for a closer look in a spreadsheet.
 
 ## Compare losses across sessions
 

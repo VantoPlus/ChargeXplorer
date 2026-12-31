@@ -13,6 +13,8 @@
 
 🌐 [English](../../README.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português](README.pt.md) · [Русский](README.ru.md) · [简体中文](README.zh.md) · [한국어](README.ko.md) · [日本語](README.ja.md)
 
+**0.9.0** · Exporta todo el historial antes de actualizar. Las versiones anteriores no leen las entradas nuevas. Busca actualizaciones en ⓘ. La conexión con el vehículo sigue siendo experimental.
+
 [CSV · Import / Export](../CSV.md)
 
 # ChargeXplorer · Planifica la carga según tu hora de salida
@@ -40,19 +42,25 @@ En **Carga**, registra el inicio y el final de la sesión. Si ya te has ido de l
 - **Con las lecturas del contador**, introduce los valores inicial y final. La diferencia indica la energía tomada de la red.
 - **Si solo tienes el recibo**, introduce la tarifa y el importe de la energía sin aparcamiento ni otros cargos. A 0,35 BYN por kWh, 11,90 BYN equivalen a 34 kWh.
 
-| Historial de cargas | Detalle de la sesión |
-|:---:|:---:|
-| ![Historial de cargas](../images/history-es.png) | ![Detalle de la sesión](../images/session-es.png) |
+## ¿Dónde se perdieron los 4 kWh?
+
+*Ilustraciones de la interfaz 0.9.0 con datos de ejemplo. Las demás capturas muestran una versión anterior.*
+
+Elige AC o DC y el lugar de carga. En casa, anota las dos lecturas del contador y, si es posible, la energía que entregó el cargador. En una estación pública, introduce los kWh del recibo. Las pérdidas del lado de la red se desconocen.
+
+![Tipo de carga](../images/types-es.png)
+
+El contador registra 40 kWh, el cargador entrega 38 kWh y el coche indica que la batería ganó 36 kWh. Se pierden 2 kWh hasta la salida del cargador y otros 2 kWh hasta la batería. En total son 4 kWh, el 10 % de la energía de la red.
+
+![Resumen](../images/losses-es.png)
+
+¿Por qué cambia la segunda columna? Con una capacidad de 60 kWh y un SOH del 98 %, pasar del 20 al 80 % de carga supone unos 35,28 kWh. Compara la estimación con la lectura del coche. Cada porcentaje se calcula sobre la energía que entra en esa etapa.
+
+**Historial · Editar**
+
+Corrige una lectura en el historial y compara los resultados antes de guardar. Filtra por tipo de carga o periodo y exporta la selección a CSV. La vista previa de la importación indica cuántos duplicados se omitirán.
 
 En **Historial**, filtra por corriente alterna (AC) o continua (DC). Guarda tarifas por vehículo o cambia el precio para una sola sesión.
-
-## ¿Cuánta energía llegó a la batería?
-
-Abre una sesión para comparar el consumo de red con el aumento de energía de la batería. Si faltan lecturas directas, la aplicación lo estima a partir del cambio en el nivel de carga (SOC), la capacidad nominal y el estado de salud (SOH).
-
-El 25 de diciembre, el contador registró **39,26 kWh**. La batería ganó unos **35,14 kWh**. La diferencia fue de unos **4,12 kWh**, el **10,5 %** de la energía consumida. Con una tarifa de 0,35 BYN por kWh, la carga costó **13,74 BYN**.
-
-Puedes exportar los datos de cada sesión a CSV para analizarlos en una hoja de cálculo.
 
 ## Compara las pérdidas
 
