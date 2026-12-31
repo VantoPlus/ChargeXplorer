@@ -23,15 +23,13 @@
 
 **ChargeXplorer** te ayuda a elegir la corriente y el inicio diferido para la carga en corriente alterna. Registra sesiones de AC y DC, compara costes y estima las pérdidas. Para introducir los datos a mano basta con un dispositivo Android, sin conexión al vehículo.
 
-## Del 70 al 90 % en una noche
+## Del 70 al 90 % en diez horas
 
-Faltan diez horas para salir y el temporizador solo permite retrasar el inicio cuatro horas. ¿Qué intensidad eliges?
+¿Qué corriente necesitas para pasar del 70 al 90 % si sales dentro de diez horas?
 
-![Tres intensidades con el retraso de inicio y la hora prevista de finalización](../images/plan-es.png)
+![Del 70 al 90 % en diez horas](../images/plan-es.png)
 
-En este ejemplo, ChargeXplorer propone **10 A con cuatro horas de retraso**. La carga dura 5 horas y 34 minutos. Quedan 26 minutos de margen.
-
-Compara los dos niveles contiguos. Con 8 A y tres horas de retraso, la carga termina tres minutos antes de salir. Con 12 A y cuatro horas de retraso, el margen es de 1 hora y 22 minutos.
+Si empiezas ahora, la carga tarda unas 9 h 28 min a **6 A** y 7 h 6 min a **8 A**. El cálculo supone una capacidad nominal de 60 kWh, un SOH del 98 % y pérdidas del 10 %.
 
 Introduce los datos de la batería y de la red, el límite de corriente admisible por fase en uso continuado y los ajustes disponibles en el cargador. **Tú ajustas la intensidad y el temporizador.** La aplicación no controla la carga ni comprueba la instalación eléctrica. El cálculo supone una potencia constante. El frío o una bajada de potencia al final pueden alargar la carga.
 
@@ -44,7 +42,7 @@ En **Carga**, registra el inicio y el final de la sesión. Si ya te has ido de l
 
 ## ¿Dónde se perdieron los 4 kWh?
 
-*Ilustraciones de la interfaz 0.9.0 con datos de ejemplo. Las demás capturas muestran una versión anterior.*
+*Capturas de ChargeXplorer 0.9.0 en Android 12L con datos de ejemplo.*
 
 Elige AC o DC y el lugar de carga. En casa, anota las dos lecturas del contador y, si es posible, la energía que entregó el cargador. En una estación pública, introduce los kWh del recibo. Las pérdidas del lado de la red se desconocen.
 
@@ -60,13 +58,15 @@ El contador registra 40 kWh, el cargador entrega 38 kWh y el coche indica que la
 
 Corrige una lectura en el historial y compara los resultados antes de guardar. Filtra por tipo de carga o periodo y exporta la selección a CSV. La vista previa de la importación indica cuántos duplicados se omitirán.
 
+![Historial de cargas AC y DC](../images/history-es.png)
+
 En **Historial**, filtra por corriente alterna (AC) o continua (DC). Guarda tarifas por vehículo o cambia el precio para una sola sesión.
 
 ## Compara las pérdidas
 
-En **Análisis**, compara las pérdidas según el nivel de carga inicial, la temperatura exterior o la duración de la sesión. Cada punto representa una carga. Los resultados de AC y DC se muestran por separado.
+Compara el consumo y las pérdidas de las cargas seleccionadas. Cada etapa incluye solo las sesiones con las lecturas necesarias.
 
-![Pérdidas estimadas en las sesiones de AC y DC finalizadas](../images/analysis-es.png)
+![Compara el consumo y las pérdidas de las cargas seleccionadas. Cada etapa incluye solo las sesiones con las lecturas necesarias.](../images/analysis-es.png)
 
 *Las capturas utilizan datos y tarifas de ejemplo.*
 

@@ -23,15 +23,13 @@ Quando começar a carregar para ter 90% de bateria pela manhã? Quanto vai custa
 
 O **ChargeXplorer** ajuda a escolher a corrente e o tempo de espera antes de iniciar a recarga em corrente alternada. Registre sessões em AC e DC, compare custos e estime as perdas. Para inserir os dados manualmente, basta um dispositivo Android, sem conexão com o veículo.
 
-## De 70% a 90% durante a noite
+## De 70% a 90% em dez horas
 
-Faltam dez horas para sair, mas o temporizador só permite adiar o início em até quatro horas. Qual corrente usar?
+Qual corrente usar para passar de 70% a 90% se faltam dez horas para sair?
 
-![Três opções de corrente com tempo de espera e previsão de término](../images/plan-pt.png)
+![De 70% a 90% em dez horas](../images/plan-pt.png)
 
-Neste exemplo, o ChargeXplorer sugere **10 A com quatro horas de espera**. A recarga leva 5 horas e 34 minutos. Sobram 26 minutos até a saída.
-
-Confira as duas opções vizinhas. Com 8 A e três horas de espera, a recarga termina três minutos antes da saída. Com 12 A e quatro horas de espera, sobra 1 hora e 22 minutos.
+Começando agora, a recarga leva cerca de 9 h 28 min a **6 A** e 7 h 6 min a **8 A**. O cálculo considera uma capacidade nominal de 60 kWh, SOH de 98% e perdas de 10%.
 
 Informe os dados da bateria e da rede, a corrente máxima por fase para uso contínuo e as opções do carregador. **Você ajusta a corrente e o temporizador no carregador.** O aplicativo não controla a recarga nem verifica a instalação elétrica. A estimativa considera potência constante. O frio ou a redução de potência no fim da recarga podem aumentar o tempo necessário.
 
@@ -44,7 +42,7 @@ Em **Carregamento**, registre o início e o fim da sessão. Já saiu do posto? I
 
 ## Onde se perderam os 4 kWh?
 
-*Ilustrações da interface 0.9.0 com dados de exemplo. As demais capturas mostram uma versão anterior.*
+*Capturas de tela do ChargeXplorer 0.9.0 no Android 12L com dados de exemplo.*
 
 Escolha AC ou DC e o local da recarga. Em casa, registre as duas leituras do medidor e, se possível, a energia fornecida pelo carregador. Em uma estação pública, informe os kWh do recibo. As perdas do lado da rede são desconhecidas.
 
@@ -60,13 +58,15 @@ Por que a segunda coluna é diferente? Com capacidade de 60 kWh e SOH de 98%, pa
 
 Corrija uma leitura no histórico e compare os resultados antes de salvar. Filtre por tipo de recarga ou período e exporte a seleção em CSV. A prévia da importação mostra quantas duplicatas serão ignoradas.
 
+![Histórico de recargas AC e DC](../images/history-pt.png)
+
 Em **Histórico**, filtre por corrente alternada (AC) ou contínua (DC). Salve as tarifas por veículo ou altere o preço de uma única sessão.
 
 ## Compare as perdas
 
-Em **Análise**, compare as perdas por nível de carga inicial, temperatura externa ou duração da recarga. Cada ponto representa uma sessão. Os resultados de AC e DC aparecem separadamente.
+Compare o consumo de energia e as perdas das recargas selecionadas. Cada etapa inclui apenas as sessões com as leituras necessárias.
 
-![Perdas estimadas nas sessões concluídas em AC e DC](../images/analysis-pt.png)
+![Compare o consumo de energia e as perdas das recargas selecionadas. Cada etapa inclui apenas as sessões com as leituras necessárias.](../images/analysis-pt.png)
 
 *As capturas de tela usam dados e tarifas de exemplo.*
 

@@ -23,15 +23,13 @@ Wann muss der Ladevorgang beginnen, damit der Akku morgens bei 90 % steht? Was k
 
 **ChargeXplorer** schlägt Ladestrom und Startverzögerung für das Laden mit Wechselstrom vor. Im Ladeprotokoll können Sie AC- und DC-Ladevorgänge erfassen, Kosten vergleichen und Verluste abschätzen. Für die manuelle Eingabe genügt ein Android-Gerät. Eine Verbindung zum Fahrzeug ist nicht erforderlich.
 
-## Über Nacht von 70 auf 90 %
+## Von 70 auf 90 % in zehn Stunden
 
-Bis zur Abfahrt bleiben zehn Stunden. Der Timer erlaubt aber höchstens vier Stunden Verzögerung. Welcher Ladestrom passt dazu?
+Welche Stromstärke reicht aus, wenn Sie in zehn Stunden mit 90 statt 70 % losfahren möchten?
 
-![Drei Stromstufen mit Startverzögerung und voraussichtlichem Ladeende](../images/plan-de.png)
+![Von 70 auf 90 % in zehn Stunden](../images/plan-de.png)
 
-Im Beispiel empfiehlt ChargeXplorer **10 A und vier Stunden Verzögerung**. Der Ladevorgang dauert 5 Stunden und 34 Minuten. Bis zur Abfahrt bleiben 26 Minuten.
-
-Die benachbarten Stromstufen zeigen zwei Alternativen. Mit 8 A und drei Stunden Verzögerung endet der Ladevorgang drei Minuten vor der Abfahrt. Mit 12 A und vier Stunden Verzögerung bleiben 1 Stunde und 22 Minuten Reserve.
+Bei sofortigem Start dauert das Laden mit **6 A** etwa 9 Stunden und 28 Minuten, mit **8 A** etwa 7 Stunden und 6 Minuten. Die Berechnung geht von 60 kWh Nennkapazität, 98 % SOH und 10 % Ladeverlusten aus.
 
 Geben Sie Akkudaten, Netzparameter, zulässigen Dauerstrom pro Phase und die verfügbaren Ladestufen und Timerwerte ein. **Strom und Timer stellen Sie selbst am Ladegerät ein.** Die App steuert den Ladevorgang nicht und prüft keine Leitungen. Die Berechnung geht von konstanter Leistung aus. Kälte oder sinkende Ladeleistung zum Ende hin können die Dauer verlängern.
 
@@ -44,7 +42,7 @@ Erfassen Sie unter **Laden** Beginn und Ende. Sie können das tatsächliche Datu
 
 ## Wo bleiben die 4 kWh?
 
-*Darstellungen der Oberfläche von 0.9.0 mit Beispieldaten. Die übrigen Bildschirmfotos zeigen eine frühere Version.*
+*Screenshots von ChargeXplorer 0.9.0 unter Android 12L mit Beispieldaten.*
 
 Wählen Sie AC oder DC und den Ladeort. Erfassen Sie zu Hause beide Zählerstände und möglichst auch die abgegebene Energie der Ladestation. An öffentlichen Stationen zählen die kWh auf dem Beleg. Netzverluste bleiben dort unbekannt.
 
@@ -60,13 +58,15 @@ Warum weicht die zweite Spalte ab? Bei 60 kWh Nennkapazität und 98 % SOH ergibt
 
 Korrigieren Sie im Verlauf einen Messwert und vergleichen Sie die Ergebnisse vor dem Speichern. Filtern Sie nach Ladeart oder Zeitraum und exportieren Sie die Auswahl als CSV. Die Importvorschau zeigt, wie viele Duplikate übersprungen werden.
 
+![Ladeverlauf mit AC- und DC-Vorgängen](../images/history-de.png)
+
 Unter **Verlauf** können Sie nach Wechselstrom (AC) und Gleichstrom (DC) filtern. Speichern Sie Tarife für jedes Fahrzeug oder ändern Sie den Preis für einen einzelnen Vorgang.
 
 ## Ladeverluste vergleichen
 
-Unter **Analyse** können Sie die Verluste nach anfänglichem Ladezustand, Außentemperatur oder Ladedauer vergleichen. Jeder Punkt steht für einen Ladevorgang. AC und DC werden getrennt dargestellt.
+Vergleichen Sie Energieverbrauch und Verluste der ausgewählten Ladevorgänge. Für jede Stufe zählen nur Vorgänge mit den nötigen Messwerten.
 
-![Geschätzte Verluste abgeschlossener AC- und DC-Ladevorgänge](../images/analysis-de.png)
+![Vergleichen Sie Energieverbrauch und Verluste der ausgewählten Ladevorgänge. Für jede Stufe zählen nur Vorgänge mit den nötigen Messwerten.](../images/analysis-de.png)
 
 *Die Abbildungen zeigen Beispieldaten und fiktive Tarife.*
 

@@ -23,15 +23,13 @@
 
 **ChargeXplorer** vous aide à choisir l’intensité et le départ différé pour une recharge en courant alternatif. Le journal permet de suivre les recharges AC et DC, de comparer les coûts et d’estimer les pertes. La saisie manuelle fonctionne sur Android sans connexion au véhicule.
 
-## De 70 à 90 % en une nuit
+## De 70 à 90 % en dix heures
 
-Vous partez dans dix heures, mais le minuteur ne permet de différer le départ que de quatre heures. Quelle intensité choisir ?
+Quelle intensité choisir pour passer de 70 à 90 % avant le départ dans dix heures ?
 
-![Trois intensités avec le délai de démarrage et l’heure de fin prévue](../images/plan-fr.png)
+![De 70 à 90 % en dix heures](../images/plan-fr.png)
 
-Dans cet exemple, ChargeXplorer propose **10 A avec un départ différé de quatre heures**. La recharge dure 5 h 34. Il reste 26 minutes avant le départ.
-
-Comparez les deux réglages voisins. À 8 A avec trois heures de décalage, la recharge se termine trois minutes avant le départ. À 12 A avec quatre heures de décalage, la marge passe à 1 h 22.
+En démarrant tout de suite, la recharge prend environ 9 h 28 à **6 A** et 7 h 06 à **8 A**. Le calcul suppose une capacité nominale de 60 kWh, un SOH de 98 % et 10 % de pertes.
 
 Indiquez les caractéristiques de la batterie et du réseau, l’intensité maximale admissible par phase en régime permanent et les réglages disponibles sur le chargeur. **Réglez vous-même l’intensité et le minuteur.** L’application ne commande pas la recharge et ne vérifie pas l’installation électrique. Le calcul suppose une puissance constante. Le froid ou une baisse de puissance en fin de charge peuvent allonger la durée.
 
@@ -44,7 +42,7 @@ Dans **Recharge**, enregistrez le début et la fin de la session. Vous avez déj
 
 ## Où sont passés les 4 kWh ?
 
-*Illustrations de l’interface 0.9.0 avec des données fictives. Les autres captures montrent une version antérieure.*
+*Captures d’écran de ChargeXplorer 0.9.0 sous Android 12L avec des données fictives.*
 
 Choisissez AC ou DC, puis le lieu de recharge. À domicile, relevez le compteur avant et après la recharge et, si possible, l’énergie fournie par la borne. Sur une borne publique, saisissez les kWh du reçu. Les pertes côté réseau restent inconnues.
 
@@ -60,13 +58,15 @@ Pourquoi cet écart dans la seconde colonne ? Pour une batterie de 60 kWh avec u
 
 Corrigez un relevé dans l’historique et comparez les résultats avant d’enregistrer. Filtrez par type de recharge ou par période, puis exportez en CSV. L’aperçu de l’import indique le nombre de doublons ignorés.
 
+![Historique des recharges AC et DC](../images/history-fr.png)
+
 Dans **Historique**, filtrez par courant alternatif (AC) ou continu (DC). Enregistrez les tarifs de chaque véhicule ou ajustez le prix pour une seule recharge.
 
 ## Comparer les pertes
 
-Dans **Analyse**, comparez les pertes selon la charge initiale, la température extérieure ou la durée de recharge. Chaque point représente une session. Les résultats AC et DC sont présentés séparément.
+Comparez la consommation et les pertes des recharges sélectionnées. Chaque étape ne tient compte que des sessions disposant des relevés nécessaires.
 
-![Estimation des pertes pour les recharges AC et DC terminées](../images/analysis-fr.png)
+![Comparez la consommation et les pertes des recharges sélectionnées. Chaque étape ne tient compte que des sessions disposant des relevés nécessaires.](../images/analysis-fr.png)
 
 *Les captures présentent des données et des tarifs fictifs.*
 

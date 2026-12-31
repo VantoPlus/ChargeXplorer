@@ -23,15 +23,13 @@ When should you start charging to reach 90% by morning? How much will it cost, a
 
 **ChargeXplorer** helps you choose a current and start delay for AC charging. Keep a local record of AC and DC sessions, compare costs and estimate energy losses. Manual entry works on Android without a connection to your car.
 
-## From 70% to 90% overnight
+## From 70% to 90% in ten hours
 
-You have ten hours before departure, but your charger can delay the start by only four hours. Which current should you choose?
+Which current will get the battery from 70% to 90% if you leave in ten hours?
 
-![Three charging currents, start delays and estimated finish times](docs/images/plan-en.png)
+![From 70% to 90% in ten hours](docs/images/plan-en.png)
 
-In this example, ChargeXplorer suggests **10 A with a four-hour delay**. Charging takes 5 hours and 34 minutes, leaving 26 minutes before departure.
-
-The two adjacent settings show the trade-off. At 8 A with a three-hour delay, you finish just three minutes before leaving. At 12 A with a four-hour delay, you have 1 hour and 22 minutes to spare.
+With no start delay, **6 A** takes about 9 hours 28 minutes. At **8 A** the same charge takes about 7 hours 6 minutes. The estimate uses 60 kWh nominal capacity, 98% SOH and 10% losses.
 
 Enter the battery and supply details, the continuous current limit per phase and the settings your charger supports. **Set the current and timer on the charger yourself.** The app cannot control charging or check your wiring. The estimate assumes constant power. Cold weather or a drop in power near the end can add time.
 
@@ -44,7 +42,7 @@ In **Charge**, record the start and end of each session. Already left the statio
 
 ## Where did the 4 kWh go?
 
-*Illustrations based on the 0.9.0 interface with sample data. Other screenshots show an earlier version.*
+*Android 12L screenshots from ChargeXplorer 0.9.0 with sample data.*
 
 Choose AC or DC, then home or public charging. At home, record both meter readings and, if available, the station output. At a public charger, enter the kWh on the receipt. Grid losses are unknown there.
 
@@ -60,13 +58,15 @@ Why does the second column differ? A 60 kWh battery at 98% SOH going from 20% to
 
 Correct a reading in History and compare the recalculated figures before saving. Filter sessions by charging type or period, then export to CSV. Import previews show duplicates to be skipped.
 
+![Charging history with AC and DC sessions](docs/images/history-en.png)
+
 Filter **History** by alternating current (AC) or direct current (DC). Save rates for each vehicle or override a price for just one session.
 
 ## Compare losses across sessions
 
-In **Insights**, compare losses by starting SOC, outdoor temperature or session duration. Each point represents one session. AC and DC results appear separately.
+Compare energy use and losses for the selected sessions. The totals for each stage include only sessions with the necessary readings.
 
-![Estimated energy losses for completed AC and DC sessions](docs/images/analysis-en.png)
+![Compare energy use and losses for the selected sessions. The totals for each stage include only sessions with the necessary readings.](docs/images/analysis-en.png)
 
 *Screenshots use sample data. Prices are illustrative.*
 
